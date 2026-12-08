@@ -27,7 +27,7 @@ title: "Zoey Baby"
             <li><strong>Partner syncing:</strong> over iCloud, with a ping, a like or a comment on what they log. No accounts, no ads.</li>
             <li><strong>Smart sock:</strong> <a href="/zoey-baby/home-assistant">Home Assistant integration</a> for vitals, automatic naps, sleep alerts and nap prediction.</li>
             <li><strong>Deep Apple integration:</strong> Siri, widgets, Apple Watch, and Live Activities on the Lock Screen and Dynamic Island.</li>
-            <li><strong>Insights:</strong> trends, WHO growth charts, and reminders for pumping, bath night and vitamin D.</li>
+            <li><strong>Insights:</strong> trends, WHO growth percentiles, a milk check-in after naps, and reminders for pumping, bath night and vitamin D.</li>
             <li><strong>Privacy:</strong> photos that blur when you're away from home, and a full export you can import again or bring over from another app.</li>
         </ul>
         <p>Download on the <a href="https://apps.apple.com/us/app/id6786016688">iOS App Store</a>.</p>

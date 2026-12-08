@@ -35,6 +35,7 @@ zoey-baby-family-20260918-113000.zip
         │   ├── child/1.jpg
         │   ├── feedings/1.jpg
         │   ├── diapers/12.jpg
+        │   ├── naps/5.jpg
         │   ├── pumping/3.jpg
         │   ├── growth/2.jpg
         │   ├── temperature/1.jpg
@@ -104,7 +105,7 @@ A whole archive: a family of two, with a row or two under each key.
         { "id": 1, "time": "2026-09-18T08:12:00-04:00", "wet": true, "solid": true, "color": "mustard" }
       ],
       "naps": [
-        { "start": "2026-09-18T08:37:31-04:00", "end": "2026-09-18T10:51:31-04:00", "manual": false }
+        { "id": 1, "start": "2026-09-18T08:37:31-04:00", "end": "2026-09-18T10:51:31-04:00", "manual": false }
       ],
       "pumping": [
         { "id": 1, "start": "2026-09-18T07:44:00-04:00", "end": "2026-09-18T08:04:00-04:00", "amount": 150, "leftMl": 90, "rightMl": 60 }
@@ -235,6 +236,7 @@ daily totals has nothing to bring across here.
 
 | Field | Required | Notes |
 | --- | --- | --- |
+| `id` | yes | Photo key. |
 | `start` | yes | |
 | `end` | no | Null means still running, so leave a real end on every historical nap. |
 | `manual` | yes | True for a nap a person logged; a sensor never moves those afterwards. |
@@ -289,14 +291,27 @@ daily totals has nothing to bring across here.
 | `reaction` | no | `liked`, `so_so`, `disliked`, `allergic` |
 | `notes` | no | |
 
-The food keys: `apple`, `avocado`, `baby_cereal`, `banana`, `beans`,
-`bell_pepper`, `berries`, `bread`, `broccoli`, `carrot`, `cheese`,
-`cherry`, `chicken`, `coconut`, `cookie`, `corn`, `cows_milk`,
-`cucumber`, `egg`, `eggplant`, `fish`, `honey`, `ice_cream`, `juice`,
-`kiwi`, `leafy_greens`, `lemon`, `mango`, `meat`, `melon`, `onion`,
-`orange`, `pancakes`, `pasta`, `pastry`, `peach`, `peanuts`, `pear`,
-`peas`, `pineapple`, `pizza`, `potato`, `rice`, `shellfish`, `soup`,
-`strawberry`, `sweet_potato`, `sweets`, `tomato`, `watermelon`.
+The food keys: `apple`, `apricot`, `asparagus`, `avocado`,
+`baby_cereal`, `bacon`, `bagel`, `banana`, `beans`, `beef`, `beetroot`,
+`bell_pepper`, `berries`, `blackberries`, `bread`, `broccoli`, `burger`,
+`burrito`, `butternut_squash`, `cabbage`, `cake`, `carrot`,
+`cauliflower`, `cheese`, `cherry`, `chicken`, `chickpeas`, `chocolate`,
+`coconut`, `cod`, `cookie`, `corn`, `cottage_cheese`, `couscous`,
+`cows_milk`, `crab`, `crackers`, `cranberries`, `cucumber`, `cupcake`,
+`curry`, `custard`, `dates`, `donut`, `duck`, `dumplings`, `edamame`,
+`egg`, `eggplant`, `fish`, `flatbread`, `fries`, `garlic`, `ginger`,
+`grapefruit`, `grapes`, `green_beans`, `guava`, `honey`, `hummus`,
+`ice_cream`, `juice`, `kale`, `kiwi`, `lamb`, `leafy_greens`, `lemon`,
+`lentils`, `lime`, `lobster`, `mandarin`, `mango`, `meat`, `melon`,
+`mushroom`, `noodles`, `oatmeal`, `olive`, `omelette`, `onion`,
+`orange`, `oyster`, `pancakes`, `papaya`, `parsnip`, `pasta`, `pastry`,
+`peach`, `peanuts`, `pear`, `peas`, `pie`, `pineapple`, `pizza`, `plum`,
+`pork`, `potato`, `pretzel`, `prunes`, `pumpkin`, `quinoa`, `raisins`,
+`raspberries`, `rice`, `rice_cake`, `salad`, `salmon`, `sandwich`,
+`sardines`, `sausage`, `shellfish`, `shrimp`, `smoothie`, `soup`,
+`spinach`, `squid`, `stew`, `strawberry`, `sushi`, `sweet_potato`,
+`sweets`, `taco`, `toast`, `tofu`, `tomato`, `tortilla`, `tree_nuts`,
+`tuna`, `turkey`, `waffle`, `water`, `watermelon`, `yogurt`, `zucchini`.
 
 ### milestones
 
