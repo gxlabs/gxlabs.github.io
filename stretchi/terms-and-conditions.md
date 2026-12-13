@@ -12,13 +12,15 @@ By downloading or using the app, these terms will automatically apply to you –
 
 gxlabs LLC is committed to ensuring that the app is as useful and efficient as possible. For that reason, we reserve the right to make changes to the app or to charge for its services, at any time and for any reason. We will never charge you for the app or its services without making it very clear to you exactly what you’re paying for.
 
-The Stretchi app stores and processes personal data that you have provided to us, in order to provide our Service. It’s your responsibility to keep your phone and access to the app secure. We therefore recommend that you do not jailbreak or root your phone, which is the process of removing software restrictions and limitations imposed by the official operating system of your device. It could make your phone vulnerable to malware/viruses/malicious programs, compromise your phone’s security features and it could mean that the Stretchi app won’t work properly or at all.
+The Stretchi app stores the routines, stretches, photos and history you create in your own iCloud account via CloudKit, so they sync between your devices; gxlabs LLC does not receive this data. With your permission, sessions done with Apple Watch are saved to Apple Health. It’s your responsibility to keep your phone and access to the app secure. We therefore recommend that you do not jailbreak or root your phone, which is the process of removing software restrictions and limitations imposed by the official operating system of your device. It could make your phone vulnerable to malware/viruses/malicious programs, compromise your phone’s security features and it could mean that the Stretchi app won’t work properly or at all.
 
-You should be aware that there are certain things that gxlabs LLC will not take responsibility for. Certain functions of the app will require the app to have an active internet connection. The connection can be Wi-Fi, or provided by your mobile network provider, but gxlabs LLC cannot take responsibility for the app not working at full functionality if you don’t have access to Wi-Fi, and you don’t have any of your data allowance left.
+You should be aware that there are certain things that gxlabs LLC will not take responsibility for. Certain functions of the app, such as iCloud sync, will require the app to have an active internet connection. The connection can be Wi-Fi, or provided by your mobile network provider, but gxlabs LLC cannot take responsibility for the app not working at full functionality if you don’t have access to Wi-Fi, and you don’t have any of your data allowance left.
 
 If you’re using the app outside of an area with Wi-Fi, you should remember that your terms of the agreement with your mobile network provider will still apply. As a result, you may be charged by your mobile provider for the cost of data for the duration of the connection while accessing the app, or other third party charges. In using the app, you’re accepting responsibility for any such charges, including roaming data charges if you use the app outside of your home territory (i.e. region or country) without turning off data roaming. If you are not the bill payer for the device on which you’re using the app, please be aware that we assume that you have received permission from the bill payer for using the app.
 
 Along the same lines, gxlabs LLC cannot always take responsibility for the way you use the app i.e. You need to make sure that your device stays charged – if it runs out of battery and you can’t turn it on to avail the Service, gxlabs LLC cannot accept responsibility.
+
+Stretchi is a timer, not medical or fitness advice. Stretch within your own limits, stop if anything hurts, and ask a qualified professional before starting a new routine if you have an injury or health condition. The stretch library lists stretch names and the muscles they work for reference only. gxlabs LLC accepts no liability for any injury or loss resulting from stretches you choose to do.
 
 With respect to gxlabs LLC’s responsibility for your use of the app, when you’re using the app, it’s important to bear in mind that although we endeavour to ensure that it is updated and correct at all times, we do rely on third parties to provide information to us so that we can make it available to you. gxlabs LLC accepts no liability for any loss, direct or indirect, you experience as a result of relying wholly on this functionality of the app.
 
@@ -28,7 +30,7 @@ At some point, we may wish to update the app. The app is currently available on 
 
 We may update our Terms and Conditions from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Terms and Conditions on this page.
 
-These terms and conditions are effective as of 2025-10-06
+These terms and conditions are effective as of 2026-12-13
 
 **Contact Us**
 

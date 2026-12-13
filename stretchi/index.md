@@ -3,34 +3,48 @@ layout: default
 title: "Stretchi"
 ---
 
-<div class="row media mb-4">
-    <img src="/media/stretchi.png" class="align-self-start mr-3" alt="Stretchi app logo">
-    <div class="media-body">
-        <h3 class="mt-0"><a href="/stretchi">Stretchi</a></h3>
-        <p>
-            <ul>
-                <li>Create and perform stretch routines.</li>
-                <li>Add custom stretches, rest times, sets, and reps.</li>
-                <li>View history of stretch routines.</li>
-            </ul>
-        </p>
-        <p>Download on the <a href="https://apps.apple.com/us/app/id6743675758">iOS App Store</a>.</p>
+<style>
+  .app-header { gap: 1.25rem; }
+  .app-header img.app-icon { width: 128px; height: 128px; border-radius: 22%; flex: 0 0 auto; }
+  .shot-grid img { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(0,0,0,.08); }
+  .shot-grid .shot { max-width: 320px; margin: 0 auto; }
+  @media (max-width: 575.98px) {
+    .app-header img.app-icon { width: 96px; height: 96px; }
+  }
+</style>
+
+<div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-left app-header mb-4">
+    <img src="/media/stretchi-app-256.png" srcset="/media/stretchi-app-256.png 1x, /media/stretchi-app-512.png 2x" class="app-icon" alt="Stretchi app icon">
+    <div>
+        <h3 class="mt-0"><a href="https://apps.apple.com/us/app/id6743675758">Stretchi</a></h3>
+        <p>Stretchi is a simple, calm stretch timer for iPhone and Apple Watch. It's free and private: no ads, no account, and your data stays in your own iCloud.</p>
+        <ul class="text-left">
+            <li><strong>Keep your music on:</strong> play your meditation app or anything else. Stretchi never stops it; a soft gong just tells you when to move to the next stretch.</li>
+            <li><strong>Hands-free routines:</strong> each hold is timed with a few seconds to get ready, and the routine moves along on its own.</li>
+            <li><strong>Apple Watch:</strong> stretch from your wrist with gentle taps, and each session is saved to Health as a Flexibility workout.</li>
+            <li><strong>Lock Screen:</strong> the current stretch and countdown in a Live Activity and the Dynamic Island.</li>
+            <li><strong>Stretch library:</strong> over 100 stretches to add to your routines, searchable by muscle, alongside your own with photos.</li>
+            <li><strong>Private:</strong> routines and history sync through your own iCloud. No ads, no account, no tracking.</li>
+        </ul>
+        <p>Download for free on the <a href="https://apps.apple.com/us/app/id6743675758">iOS App Store</a>.</p>
     </div>
 </div>
-<div class="row mt-4">
-    <h3>Screenshots</h3>
-</div>
-<div class="row">
-    <div class="col">
-        <img src="/media/stretchi-active-routine.png" width="320" alt="Stretch active routine">
-        <p>Active routine</p>
+
+<h3 class="mt-5 mb-3">Screenshots</h3>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 shot-grid">
+    <div class="col mb-4">
+        <figure class="shot mb-0">
+            <img src="/stretchi/screenshots/01-session.png" loading="lazy" alt="Stretch in peace: a stretch counting down, with a soft gong between stretches over your own music">
+        </figure>
     </div>
-    <div class="col">
-        <img src="/media/stretchi-edit-routine.png" width="320" alt="Stretchi edit routine">
-        <p>Edit routine</p>
+    <div class="col mb-4">
+        <figure class="shot mb-0">
+            <img src="/stretchi/screenshots/02-watch.png" loading="lazy" alt="Stretch from your wrist: a routine running on Apple Watch beside the routines list">
+        </figure>
     </div>
-    <div class="col">
-        <img src="/media/stretchi-history.png" width="320" alt="Stretchi routine history">
-        <p>View history</p>
+    <div class="col mb-4">
+        <figure class="shot mb-0">
+            <img src="/stretchi/screenshots/03-library.png" loading="lazy" alt="Free and private: the stretch library, with your data kept in your iCloud">
+        </figure>
     </div>
 </div>
