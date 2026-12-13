@@ -22,6 +22,10 @@ Stretchi has no accounts, no ads and no tracking. gxlabs LLC does not run any se
 
 Routines, stretches and history are stored in your private iCloud database using Apple's CloudKit, so they sync between your own devices. Only you can see them; gxlabs LLC has no access to them. Settings are kept on your device. The Apple Watch app keeps a copy of your routines on the watch so it works without your iPhone, and sends sessions done on the watch back to your iPhone directly.
 
+**Sharing routines**
+
+When you share a routine, its name and its stretches' names, times and reps are written into the link itself, after the `#`. Photos are not included. Browsers never send that part of a link to a server, so the routine is not stored online or seen by gxlabs LLC; it goes only where you send the link. Anyone with the link can see the routine.
+
 **Apple Health**
 
 If you allow it, Stretchi uses Apple Health (HealthKit) to:
