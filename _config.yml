@@ -6,3 +6,7 @@ defaults:
     values:
       favicon: "/media/zoey-baby-app-32.png"
       touch_icon: "/media/zoey-baby-app-180.png"
+
+# Served for Stretchi's universal links (shared routines).
+include:
+  - .well-known

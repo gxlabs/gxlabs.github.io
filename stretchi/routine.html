@@ -1,0 +1,88 @@
+---
+layout: default
+title: "Stretchi - shared routine"
+---
+
+<style>
+  .routine-card { max-width: 520px; }
+  .routine-card img.app-icon { width: 72px; height: 72px; border-radius: 22%; }
+  .routine-card ol { padding-left: 1.4rem; }
+  .routine-card li { padding: .35rem 0; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .routine-card li span { color: #6c757d; float: right; margin-left: 1rem; }
+</style>
+
+<div class="routine-card mx-auto">
+    <div class="d-flex align-items-center mb-3" style="gap: 1rem;">
+        <img src="/media/stretchi-app-256.png" class="app-icon" alt="Stretchi app icon">
+        <div>
+            <p class="text-muted mb-0">A shared Stretchi routine</p>
+            <h3 class="mt-0 mb-0" id="routine-name">Loading…</h3>
+        </div>
+    </div>
+
+    <p id="routine-summary" class="text-muted"></p>
+    <ol id="routine-stretches"></ol>
+
+    <p id="routine-error" class="text-danger" hidden>
+        This link doesn't contain a routine. It may have been cut short when it was copied.
+    </p>
+
+    <p class="mt-4">
+        <a id="open-in-app" class="btn btn-success mb-2" href="stretchi://routine">Open in Stretchi</a>
+        <a class="btn btn-outline-secondary mb-2" href="https://apps.apple.com/us/app/id6743675758">Get Stretchi on the App Store</a>
+    </p>
+    <p class="text-muted small">
+        Stretchi is a free, private stretch timer for iPhone and Apple Watch. A soft gong tells you when to move
+        to the next stretch, over your own music. Install it, then come back and tap <strong>Open in Stretchi</strong>
+        to save your own copy of this routine.
+    </p>
+    <p class="text-muted small">
+        The routine is stored in this link itself, after the <code>#</code>, which your browser never sends to a
+        server. Nothing about it is stored online.
+    </p>
+</div>
+
+<script>
+(async function () {
+  // The same format the app writes: JSON, raw DEFLATE, then base64url.
+  const fragment = location.hash.slice(1);
+  const nameEl = document.getElementById("routine-name");
+  const fail = () => {
+    nameEl.textContent = "Shared routine";
+    document.getElementById("routine-error").hidden = false;
+  };
+  if (!fragment) return fail();
+  document.getElementById("open-in-app").href = "stretchi://routine#" + fragment;
+  try {
+    let b64 = fragment.replace(/-/g, "+").replace(/_/g, "/");
+    b64 += "=".repeat((4 - b64.length % 4) % 4);
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const routine = JSON.parse(await new Response(stream).text());
+    if (routine.v !== 1 || !Array.isArray(routine.s)) return fail();
+
+    nameEl.textContent = String(routine.n || "Shared routine").slice(0, 100);
+    document.title = nameEl.textContent + " · Stretchi";
+    const list = document.getElementById("routine-stretches");
+    let seconds = 0;
+    for (const item of routine.s.slice(0, 200)) {
+      const li = document.createElement("li");
+      li.textContent = String(item.n || "").slice(0, 100);
+      const detail = document.createElement("span");
+      if (typeof item.d === "number") {
+        detail.textContent = Math.round(item.d) + "s hold";
+        seconds += item.d + (Number(item.p) || 0);
+      } else {
+        detail.textContent = (Number(item.r) || 0) + " reps";
+      }
+      li.appendChild(detail);
+      list.appendChild(li);
+    }
+    const count = routine.s.length === 1 ? "1 stretch" : routine.s.length + " stretches";
+    document.getElementById("routine-summary").textContent =
+      seconds > 0 ? count + " · about " + Math.max(1, Math.round(seconds / 60)) + " min on the timer" : count;
+  } catch (e) {
+    fail();
+  }
+})();
+</script>

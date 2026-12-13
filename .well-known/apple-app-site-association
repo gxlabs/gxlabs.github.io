@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["57MXTRM398.co.gxlabs.Stretchi"],
+        "components": [
+          { "/": "/stretchi/routine*", "comment": "Shared Stretchi routines; the routine is in the fragment." }
+        ]
+      }
+    ]
+  }
+}
