@@ -17,7 +17,7 @@ title: "Stretchi"
     <img src="/media/stretchi-app-256.png" srcset="/media/stretchi-app-256.png 1x, /media/stretchi-app-512.png 2x" class="app-icon" alt="Stretchi app icon">
     <div>
         <h3 class="mt-0"><a href="https://apps.apple.com/us/app/id6743675758">Stretchi</a></h3>
-        <p>Stretchi is a simple, calm stretch timer for iPhone and Apple Watch. It's free and private: no ads, no account, and your data stays in your own iCloud.</p>
+        <p>Stretchi is a simple, calm stretch timer for iPhone and Apple Watch. Pay once and it's yours: no subscription, no ads, no account, and your data stays in your own iCloud.</p>
         <ul class="text-left">
             <li><strong>Keep your music on:</strong> play your meditation app or anything else. Stretchi never stops it; a soft gong just tells you when to move to the next stretch.</li>
             <li><strong>Hands-free routines:</strong> each hold is timed with a few seconds to get ready, and the routine moves along on its own.</li>
@@ -25,8 +25,9 @@ title: "Stretchi"
             <li><strong>Lock Screen:</strong> the current stretch and countdown in a Live Activity and the Dynamic Island.</li>
             <li><strong>Stretch library:</strong> over 100 stretches to add to your routines, searchable by muscle, alongside your own with photos.</li>
             <li><strong>Private:</strong> routines and history sync through your own iCloud. No ads, no account, no tracking.</li>
+            <li><strong>Share a routine:</strong> send any routine to a friend as a link. Nothing is uploaded; the routine travels in the link.</li>
         </ul>
-        <p>Download for free on the <a href="https://apps.apple.com/us/app/id6743675758">iOS App Store</a>.</p>
+        <p>Download on the <a href="https://apps.apple.com/us/app/id6743675758">iOS App Store</a>.</p>
     </div>
 </div>
 
@@ -44,7 +45,7 @@ title: "Stretchi"
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/stretchi/screenshots/03-library.png" loading="lazy" alt="Free and private: the stretch library, with your data kept in your iCloud">
+            <img src="/stretchi/screenshots/03-library.png" loading="lazy" alt="Private by design: the stretch library; no ads, no subscription, and your data stays in your iCloud">
         </figure>
     </div>
 </div>

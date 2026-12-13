@@ -8,7 +8,7 @@ parent_url: /stretchi
 
 **Privacy Policy**
 
-gxlabs LLC built the Stretchi app as a free app. This page explains what information Stretchi handles, where it is kept, and the choices you have.
+gxlabs LLC built the Stretchi app as a paid app. This page explains what information Stretchi handles, where it is kept, and the choices you have.
 
 **The short version**
 
