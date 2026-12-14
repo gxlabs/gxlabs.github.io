@@ -35,17 +35,17 @@ title: "Stretchi"
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 shot-grid">
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/stretchi/screenshots/01-session.png" loading="lazy" alt="Stretch in peace: a stretch counting down, with a soft gong between stretches over your own music">
+            <img src="/stretchi/screenshots/01-session.png" loading="lazy" alt="Stretch in peace: a stretch counting down on iPhone and Apple Watch, with a soft gong and a light tap on your watch when to move">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/stretchi/screenshots/02-watch.png" loading="lazy" alt="Stretch from your wrist: a routine running on Apple Watch beside the routines list">
+            <img src="/stretchi/screenshots/02-library.png" loading="lazy" alt="Over 100 stretches: the stretch library, sorted by the muscles each stretch works">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/stretchi/screenshots/03-library.png" loading="lazy" alt="Private by design: the stretch library; no ads, no subscription, and your data stays in your iCloud">
+            <img src="/stretchi/screenshots/03-private.png" loading="lazy" alt="Private by design: your routines list; no ads, no subscription, and your data stays in your iCloud">
         </figure>
     </div>
 </div>
