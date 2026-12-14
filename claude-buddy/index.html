@@ -5,9 +5,9 @@ head_include: now-playing-head.html
 ---
 <main>
   <h1>Claude Buddy</h1>
-  <p class="tagline">A little 8-bit Claude on a round desk display that shows what your Claude Code sessions are doing.</p>
+  <p class="tagline">Clawd, the Claude Code mascot, on a round desk display that shows what your Claude Code agents are doing.</p>
 
-  <img class="hero" src="spark.gif" alt="The pixel-art Claude sprite turning while a session is working" style="max-width: 400px; image-rendering: pixelated;">
+  <img class="hero" src="photo.jpg" alt="Claude Buddy on a desk: &quot;1 working&quot;, Clawd in a chef's hat cooking, and the agent &quot;Graphic and text sizing&quot;, Thinking for 3 seconds">
 
   <span class="pill">macOS</span>
   <span class="pill">ESP32-C6</span>
@@ -15,12 +15,14 @@ head_include: now-playing-head.html
   <span class="pill">No Claude Code settings changes</span>
 
   <h2>What it shows</h2>
+  <p>An agent is a running Claude Code session, or a subagent a session has working for it.</p>
   <ul>
-    <li><strong>Headline</strong>: <code>2 working</code> in orange, or <code>all 4 idle</code> in grey.</li>
-    <li><strong>The spark</strong>: a chunky 8-bit sprite that ticks round one notch every 0.4&nbsp;s while anything is working, breathes slowly and blinks now and then when everything is idle, hops when a session finishes, and goes grey with its eyes shut when the Mac isn't sending it anything.</li>
-    <li><strong>Session line</strong>: one session at a time, rotating every 5&nbsp;s (tap to skip), with its name and what it's doing: <code>Editing · 2m</code>, <code>Running · 40s</code>, <code>Idle · 3h</code>.</li>
-    <li><strong>Dots</strong>: one per session, orange for working, grey for idle.</li>
+    <li><strong>Headline</strong>: <code>2 working</code> in orange, or <code>no sessions</code> in grey when nothing is working.</li>
+    <li><strong>The Clawds</strong>: one per working agent. An agent working alone gets a whole animated scene chosen by what it's doing: building in a hard hat while it edits files or runs commands, posting a letter while it writes a reply or hands work to a subagent, and cooking otherwise. Several agents share the screen as plain Clawds that shrink as more start, up to 12. With nothing working, Clawd juggles; when the Mac isn't sending anything, a grey Clawd sits with its eyes shut.</li>
+    <li><strong>Agent line</strong>: what the selected agent is working on, its session name or task, and a status such as <code>Thinking · 3s</code>, <code>Editing · 2m</code> or <code>Running · 40s</code>. A session running a <code>/loop</code> carries a circular arrow, and the scene hops when an agent finishes.</li>
+    <li><strong>Swipe</strong> or tap to step through agents. Left alone, it moves to the next working agent every 5&nbsp;s.</li>
     <li>The screen dims after 10 minutes with nothing working; any touch wakes it.</li>
+    <li><strong>Not set up yet</strong>: plugged into a computer that sends it nothing, it shows a QR code that leads to the setup instructions.</li>
   </ul>
 
   <h2>Hardware</h2>
@@ -55,11 +57,12 @@ head_include: now-playing-head.html
 │ ESP32-C6  │ ◄─────────────────  │ claude_buddy.py│ ◄────────  │ ~/.claude/sessions/*.json│
 │ + display │ ──────────────────► │   (Mac side)   │            │ + transcript tails       │
 └───────────┘       CB:ACK        └────────────────┘            └──────────────────────────┘</div>
-  <p>Claude Code keeps a small JSON file for each running session. The feeder reads those, plus the tail of each busy session's transcript to tell editing from running from thinking, and sends one line a second such as <code>{"s":[{"n":"zoey-baby","k":"edit","t":125}]}</code>. No hooks, and no changes to your Claude Code settings.</p>
-  <p>Everything on screen comes from a fixed vocabulary in the firmware, sized to fit the round panel, so nothing overflows or scrolls.</p>
+  <p>Claude Code keeps a small JSON file for each running session. The feeder reads those, plus the tail of each busy session's transcript to tell editing from running from thinking, and each session's subagents. It sends one line a second such as <code>{"s":[{"i":"16ed6433","n":"Fix login redirect","k":"edit","t":125}]}</code>. No hooks, and no changes to your Claude Code settings.</p>
+  <p>The headline and status words come from a fixed vocabulary in the firmware, sized to fit the round panel. Names wrap over two lines; nothing scrolls.</p>
 
   <h2>Source code</h2>
   <p>Firmware and Mac feeder live at <a href="https://github.com/gxlabs/claude-buddy">github.com/gxlabs/claude-buddy</a>, released under the GNU GPL v3. The display and touch drivers come from <a href="/now-playing">Now Playing Display</a>.</p>
+  <p>The Clawd art comes from Autonomous's <a href="https://github.com/autonomous-ai/openharness">openharness</a> (MIT), drawn for its Harness Device.</p>
   <p>Claude Buddy is a fan project. It is not created, maintained, or endorsed by Anthropic.</p>
 
   <h2>Gratuity</h2>
