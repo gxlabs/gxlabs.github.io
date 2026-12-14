@@ -30,7 +30,7 @@ title: "Zoey Baby"
             <li><strong>Insights:</strong> trends, WHO growth percentiles, a milk check-in after naps, and reminders for pumping, bath night and vitamin D.</li>
             <li><strong>Privacy:</strong> photos that blur when you're away from home, and a full export you can import again or bring over from another app.</li>
         </ul>
-        <p>Download on the <a href="https://apps.apple.com/us/app/id6786016688">iOS App Store</a>.</p>
+        <p>Download for free on the <a href="https://apps.apple.com/us/app/id6786016688">iOS App Store</a>.</p>
         <p>Setting up the sensors? See the <a href="/zoey-baby/home-assistant">Home Assistant guide</a>. Coming from another app? See the <a href="/zoey-baby/export-converter">import format guide</a>.</p>
     </div>
 </div>
