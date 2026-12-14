@@ -35,7 +35,7 @@ head_include: now-playing-head.html
 
   <h3>1. Flash the firmware</h3>
   <p>A single merged image for the XIAO ESP32-C6, flashed to offset <code>0x0</code>.</p>
-  <a class="download" href="https://github.com/gxlabs/claude-buddy/releases/download/v1.0/claude-buddy-esp32c6.bin">Download claude-buddy-esp32c6.bin</a>
+  <a class="download" href="https://github.com/gxlabs/claude-buddy/releases/latest/download/claude-buddy-esp32c6.bin">Download claude-buddy-esp32c6.bin</a>
   <p>Easiest method: open the <a href="https://espressif.github.io/esptool-js/">ESP web tool</a> in Chrome (uses WebSerial), connect to the device, and flash the image at offset <code>0x0</code>.</p>
   <p>Or via the CLI (<code>pip install esptool</code> or <code>brew install esptool</code>):</p>
   <pre><code>esptool.py --chip esp32c6 --port /dev/cu.usbmodem* write_flash 0x0 claude-buddy-esp32c6.bin</code></pre>
