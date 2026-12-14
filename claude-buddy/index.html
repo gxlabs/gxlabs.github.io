@@ -34,14 +34,16 @@ head_include: now-playing-head.html
   <h2>Setup</h2>
 
   <h3>1. Flash the firmware</h3>
-  <p>Build and flash with <a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32c6/get-started/">ESP-IDF 5.5</a>:</p>
-  <pre><code>git clone https://github.com/gxlabs/claude-buddy.git
-cd claude-buddy/firmware
-idf.py set-target esp32c6
-idf.py build
-idf.py -p /dev/cu.usbmodem* flash</code></pre>
+  <p>A single merged image for the XIAO ESP32-C6, flashed to offset <code>0x0</code>.</p>
+  <a class="download" href="https://github.com/gxlabs/claude-buddy/releases/download/v1.0/claude-buddy-esp32c6.bin">Download claude-buddy-esp32c6.bin</a>
+  <p>Easiest method: open the <a href="https://espressif.github.io/esptool-js/">ESP web tool</a> in Chrome (uses WebSerial), connect to the device, and flash the image at offset <code>0x0</code>.</p>
+  <p>Or via the CLI (<code>pip install esptool</code> or <code>brew install esptool</code>):</p>
+  <pre><code>esptool.py --chip esp32c6 --port /dev/cu.usbmodem* write_flash 0x0 claude-buddy-esp32c6.bin</code></pre>
+  <div class="callout"><strong>Note:</strong> if <code>esptool</code> can't enter download mode automatically, hold the <code>BOOT</code> button while plugging the board in.</div>
+  <p>Or build from source with <a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32c6/get-started/">ESP-IDF 5.5</a>: <code>idf.py set-target esp32c6</code>, then <code>idf.py build flash</code> in the repo's <code>firmware/</code> folder.</p>
 
   <h3>2. Run the Mac feeder</h3>
+  <pre><code>git clone https://github.com/gxlabs/claude-buddy.git</code></pre>
   <p>A single Python script using only the standard library, run by the system <code>/usr/bin/python3</code>. The installer adds a LaunchAgent so it starts at login and reconnects whenever the display is plugged in.</p>
   <pre><code>cd claude-buddy/host
 ./claude_buddy.py --print    # see what it would send
