@@ -1,0 +1,73 @@
+---
+layout: app
+title: Claude Buddy
+head_include: now-playing-head.html
+---
+<main>
+  <h1>Claude Buddy</h1>
+  <p class="tagline">A little 8-bit Claude on a round desk display that shows what your Claude Code sessions are doing.</p>
+
+  <img class="hero" src="spark.gif" alt="The pixel-art Claude sprite turning while a session is working" style="max-width: 400px; image-rendering: pixelated;">
+
+  <span class="pill">macOS</span>
+  <span class="pill">ESP32-C6</span>
+  <span class="pill">USB-C</span>
+  <span class="pill">No Claude Code settings changes</span>
+
+  <h2>What it shows</h2>
+  <ul>
+    <li><strong>Headline</strong>: <code>2 working</code> in orange, or <code>all 4 idle</code> in grey.</li>
+    <li><strong>The spark</strong>: a chunky 8-bit sprite that ticks round one notch every 0.4&nbsp;s while anything is working, breathes slowly and blinks now and then when everything is idle, hops when a session finishes, and goes grey with its eyes shut when the Mac isn't sending it anything.</li>
+    <li><strong>Session line</strong>: one session at a time, rotating every 5&nbsp;s (tap to skip), with its name and what it's doing: <code>Editing · 2m</code>, <code>Running · 40s</code>, <code>Idle · 3h</code>.</li>
+    <li><strong>Dots</strong>: one per session, orange for working, grey for idle.</li>
+    <li>The screen dims after 10 minutes with nothing working; any touch wakes it.</li>
+  </ul>
+
+  <h2>Hardware</h2>
+  <ul>
+    <li><strong><a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html">Seeed XIAO ESP32-C6</a></strong></li>
+    <li><strong><a href="https://www.seeedstudio.com/Seeed-Studio-Round-Display-for-XIAO-p-5638.html">Seeed Round Display for XIAO</a></strong>: 240×240 with touch. The XIAO plugs into the back.</li>
+    <li>USB-C data cable (charge-only cables won't work)</li>
+  </ul>
+  <p>The same hardware runs <a href="/now-playing">Now Playing Display</a>, and the <a href="https://www.thingiverse.com/thing:6938412">Round Display case</a> fits.</p>
+
+  <h2>Setup</h2>
+
+  <h3>1. Flash the firmware</h3>
+  <p>Build and flash with <a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32c6/get-started/">ESP-IDF 5.5</a>:</p>
+  <pre><code>git clone https://github.com/gxlabs/claude-buddy.git
+cd claude-buddy/firmware
+idf.py set-target esp32c6
+idf.py build
+idf.py -p /dev/cu.usbmodem* flash</code></pre>
+
+  <h3>2. Run the Mac feeder</h3>
+  <p>A single Python script using only the standard library, run by the system <code>/usr/bin/python3</code>. The installer adds a LaunchAgent so it starts at login and reconnects whenever the display is plugged in.</p>
+  <pre><code>cd claude-buddy/host
+./claude_buddy.py --print    # see what it would send
+./install.sh                 # run at login; log: ~/Library/Logs/claude-buddy.log</code></pre>
+  <p>Remove it with <code>./install.sh uninstall</code>. Only one program can hold the serial port, so quit Now Playing Display first if it's running on the same Mac.</p>
+
+  <h2>How it works</h2>
+  <div class="diagram">┌───────────┐   JSON lines, 1/s   ┌────────────────┐   reads    ┌──────────────────────────┐
+│ ESP32-C6  │ ◄─────────────────  │ claude_buddy.py│ ◄────────  │ ~/.claude/sessions/*.json│
+│ + display │ ──────────────────► │   (Mac side)   │            │ + transcript tails       │
+└───────────┘       CB:ACK        └────────────────┘            └──────────────────────────┘</div>
+  <p>Claude Code keeps a small JSON file for each running session. The feeder reads those, plus the tail of each busy session's transcript to tell editing from running from thinking, and sends one line a second such as <code>{"s":[{"n":"zoey-baby","k":"edit","t":125}]}</code>. No hooks, and no changes to your Claude Code settings.</p>
+  <p>Everything on screen comes from a fixed vocabulary in the firmware, sized to fit the round panel, so nothing overflows or scrolls.</p>
+
+  <h2>Source code</h2>
+  <p>Firmware and Mac feeder live at <a href="https://github.com/gxlabs/claude-buddy">github.com/gxlabs/claude-buddy</a>, released under the GNU GPL v3. The display and touch drivers come from <a href="/now-playing">Now Playing Display</a>.</p>
+  <p>Claude Buddy is a fan project. It is not created, maintained, or endorsed by Anthropic.</p>
+
+  <h2>Gratuity</h2>
+  <p>If this made your desk a little nicer, you can support further work here:</p>
+  <div class="bmc">
+    <a href="https://buymeacoffee.com/gxlabs"><img src="/now-playing/bmc-qr.png" alt="Buy Me a Coffee QR code"></a>
+    <div class="bmc-text">
+      <p>Scan the QR code, or visit:</p>
+      <p><a href="https://buymeacoffee.com/gxlabs">buymeacoffee.com/gxlabs</a></p>
+    </div>
+  </div>
+
+</main>
