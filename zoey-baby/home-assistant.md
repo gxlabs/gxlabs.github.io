@@ -17,7 +17,9 @@ parent_url: /zoey-baby
 Zoey Baby can read live sensor values out of your own Home Assistant
 instance. A smart sock gives heart rate, oxygen and sleep state.
 Readings show on the Home screen, and with sleep tracking on, naps
-land on the timeline that nobody had to log.
+land on the timeline that nobody had to log. A crib camera, a room
+thermometer and an in-crib sensor put a live view of the crib on Home
+and on a Home Screen widget while your baby is in it.
 
 Your phone talks to your Home Assistant directly. Nothing routes
 through a gxlabs server, and the credentials stay on your devices.
@@ -31,16 +33,17 @@ If you don't run one yet, start with the
 Zoey Baby needs no add-on and no custom component of its own, just an
 instance you can sign in to.
 
-### 2. Your smart sock, set up in Home Assistant
+### 2. Your devices, set up in Home Assistant
 
 Zoey Baby reads entities, it doesn't talk to the devices. Getting your
-sock into Home Assistant is a Home Assistant job: an official
+sock, baby monitor or thermometer into Home Assistant is a Home
+Assistant job: an official
 [integration](https://www.home-assistant.io/integrations/), a community
 integration, or an add-on, whichever one covers your hardware. Once the
 device's entities report a value in Home Assistant, Zoey Baby can read
 it.
 
-The app only lists `sensor.` and `binary_sensor.` entities.
+The app lists `sensor.`, `binary_sensor.` and `camera.` entities.
 
 ### 3. A URL that works away from the house
 
@@ -105,6 +108,54 @@ Sensor settings live on the family record, so a partner who joined your
 iCloud share picks up the same URL, token and entity choices without
 typing any of it again.
 
+## Crib camera
+
+Below the sock's slots, the **Crib** section under Sensors takes three
+more:
+
+| Slot | Entity | What it reads |
+| --- | --- | --- |
+| In crib | [`binary_sensor`][binary] | on while your baby is in the crib |
+| Room temperature | [`sensor`][sensor] | a number, in °F or °C |
+| Camera | [`camera`][camera] | a still from the crib camera |
+
+[camera]: https://www.home-assistant.io/integrations/camera/
+
+Many baby monitors expose an in-bed or in-crib sensor and a room
+temperature alongside the camera itself. Any `binary_sensor` that is on
+while your baby is in the crib will do, including one you build
+yourself in Home Assistant.
+
+Once you pick a camera, a still from it shows under the picker so you
+can check it's the right one.
+
+### On Home
+
+Turn on **Show on Home** and, while the in-crib sensor is on, the
+profile photo at the top of Home becomes the crib camera, refreshed
+every ten seconds while the app is open. Tap it to see it full screen.
+The room temperature sits in its corner, blue when the room is too cold
+and red when it's too warm. **Too warm at** and **Too cold at** set
+where those start, 73°F and 68°F unless you change them. When your baby
+leaves the crib, Home goes back to the photo.
+
+### The Crib camera widget
+
+Add the **Crib camera** widget to your Home Screen. While your baby is
+in the crib it shows the camera with the room temperature and how long
+they have been asleep or awake. Out of the crib it shows today's totals
+instead. The widget asks Home Assistant for a fresh frame about every
+15 minutes, which is as often as iOS allows, and right away when you
+tap its refresh button.
+
+### Kept on each phone
+
+Unlike the sock's slots, the crib settings stay on the phone you set
+them on, and so does **Show on Home**, so each parent chooses whether
+the camera takes over their Home screen. A partner picks the same
+entities on their own phone. An exported backup carries them, so
+restoring it on a new phone brings them back.
+
 ## Automatic nap creation
 
 Pick a sleep sensor and an **Automatic nap creation** section appears
@@ -146,6 +197,15 @@ Create a fresh token and paste it in.
 sensors."** The connection is fine and the device isn't in Home
 Assistant. Check the integration for your sock is set up and
 that its entities aren't disabled.
+
+**The crib camera widget says to set up a camera.** It needs a camera
+picked under Settings, then Sensors, then Crib, on this phone. Tap the
+widget to go straight there, then open the app once so the widget
+picks up the choice.
+
+**The camera never replaces the photo on Home.** Check **Show on Home**
+is on, and that the in-crib sensor reads on in Home Assistant while
+your baby is in the crib.
 
 **It works at home and not out.** Open the same URL in Safari on your
 phone with wifi off. A local address won't load, by design, and that is
