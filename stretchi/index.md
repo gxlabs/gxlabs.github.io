@@ -20,8 +20,9 @@ title: "Stretchi"
         <p>Stretchi is a simple, calm stretch timer for iPhone and Apple Watch. Pay once and it's yours: no subscription, no ads, no account, and your data stays in your own iCloud.</p>
         <ul class="text-left">
             <li><strong>Keep your music on:</strong> play your meditation app or anything else. Stretchi never stops it; a soft gong just tells you when to move to the next stretch.</li>
+            <li><strong>Ready-made routines:</strong> start from a morning wake-up, a desk break, lower back relief and more, then make them your own.</li>
             <li><strong>Hands-free routines:</strong> each hold is timed with a few seconds to get ready, and the routine moves along on its own.</li>
-            <li><strong>Apple Watch:</strong> stretch from your wrist with gentle taps, and each session is saved to Health as a Flexibility workout.</li>
+            <li><strong>Apple Watch:</strong> stretch from your wrist with a big countdown ring and gentle taps, and each session is saved to Health as a Flexibility workout with its calories and heart rate.</li>
             <li><strong>Lock Screen:</strong> the current stretch and countdown in a Live Activity and the Dynamic Island.</li>
             <li><strong>Stretch library:</strong> over 100 stretches to add to your routines, searchable by muscle, alongside your own with photos.</li>
             <li><strong>Private:</strong> routines and history sync through your own iCloud. No ads, no account, no tracking.</li>
