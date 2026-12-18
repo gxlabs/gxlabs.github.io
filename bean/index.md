@@ -28,7 +28,7 @@ title: "Bean: coffee reviews"
             <li>Follow friends, like and comment on their cups, and choose who sees each review: everyone, people who follow you, or just you.</li>
             <li>Your stats: cups this month, beans and roasters tried, your brew methods and top tastes. Export everything, photos included, as a ZIP.</li>
         </ul>
-        <p>Download on the <a href="https://apps.apple.com/us/app/id6821039584">iOS App Store</a>.</p>
+        <p>Download on the <a href="https://apps.apple.com/us/app/id6821039584">iOS App Store</a>, or use it on the web at <a href="https://bean.gxlabs.co">bean.gxlabs.co</a>.</p>
         <p>
             <a href="/bean/support">Support</a> ·
             <a href="/bean/privacy-policy">Privacy policy</a> ·

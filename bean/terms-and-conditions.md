@@ -8,7 +8,7 @@ parent_url: /bean
 
 **Terms & Conditions**
 
-By downloading or using the Bean: coffee reviews app ("Bean"), these terms will automatically apply to you, so please read them carefully before using the app. You're not allowed to copy or modify the app, any part of the app, or our trademarks in any way. You're not allowed to attempt to extract the source code of the app, translate the app into other languages, or make derivative versions. The app itself, and all the trademarks, copyright, database rights and other intellectual property rights related to it, belong to gxlabs LLC.
+By downloading or using the Bean: coffee reviews app or its website at bean.gxlabs.co (together, "Bean"), these terms will automatically apply to you, so please read them carefully before using the app. Where these terms say "the app", they mean the website too. You're not allowed to copy or modify the app, any part of the app, or our trademarks in any way. You're not allowed to attempt to extract the source code of the app, translate the app into other languages, or make derivative versions. The app itself, and all the trademarks, copyright, database rights and other intellectual property rights related to it, belong to gxlabs LLC.
 
 gxlabs LLC is committed to ensuring that the app is as useful and efficient as possible. For that reason, we reserve the right to make changes to the app or to charge for its services, at any time and for any reason. We will never charge you for the app or its services without making it very clear to you exactly what you're paying for.
 
@@ -47,7 +47,7 @@ You can stop using Bean and delete your account at any time from Profile → Set
 
 We may update these Terms and Conditions from time to time. Changes will be posted on this page, so please review it periodically.
 
-These terms and conditions are effective as of 2026-10-09
+These terms and conditions are effective as of 2026-12-18
 
 **Contact Us**
 

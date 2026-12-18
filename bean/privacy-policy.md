@@ -8,7 +8,7 @@ parent_url: /bean
 
 **Privacy Policy**
 
-gxlabs LLC built the Bean: coffee reviews app ("Bean") as a free app. This SERVICE is provided by gxlabs LLC and is intended for use as is.
+gxlabs LLC built the Bean: coffee reviews app and website at bean.gxlabs.co (together, "Bean") as a free service. This SERVICE is provided by gxlabs LLC and is intended for use as is.
 
 This page explains what information Bean collects, how it is used, and the choices you have. If you use Bean, you agree to the collection and use of information as described in this policy. We will not use or share your information with anyone except as described here.
 
@@ -41,15 +41,15 @@ Your name, profile photo, bio, and statistics (such as number of reviews and fol
 
 **Where your information is stored**
 
-Bean's data is stored on servers operated by gxlabs LLC in the United States, and is transmitted over encrypted HTTPS connections. Your sign-in session is kept in your device's Keychain.
+Bean's data is stored on servers operated by gxlabs LLC in the United States, and is transmitted over encrypted HTTPS connections. Your sign-in session is kept in your device's Keychain in the app, and in your browser's local storage on the website. The website uses no cookies and no analytics.
 
 **Third parties**
 
-Sign in with Apple is provided by Apple and is subject to [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). The app uses Apple Maps to search for and display purchase locations. We do not share your information with any other third party, except where required by law.
+Sign in with Apple is provided by Apple and is subject to [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). The app uses Apple Maps to search for and display purchase locations. The website shows maps from [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy) and searches for places with [Photon by Komoot](https://www.komoot.com/privacy); your browser sends those services the map area you view or the place you search for, along with your IP address. We do not share your information with any other third party, except where required by law.
 
 **Data retention and deletion**
 
-We keep your information for as long as you have an account. You can delete your account at any time in the app under Profile → Settings → Delete account. This permanently deletes your profile, reviews, comments, likes, and follows. Beans and roasters you added stay in the shared catalogue, without any link to you. Deleted data may remain in server backups for up to seven months before those backups are overwritten. You can also email us to request deletion.
+We keep your information for as long as you have an account. You can delete your account at any time in the app or on the website under Settings → Delete account. This permanently deletes your profile, reviews, comments, likes, and follows. Beans and roasters you added stay in the shared catalogue, without any link to you. Deleted data may remain in server backups for up to seven months before those backups are overwritten. You can also email us to request deletion.
 
 **Security**
 
@@ -63,7 +63,7 @@ Bean is not directed at anyone under the age of 13. We do not knowingly collect 
 
 We may update this Privacy Policy from time to time. Changes will be posted on this page, so please review it periodically.
 
-This policy is effective as of 2026-10-09
+This policy is effective as of 2026-12-18
 
 **Contact Us**
 
