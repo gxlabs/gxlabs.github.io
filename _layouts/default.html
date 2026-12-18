@@ -11,6 +11,13 @@ layout: base
   .rounded-4 {
     border-radius: 22%;
   }
+  /* Apps no longer on the App Store: grayed out, still readable. */
+  .retired {
+    opacity: 0.5;
+  }
+  .retired img {
+    filter: grayscale(100%);
+  }
 </style>
 
 {% if page.url == "/" %}
