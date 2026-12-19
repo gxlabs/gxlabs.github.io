@@ -39,6 +39,10 @@ We do not sell your information or use it for tracking. Bean contains no analyti
 
 The app shows banner adverts for other apps through [Kickstart Exchange](https://exchange.kickstart.tools), partway down the Home feed and on bean pages. Kickstart Exchange matches apps, not people: it does not track you or your device or build a profile of you. To show and count adverts, it receives app-level details such as which app is showing the advert, your App Store country, and how many times adverts were shown and tapped, none of it tied to you. See the [Kickstart Exchange privacy notice](https://exchange.kickstart.tools/privacy) for details. The website shows no adverts.
 
+**Feature requests**
+
+Settings → Suggest a feature opens a feature-request board run by [Kickstart Signal](https://signal.kickstart.tools), where you can read, vote on, and suggest features. Only what you choose to submit is sent (a suggestion's title and description, comments, and votes), together with a random installation identifier that the board creates the first time you vote or submit something, so your vote can be undone and isn't counted twice. It is not linked to your Bean account, not derived from you or your device, and not used to track you. Suggestions and comments stay private until we approve them. Bean sends the board nothing else about you. See the [Kickstart Signal privacy notice](https://signal.kickstart.tools/privacy) for details; to have something you submitted removed, contact us.
+
 **Buying beans**
 
 A bean's Buy button opens the roaster's own shop. For some roasters the link carries an affiliate code, so gxlabs LLC may earn a commission if you buy; this is shown next to the button. When you tap Buy, we record which bean and roaster it was for and when, but not who tapped it. What you do on the roaster's site, including any purchase, is covered by that shop's and its affiliate network's own privacy policies.
