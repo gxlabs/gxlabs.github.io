@@ -33,7 +33,15 @@ Photos you upload are resized and re-encoded on our server, which removes embedd
 
 Your information is used only to run Bean: to sign you in, show your reviews and profile to the people you choose, show you reviews from others, and calculate ratings for beans and roasters. Average ratings only include reviews shared with everyone.
 
-We do not sell your information, show ads, or use your information for tracking. Bean contains no analytics, advertising, or crash-reporting SDKs.
+We do not sell your information or use it for tracking. Bean contains no analytics or crash-reporting SDKs.
+
+**Adverts**
+
+The app shows banner adverts for other apps through [Kickstart Exchange](https://exchange.kickstart.tools), partway down the Home feed and on bean pages. Kickstart Exchange matches apps, not people: it does not track you or your device or build a profile of you. To show and count adverts, it receives app-level details such as which app is showing the advert, your App Store country, and how many times adverts were shown and tapped, none of it tied to you. See the [Kickstart Exchange privacy notice](https://exchange.kickstart.tools/privacy) for details. The website shows no adverts.
+
+**Buying beans**
+
+A bean's Buy button opens the roaster's own shop. For some roasters the link carries an affiliate code, so gxlabs LLC may earn a commission if you buy; this is shown next to the button. When you tap Buy, we record which bean and roaster it was for and when, but not who tapped it. What you do on the roaster's site, including any purchase, is covered by that shop's and its affiliate network's own privacy policies.
 
 **Who can see your content**
 
@@ -63,7 +71,7 @@ Bean is not directed at anyone under the age of 13. We do not knowingly collect 
 
 We may update this Privacy Policy from time to time. Changes will be posted on this page, so please review it periodically.
 
-This policy is effective as of 2026-12-18
+This policy is effective as of 2026-12-19
 
 **Contact Us**
 
