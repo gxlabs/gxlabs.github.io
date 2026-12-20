@@ -17,7 +17,7 @@ title: "Bean: coffee reviews"
     <img src="/media/bean-app-256.png" srcset="/media/bean-app-256.png 1x, /media/bean-app-512.png 2x" class="app-icon" alt="Bean app icon">
     <div>
         <h3 class="mt-0"><a href="/bean">Bean: coffee reviews</a></h3>
-        <p>A coffee log for people who care which bag they're brewing. Rate every cup, find your next bag, and see what your friends are drinking.</p>
+        <p>Keep track of every coffee you brew: rate each cup, find your next favorite bag, and see what your friends are drinking.</p>
         <ul class="text-left">
             <li>Log a cup in seconds: rating, brew method, tasting notes, a photo, and where you bought the bag.</li>
             <li>Dial in espresso: dose, yield, grind and grinder on every cup, prefilled from your last cup of the same bean. Your machine and grinder live in My gear.</li>
