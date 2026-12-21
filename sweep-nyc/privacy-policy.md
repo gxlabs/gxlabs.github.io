@@ -12,7 +12,7 @@ gxlabs LLC built the Sweep NYC app as a free app. This SERVICE is provided by gx
 
 **The short version**
 
-Sweep NYC has no accounts and no servers of its own. gxlabs LLC does not collect, receive, store or sell any information about you. Everything the app knows about you stays on your iPhone.
+Sweep NYC has no accounts and no backend of its own. gxlabs LLC does not collect, receive, store or sell any information about you. Everything the app knows about you stays on your iPhone.
 
 **What stays on your device**
 
@@ -24,10 +24,11 @@ Deleting the app deletes all of it.
 
 **What leaves your device, and where it goes**
 
-The app works from public data. To get that data, your iPhone talks directly to these services. None of the requests go through gxlabs LLC, and none include your name, an account, or an advertising identifier.
+The app works from public data. To get that data, your iPhone talks directly to these services. None of the requests reach a gxlabs LLC backend, and none include your name, an account, or an advertising identifier.
 
 *   **NYC Open Data (data.cityofnewyork.us).** When you watch a license plate, the app sends that plate number and its state to the city's open data service to look up tickets, boots and tows. If the street data bundled with the app cannot be read, the app may also send the location of your pin to look up nearby parking signs.
 *   **nyc.gov and NYC 311.** The app downloads the city's alternate side parking suspension calendar and today's status. These requests are the same for everyone and carry nothing about you.
+*   **gxlabs.co (hosted on GitHub Pages).** About once a week the app checks a small public file on the gxlabs website to see whether newer street data is available, and downloads it if so. The request is the same for everyone and carries nothing about you. gxlabs LLC does not log or receive it; GitHub, which hosts the site, may log the IP address like any web host.
 *   **Apple Maps.** The map is provided by Apple, which receives the area of the map you are viewing. This is subject to [Apple's Privacy Policy](https://www.apple.com/privacy/).
 
 Like any internet request, these reveal your IP address to the service being contacted. Their use of it is governed by their own privacy policies.
