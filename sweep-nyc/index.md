@@ -36,7 +36,8 @@ title: "Sweep NYC: street cleaning reminders"
         <p>
             <a href="/sweep-nyc/support">Support</a> ·
             <a href="/sweep-nyc/privacy-policy">Privacy policy</a> ·
-            <a href="/sweep-nyc/terms-and-conditions">Terms and conditions</a>
+            <a href="/sweep-nyc/terms-and-conditions">Terms and conditions</a> ·
+            <a href="https://github.com/gxlabs/sweep-nyc-ios">Source code</a>
         </p>
     </div>
 </div>
