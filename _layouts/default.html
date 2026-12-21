@@ -11,6 +11,11 @@ layout: base
   .rounded-4 {
     border-radius: 22%;
   }
+  /* Safari's Adaptive Dark Mode (27.3) inverts simple two-colour images, which turns a flat app
+     icon into a white square. Images keep their own colours; the rest of the page may still darken. */
+  img {
+    color-scheme: light only;
+  }
   /* Apps no longer on the App Store: grayed out, still readable. */
   .retired {
     opacity: 0.5;
