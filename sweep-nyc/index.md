@@ -15,7 +15,7 @@ title: "Sweep NYC: street cleaning reminders"
 </style>
 
 <div class="app-hero mb-4">
-    <img src="/media/sweep-nyc-header.jpg" alt="Sweep NYC: street cleaning reminders and ticket alerts for New York City. Free. No account. No data collected.">
+    <img src="/media/sweep-nyc-header.png" alt="Sweep NYC: street cleaning reminders and ticket alerts for New York City. Free. No account. No data collected.">
 </div>
 
 <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-left app-header mb-4">
