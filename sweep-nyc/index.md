@@ -47,12 +47,12 @@ title: "Sweep NYC: ASP Street Cleaning"
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 shot-grid">
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/sweep-nyc/screenshots/1-move-your-car.png" loading="lazy" alt="Know when to move: no ticket, no problem">
+            <img src="/sweep-nyc/screenshots/1-free-private.png" loading="lazy" alt="Free. No account. No data collected.">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/sweep-nyc/screenshots/2-free-private.png" loading="lazy" alt="Free. No account. No data collected.">
+            <img src="/sweep-nyc/screenshots/2-move-your-car.png" loading="lazy" alt="Know when to move: no ticket, no problem">
         </figure>
     </div>
     <div class="col mb-4">

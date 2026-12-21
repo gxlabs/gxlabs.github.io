@@ -1,4 +1,4 @@
-# The Zoey Baby pages carry the app's own icon; the rest of the site
+# The Zoey Baby and Sweep NYC pages carry the app's own icon; the rest of the site
 # falls back to the gxlabs mark in _layouts/base.html.
 defaults:
   - scope:
@@ -6,6 +6,11 @@ defaults:
     values:
       favicon: "/media/zoey-baby-app-32.png"
       touch_icon: "/media/zoey-baby-app-180.png"
+  - scope:
+      path: "sweep-nyc"
+    values:
+      favicon: "/media/sweep-nyc-app-32.png"
+      touch_icon: "/media/sweep-nyc-app-180.png"
 
 # Served for Stretchi's universal links (shared routines).
 include:
