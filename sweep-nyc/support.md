@@ -10,7 +10,7 @@ Please contact: enquiries@gxlabs.co
 
 **The app shows the wrong rule or the wrong side of the street**
 
-Open the Parking tab and tap **Switch** to flip to the other side, or move the map so the pin sits on your car and tap **Park here**. Sign data comes from the city and can be out of date: the sign on the street always wins.
+Open the Parking tab, move the map so the pin sits on your side of the street, and tap **Park here**. Sign data comes from the city and can be out of date: the sign on the street always wins.
 
 **I didn't get a reminder**
 
