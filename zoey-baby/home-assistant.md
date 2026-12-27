@@ -22,7 +22,8 @@ thermometer and an in-crib sensor put a live view of the crib on Home
 and on a Home Screen widget while your baby is in it.
 
 Your phone talks to your Home Assistant directly. Nothing routes
-through a gxlabs server, and the credentials stay on your devices.
+through a gxlabs server. The credentials are kept on your devices and in
+your own iCloud, where a partner you share with picks them up too.
 
 ## What you need
 

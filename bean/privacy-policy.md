@@ -22,12 +22,25 @@ When you sign in with Apple, we receive:
 
 When you use Bean, we store the content you create:
 
-*   Your profile: display name, bio, and profile photo.
-*   Reviews: the bean, rating, brew method, tasting notes, comments, photo, who can see it, and (if you add one) the name, address, and map location of where you bought the coffee.
+*   Your profile: display name, bio, profile photo, and the coffee gear you list (machines, grinders, and brewers).
+*   Your settings: who sees your reviews by default, which notifications you get, and whether people can find you by name.
+*   Reviews: the bean, rating, brew method, tasting notes, photo, who can see it, and anything else you add: your recipe (such as dose, yield, water, time, grinder, and equipment), the bag's price, size, and roast date, and where you bought the coffee (the name, address, and map location of a shop, or a shop's web address).
 *   Beans, roasters, and tastes you add.
-*   Likes, comments, who you follow, and reports you submit.
+*   Likes, comments, the people, roasters, beans, and tastes you follow, beans you save, and reports you submit.
 
 Photos you upload are resized and re-encoded on our server, which removes embedded metadata such as the photo's GPS location.
+
+**Location**
+
+If you allow it, the app or website sends your current location (to within about 10 meters) to our server to show beans people buy near you. We do not save it to your account or our database, but it can appear in our server's request logs, described below. On the website, your location is also sent to the place search service named under Third parties, so nearby places come first.
+
+**Notifications**
+
+If you turn on notifications, we store a push token for your device so we can reach it, and send each notification through Apple's push notification service. A notification's text can include names, the bean, and the start of a comment. The token is deleted when you sign out or delete your account.
+
+**Server logs and alerts**
+
+Like most servers, ours logs each request it receives, including the IP address it came from and the address requested. When someone signs up or posts a review, our server also sends gxlabs LLC an internal alert so we can keep an eye on what is posted: the person's name, the bean, and the rating, and the review's notes unless the review is visible only to you. These alerts go to a private notification system operated by gxlabs LLC and to the server's logs.
 
 **How we use your information**
 
@@ -51,7 +64,9 @@ A bean's Buy button opens the roaster's own shop. For some roasters the link car
 
 **Who can see your content**
 
-Your name, profile photo, bio, and statistics (such as number of reviews and followers) are visible to other Bean users. Each review is visible to everyone, only to people who follow you, or only to you, depending on the setting you choose for that review. A review that is not visible to everyone still adds its rating to the bean's and roaster's average, as described above, without showing the review or who wrote it. Comments and likes are visible to anyone who can see the review.
+Your name, profile photo, bio, gear, statistics (such as number of reviews and followers), and the lists of who you follow and who follows you are public: anyone can see them, including people who are not signed in, and so can your reviews that are visible to everyone. Each review is visible to everyone, only to people who follow you, or only to you, depending on the setting you choose for that review. A review that is not visible to everyone still adds its rating to the bean's and roaster's average, as described above, without showing the review or who wrote it. Comments and likes are visible to anyone who can see the review.
+
+To moderate Bean, a small number of accounts designated by gxlabs LLC can read every review, including reviews visible only to followers or only to you. These accounts cannot like or comment on a review that is not shared with them.
 
 **Where your information is stored**
 
@@ -59,11 +74,11 @@ Bean's data is stored on servers operated by gxlabs LLC in the United States, an
 
 **Third parties**
 
-Sign in with Apple is provided by Apple and is subject to [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). The app uses Apple Maps to search for and display purchase locations. The website shows maps from [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy) and searches for places with [Photon by Komoot](https://www.komoot.com/privacy); your browser sends those services the map area you view or the place you search for, along with your IP address. We do not share your information with any other third party, except where required by law.
+Sign in with Apple is provided by Apple and is subject to [Apple's Privacy Policy](https://www.apple.com/legal/privacy/). The app uses Apple Maps to search for and display purchase locations. The website shows maps from [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy) and searches for places with [Photon by Komoot](https://www.komoot.com/privacy); your browser sends those services the map area you view or the place you search for, along with your IP address. Notifications are delivered by Apple, as described above. Some bean and roaster pictures load directly from the roaster's own shop, which then sees your IP address. We do not share your information with any other third party, except where required by law.
 
 **Data retention and deletion**
 
-We keep your information for as long as you have an account. You can delete your account at any time in the app or on the website under Settings → Delete account. This permanently deletes your profile, reviews, comments, likes, and follows. Beans and roasters you added stay in the shared catalogue, without any link to you. Deleted data may remain in server backups for up to seven months before those backups are overwritten. You can also email us to request deletion.
+We keep your information for as long as you have an account. You can delete your account at any time in the app or on the website under Settings → Delete account. This permanently deletes your profile, reviews, comments, likes, and follows. Beans and roasters you added stay in the shared catalogue, without any link to you. Reports you submitted are kept, also without a link to you. Deleted data may remain in server backups for up to seven months before those backups are overwritten. You can also email us to request deletion.
 
 **Security**
 

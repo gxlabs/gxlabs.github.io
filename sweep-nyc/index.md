@@ -32,7 +32,7 @@ title: "Sweep NYC: ASP Street Cleaning"
             <li>Save your spot automatically when CarPlay or your car's Bluetooth disconnects, with a Shortcuts automation.</li>
             <li>See the upcoming cleaning days for your block, and add the city's suspension calendar to your Calendar app from Settings.</li>
         </ul>
-        <p><strong>Free as the public city data it uses.</strong> There is no account, no ads and no tracking. Your parking spot and license plates stay on your iPhone.</p>
+        <p><strong>Free as the public city data it uses.</strong> There is no account, no ads and no tracking. Your parking spot and license plates are stored only on your iPhone; a plate you watch is sent only to the city's public records to look up tickets.</p>
         <p>Coming soon to the iOS App Store.</p>
         <p>
             <a href="/sweep-nyc/support">Support</a> ·

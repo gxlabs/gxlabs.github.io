@@ -18,9 +18,29 @@ The terms used in this Privacy Policy have the same meanings as in our Terms and
 
 **Information Collection and Use**
 
-For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information, including but not limited to your child's name, date of birth, sex, profile photo, and health-adjacent event data (feedings, diapers, sleep sessions, pumping sessions, and growth measurements). This information is stored in your own iCloud account via CloudKit and is not transmitted to gxlabs LLC or any third-party server. When you use the CloudKit sharing feature to invite a partner, your data is synced through Apple's iCloud infrastructure to any device you have explicitly shared with, and is subject to [Apple's Privacy Policy](https://www.apple.com/privacy/).
+For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information, including but not limited to your child's name, date of birth, sex, profile photo, and health-adjacent event data (feedings, solids, diapers, sleep sessions, pumping sessions, baths, temperatures, medication, milestones, and growth measurements), along with any photos, Live Photos, comments, and reactions you add to events. This information is stored in your own iCloud account via CloudKit and is not transmitted to gxlabs LLC. It goes to no server other than Apple's and, if you set one up, your own Home Assistant. Your preferences and reminders also sync between your devices through iCloud, the Apple Watch app receives what it needs from your iPhone, and the Mac app keeps a copy of your family's records and photos on that Mac.
 
-If you configure the optional Home Assistant integration, the app makes requests directly from your device to the Home Assistant instance you specify (typically on your local network). Credentials for that integration are stored in the iOS Keychain on your device and are never transmitted to gxlabs LLC.
+**Sharing with caregivers**
+
+When you use the CloudKit sharing feature to invite a partner or caregiver, everything described above is synced through Apple's iCloud infrastructure to the people you share with, and is subject to [Apple's Privacy Policy](https://www.apple.com/privacy/). They can read and change it. If you have connected Home Assistant, they also receive that connection, including its address and access token, so it works on their devices without setting it up again. People sharing a family can see each other's names and the email address or phone number of the Apple Account each joined with, as provided by Apple, and comments and reactions show the name of the person who made them.
+
+If you invite someone with a link or QR code instead of choosing a person, anyone who has that link can join and gets the same access, until you stop sharing. Only give the link to people you trust.
+
+Caregiver Sharing is a one-time purchase made through Apple. gxlabs LLC does not receive your payment details.
+
+**Home Assistant**
+
+If you configure the optional Home Assistant integration, the app, its widget, and the Mac app make requests directly from your devices to the Home Assistant instance you specify (typically on your local network). The app reads the sensors you choose, such as sleep state, room temperature, and heart rate and oxygen from a smart sock, and pictures from a crib camera you choose. Crib pictures are kept on your device while your baby naps, and one picture and a timelapse are saved with each nap, so they are stored in your iCloud and shared with your caregivers like the rest of the nap.
+
+The address and access token for that integration are stored in the iOS Keychain on your device. They are also stored with your family's data in your iCloud account, so your other devices and the caregivers you share with can use the same connection. They are never transmitted to gxlabs LLC. If the address you enter starts with http rather than https, requests to it, including the token, are not encrypted in transit.
+
+**Location**
+
+If you turn on blurring photos away from home, the app uses your location on your device to tell whether you are at home. Your home location is stored only on that device. It is sent to Apple to look up its address and show it on a map, and to no one else.
+
+**Exporting and deleting your data**
+
+In Settings → Privacy & data you can export your records and photos as a ZIP file, and delete all data, which erases it from the app and from your iCloud. The export is not encrypted, apart from the Home Assistant address and token, so keep it somewhere safe.
 
 **Log Data**
 
@@ -32,11 +52,11 @@ The app does not use cookies.
 
 **Service Providers**
 
-We use [Apple iCloud / CloudKit](https://www.apple.com/legal/internet-services/icloud/) to store and sync your data across your own devices and any devices you have shared with. We do not employ additional third-party service providers.
+We use [Apple iCloud / CloudKit](https://www.apple.com/legal/internet-services/icloud/) to store and sync your data across your own devices and any devices you have shared with, and Apple Maps for the optional home location. We do not employ additional third-party service providers.
 
 **Security**
 
-Your data is stored in your own iCloud account and, when you enable the Home Assistant integration, on your own Home Assistant instance. We strive to use commercially acceptable means to protect the data the app handles on your device (for example, storing Home Assistant credentials in the iOS Keychain). But remember that no method of transmission over the internet, or method of electronic storage, is 100% secure and reliable, and we cannot guarantee its absolute security.
+Your data is stored in your own iCloud account and, when you enable the Home Assistant integration, on your own Home Assistant instance. We strive to use commercially acceptable means to protect the data the app handles on your device (for example, keeping Home Assistant credentials in the iOS Keychain on each device). But remember that no method of transmission over the internet, or method of electronic storage, is 100% secure and reliable, and we cannot guarantee its absolute security.
 
 **Links to Other Sites**
 
@@ -50,7 +70,7 @@ The Zoey Baby app is intended for parents and caregivers to track information ab
 
 We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
 
-This policy is effective as of 2026-07-07
+This policy is effective as of 2026-12-27
 
 **Contact Us**
 

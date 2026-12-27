@@ -20,20 +20,20 @@ Stretchi has no accounts, no ads and no tracking. gxlabs LLC does not run any se
 *   The history of sessions you have done.
 *   Your settings, such as sounds and Apple Watch taps.
 
-Routines, stretches and history are stored in your private iCloud database using Apple's CloudKit, so they sync between your own devices. Only you can see them; gxlabs LLC has no access to them. Settings are kept on your device. The Apple Watch app keeps a copy of your routines on the watch so it works without your iPhone, and sends sessions done on the watch back to your iPhone directly.
+Routines, stretches and history are stored in your private iCloud database using Apple's CloudKit, so they sync between your own devices. Only you can see them; gxlabs LLC has no access to them. Settings are kept on your device. Routine names are also made available to Siri and Shortcuts on your device, so you can start a routine by name. The Apple Watch app keeps a copy of your routines on the watch so it works without your iPhone, and sends sessions done on the watch back to your iPhone directly.
 
 **Sharing routines**
 
-When you share a routine, its name and its stretches' names, times and reps are written into the link itself, after the `#`. Photos are not included. Browsers never send that part of a link to a server, so the routine is not stored online or seen by gxlabs LLC; it goes only where you send the link. Anyone with the link can see the routine.
+When you share a routine, its name and its stretches' names, times (including get-ready times) and reps are written into the link itself, after the `#`. Photos are not included. Browsers never send that part of a link to a server, so the routine is not stored online or seen by gxlabs LLC; it goes only where you send the link. Anyone with the link can see the routine.
 
 **Apple Health**
 
 If you allow it, Stretchi uses Apple Health (HealthKit) to:
 
 *   Save stretching sessions done with Apple Watch as Flexibility workouts.
-*   Read your heart rate and active energy during those sessions, so the workout is complete.
+*   Read your heart rate and your active and resting energy during those sessions, and save them with the workout, so the workout is complete.
 
-Your iPhone also uses Health permission to open the Stretchi watch app when you start a session on your phone. Health data stays in Apple Health on your devices. It is never sent to gxlabs LLC, never used for advertising or marketing, and never shared with anyone. You can change or remove access at any time in the Health app, or in Settings → Health → Data Access & Devices.
+Your iPhone asks for the same Health permission, which it uses to open the Stretchi watch app when you start a session on your phone. Health data stays in Apple Health on your devices. It is never sent to gxlabs LLC, never used for advertising or marketing, and never shared with anyone. You can change or remove access at any time in the Health app, or in Settings → Health → Data Access & Devices.
 
 **Log Data**
 
@@ -63,7 +63,7 @@ Stretchi is not directed at children under 13, and gxlabs LLC does not collect p
 
 We may update this Privacy Policy from time to time. Changes will be posted on this page, so please review it periodically.
 
-This policy is effective as of 2026-12-13
+This policy is effective as of 2026-12-27
 
 **Contact Us**
 
