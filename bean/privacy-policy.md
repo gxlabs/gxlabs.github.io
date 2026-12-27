@@ -31,7 +31,9 @@ Photos you upload are resized and re-encoded on our server, which removes embedd
 
 **How we use your information**
 
-Your information is used only to run Bean: to sign you in, show your reviews and profile to the people you choose, show you reviews from others, and calculate ratings for beans and roasters. Average ratings only include reviews shared with everyone.
+Your information is used only to run Bean: to sign you in, show your reviews and profile to the people you choose, show you reviews from others, and calculate ratings for beans and roasters.
+
+The rating you give in a review counts toward that bean's and roaster's average rating and number of ratings, including its averages by brew method, whoever the review is shared with. This includes reviews you share only with people who follow you and reviews you keep to yourself. Only the rating is used: the review itself, with your name, notes, and photo, stays hidden from anyone you have not shared it with.
 
 We do not sell your information or use it for tracking. Bean contains no analytics or crash-reporting SDKs.
 
@@ -49,7 +51,7 @@ A bean's Buy button opens the roaster's own shop. For some roasters the link car
 
 **Who can see your content**
 
-Your name, profile photo, bio, and statistics (such as number of reviews and followers) are visible to other Bean users. Each review is visible to everyone, only to people who follow you, or only to you, depending on the setting you choose for that review. Comments and likes are visible to anyone who can see the review.
+Your name, profile photo, bio, and statistics (such as number of reviews and followers) are visible to other Bean users. Each review is visible to everyone, only to people who follow you, or only to you, depending on the setting you choose for that review. A review that is not visible to everyone still adds its rating to the bean's and roaster's average, as described above, without showing the review or who wrote it. Comments and likes are visible to anyone who can see the review.
 
 **Where your information is stored**
 
@@ -75,7 +77,7 @@ Bean is not directed at anyone under the age of 13. We do not knowingly collect 
 
 We may update this Privacy Policy from time to time. Changes will be posted on this page, so please review it periodically.
 
-This policy is effective as of 2026-12-19
+This policy is effective as of 2026-12-27
 
 **Contact Us**
 
