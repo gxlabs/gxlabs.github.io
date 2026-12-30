@@ -119,6 +119,17 @@ None of this means you should avoid naturals. Start on a washed medium
 roast or a blend made for espresso, and move on once your shots are
 repeatable.
 
+Roasters don't always put the process on the front of the bag, so it
+helps to search by it. In [Bean](/bean), the Explore tab filters beans
+by roast and process. Pick Washed with Light and Medium roast and you
+get a list of the easy ones, with ratings and tasting notes from people
+who have brewed them.
+
+<figure class="shot narrow">
+  <img src="/bean/guides/bean-search.png" loading="lazy" alt="Bean's Explore tab filtered to light roast, medium roast and washed, listing four coffees with their roaster, country, rating, tasting notes, roast and process.">
+  <figcaption>Explore in Bean, filtered to washed coffees at a light or medium roast.</figcaption>
+</figure>
+
 ## An example: Onyx Monarch
 
 [Monarch](https://onyxcoffeelab.com/products/monarch) from Onyx Coffee
