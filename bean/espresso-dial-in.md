@@ -146,7 +146,9 @@ shows it:
   <figcaption>Monarch's page in Bean: the grind, dose and yield people used, by grinder.</figcaption>
 </figure>
 
-That is 19.5 g in and 30 g out with a Niche Zero at 15, on a Linea
+That is 19.5 g in and 30 g out with a
+[Niche Zero](https://www.nichecoffee.co.uk/products/niche-zero) at 15,
+on a Linea
 Mini. It is a short shot, about 1:1.5, which suits a darker roast that
 is going into a cortado. Your grinder will land on a different number,
 but the dose and yield carry over.
