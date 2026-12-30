@@ -220,3 +220,5 @@ Values come back when the sock is back on the baby.
 
 Anything else, email
 [zoey-baby-support@gxlabs.co](mailto:zoey-baby-support@gxlabs.co).
+
+{% include app-cta.html app="zoey-baby" %}

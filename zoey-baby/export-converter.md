@@ -428,3 +428,5 @@ you already have won't double it up.
 If you want a real archive to compare against, export from Zoey Baby
 first: **Settings → Privacy & data → Export**. The ZIP it writes is
 exactly the shape described here.
+
+{% include app-cta.html app="zoey-baby" %}

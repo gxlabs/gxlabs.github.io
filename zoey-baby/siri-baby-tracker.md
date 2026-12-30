@@ -107,5 +107,4 @@ else. If you share with a partner, it reaches their phone over iCloud,
 and a timer one of you starts can be stopped by the other. Sharing with
 caregivers is a one-time purchase; everyone you invite joins for free.
 
-Zoey Baby is a free download on the
-[iOS App Store](https://apps.apple.com/us/app/id6786016688).
+{% include app-cta.html app="zoey-baby" %}
