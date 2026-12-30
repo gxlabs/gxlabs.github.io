@@ -138,7 +138,7 @@ blend built for espresso and milk, with dark chocolate and winey berry
 notes. It has natural coffee in it, but at that roast it is forgiving.
 
 This is our own setting for it, as
-[its page in Bean](https://bean.gxlabs.co/beans/tDaPULb5R2BiyHfRDrnZ)
+[its page in Bean](https://bean.gxlabs.co/b/tDaPULb5R2BiyHfRDrnZ)
 shows it:
 
 <figure class="shot narrow">
