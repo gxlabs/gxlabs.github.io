@@ -1,6 +1,9 @@
 ---
 layout: default
 title: "Sweep NYC: ASP Street Cleaning"
+description: "Unofficial NYC alternate side parking reminders for your side of the block, plus ticket and tow alerts for your plate. Free, with no account or ads."
+image: "/media/sweep-nyc-header.png"
+large_image: true
 ---
 
 <style>

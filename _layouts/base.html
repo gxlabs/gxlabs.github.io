@@ -4,6 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="{{ page.viewport | default: 'width=device-width, initial-scale=1' }}">
   <title>{{ page.title | default: "gxlabs" }}</title>
+  {% assign canonical = page.url | replace: "index.html", "" | remove: ".html" | prepend: "https://www.gxlabs.co" %}
+  <link rel="canonical" href="{{ canonical }}">
+  {% if page.description %}
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  {% endif %}
+  {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gxlabs">
+  <meta property="og:title" content="{{ page.title | default: 'gxlabs' | escape }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="https://www.gxlabs.co{{ page.image | default: '/logo_transparent_400.png' }}">
+  <meta name="twitter:card" content="{% if page.large_image %}summary_large_image{% else %}summary{% endif %}">
+  {% if page.app_id %}<meta name="apple-itunes-app" content="app-id={{ page.app_id }}">{% endif %}
   {% if page.favicon %}
   <link rel="icon" type="image/png" href="{{ page.favicon }}">
   <link rel="apple-touch-icon" href="{{ page.touch_icon | default: page.favicon }}">

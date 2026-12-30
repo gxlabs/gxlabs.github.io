@@ -1,6 +1,10 @@
 ---
 layout: default
-title: "Stretchi"
+title: "Stretchi: Stretching Routines"
+breadcrumb: "Stretchi"
+description: "A calm stretching timer for iPhone and Apple Watch. A soft gong plays over your own music. Pay once: no subscription, no ads, no account."
+image: "/media/stretchi-app-512.png"
+app_id: 6743675758
 ---
 
 <style>

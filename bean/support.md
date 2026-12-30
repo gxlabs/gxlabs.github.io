@@ -4,6 +4,7 @@ title: "Bean: coffee reviews - support"
 breadcrumb: "Support"
 parent: "Bean"
 parent_url: /bean
+description: "Help with Bean: coffee reviews, including reporting content and deleting your account."
 ---
 
 Please contact: bean-coffee-reviews-support@gxlabs.co

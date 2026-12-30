@@ -4,6 +4,7 @@ title: "Stretchi - support"
 breadcrumb: "Support"
 parent: "Stretchi"
 parent_url: /stretchi
+description: "Help with Stretchi: playing your own music, using Apple Watch, Apple Health workouts and your iCloud data."
 ---
 
 Please contact: stretchi-support@gxlabs.co

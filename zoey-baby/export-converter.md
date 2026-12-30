@@ -4,6 +4,7 @@ title: "Zoey Baby - Import format"
 breadcrumb: "Import format"
 parent: "Zoey Baby"
 parent_url: /zoey-baby
+description: "The Zoey Baby import format, and how to convert another baby tracker's export so you can bring your history with you."
 ---
 
 <style>

@@ -4,6 +4,7 @@ title: "Sweep NYC - support"
 breadcrumb: "Support"
 parent: "Sweep NYC"
 parent_url: /sweep-nyc
+description: "Help with Sweep NYC: wrong street cleaning rules, missing reminders, late ticket alerts, saving your parking spot and deleting your data."
 ---
 
 Please contact: enquiries@gxlabs.co
