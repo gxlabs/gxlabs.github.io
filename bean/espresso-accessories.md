@@ -54,7 +54,7 @@ hand, in small circles all the way to the bottom of the basket. It
 costs very little and works.
 
 The one we use is the
-[AutoComb](https://www.baristahustle.com) from
+[AutoComb](https://baristahustletools.com/products/autocomb) from
 Barista Hustle. It sits on the portafilter as a funnel, and a knob on
 top spins twelve needles through the coffee in the same pattern every
 time. It takes about five seconds, and the depth is adjustable for your
