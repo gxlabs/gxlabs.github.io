@@ -4,7 +4,7 @@ title: "How to dial in espresso, one change at a time"
 breadcrumb: "Dialing in espresso"
 parent: "Bean"
 parent_url: /bean
-image: "/bean/guides/brew-log.png"
+image: "/bean/guides/espresso-shot-log.png"
 description: "A plain method for dialing in a new bag of espresso: fix the dose and yield, change only the grind, taste, and write each shot down."
 ---
 
@@ -64,6 +64,35 @@ flavor:
 Lighter roasts often want a longer ratio and a finer grind. Darker
 roasts are usually happier short.
 
+## If the shot sprays
+
+With a bottomless portafilter you may see thin jets of espresso
+shooting sideways out of the basket. People call it spritzing,
+spurting, spraying or squirting. A spouted portafilter hides it, but
+the cause is still there.
+
+The cause is channeling: water finds a weak spot in the puck and rushes
+through it instead of soaking the coffee evenly. A channeled shot often
+tastes sour and bitter at once, and no grind setting fixes that. One or
+two small spritzes at the start are normal. Jets on every shot mean the
+puck needs attention:
+
+- Break up clumps before you tamp. Stirring the grounds in the basket
+  with a few thin needles does it. This is known as WDT, the Weiss
+  Distribution Technique.
+- Tamp level. Pressing flat matters much more than pressing hard.
+- Use the dose your basket is made for. Too little leaves a gap above
+  the puck, and too much presses it into the shower screen.
+- Don't tap the side of the portafilter after tamping. It cracks the
+  edge of the puck.
+- If your machine has pre-infusion, use it. A puck screen or a paper
+  filter on top of the coffee also spreads the water more evenly.
+- Very fresh coffee sprays more. If the bag is only a few days old,
+  [let it rest longer](/bean/coffee-rest-time).
+
+Sort this out before you touch the grind, or you end up dialing in
+around a fault.
+
 ## Write each shot down
 
 By the fourth shot nobody remembers what the second one was. For each
@@ -75,8 +104,8 @@ grind as it ages, and when you buy that coffee again your last settings
 are the place to start.
 
 <figure class="shot narrow">
-  <img src="/bean/guides/brew-log.png" loading="lazy" alt="A brew logged in Bean showing the grinder, grind setting 48, a 30 gram dose, 500 mL of water, a 1 to 16.7 ratio, 96 degrees and a time of 4 minutes 30.">
-  <figcaption>A cup logged in Bean. This one is a Chemex; an espresso shows dose, yield and time the same way.</figcaption>
+  <img src="/bean/guides/espresso-shot-log.png" loading="lazy" alt="An espresso logged in Bean: rated 4.75, 9 days off roast, grind 11.5 on a Niche Zero, an 18 gram dose and a 38 gram yield on a Linea Micra, a ratio of 1 to 2.1.">
+  <figcaption>An espresso logged in Bean: grind, dose, yield and the ratio worked out for you.</figcaption>
 </figure>
 
 ## Doing it in Bean
