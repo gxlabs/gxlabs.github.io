@@ -37,7 +37,7 @@ large_image: true
         </ul>
         <p><strong>Free as the public city data it uses.</strong> There is no account, no ads and no tracking. Your parking spot and license plates are stored only on your iPhone; a plate you watch is sent only to the city's public records to look up tickets.</p>
         <p>Coming soon to the iOS App Store.</p>
-        <p>See every <a href="/sweep-nyc/alternate-side-parking-2027">2027 alternate side parking suspension date</a>.</p>
+        <p>See every <a href="/sweep-nyc/alternate-side-parking-2027">2027 alternate side parking suspension date</a>, or explore the <a href="/sweep-nyc/parking-ticket-map">parking ticket map</a> of every block.</p>
         <p>
             <a href="/sweep-nyc/support">Support</a> ·
             <a href="/sweep-nyc/privacy-policy">Privacy policy</a> ·
