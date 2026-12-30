@@ -1,0 +1,75 @@
+---
+layout: page
+title: "Free printable baby log: feeds, diapers and sleep"
+breadcrumb: "Printable baby log"
+parent: "Zoey Baby"
+parent_url: /zoey-baby
+image: "/zoey-baby/guides/daily-baby-log-preview.png"
+description: "A free one-page daily baby log to print: feeds, diapers and sleep on one sheet, for a nanny, grandparent or night nurse to fill in. PDF, no sign-up."
+---
+
+<style>
+  #content h2 { margin-top: 2rem; }
+  #content figure.shot { margin: 1.25rem 0; max-width: 520px; }
+  #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  #content figure.shot.narrow { max-width: 360px; }
+  #content figure.shot.watch { max-width: 210px; }
+  #content figure.shot.paper { max-width: 640px; }
+  #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
+  #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
+  #content .sheet-links a { display: inline-block; margin: 0 .75rem .5rem 0; padding: .5rem 1rem; border-radius: 8px; background: #179763; color: #fff; text-decoration: none; }
+  #content .sheet-links a.alt { background: none; color: inherit; border: 1px solid rgba(0,0,0,.25); }
+</style>
+
+A one-page sheet for whoever is looking after your baby today. Each row
+is one feed, diaper change or sleep, so at pickup you can read the
+whole day in a minute. It is free, and there is nothing to sign up for.
+
+<p class="sheet-links">
+  <a href="/zoey-baby/daily-baby-log.pdf">Download the PDF</a>
+  <a class="alt" href="/zoey-baby/daily-baby-log-sheet">Open the sheet to print</a>
+</p>
+
+It prints on one side of US Letter paper, and fits A4 too. Print a
+week's worth and leave them on a clipboard by the changing table.
+
+<figure class="shot paper">
+  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, breast feed, bottle, diaper, sleep and notes, and 22 blank rows."></a>
+  <figcaption>The sheet. Click it for the PDF.</figcaption>
+</figure>
+
+## What's on the sheet
+
+Each row has a time, then columns for a breast feed (minutes on the
+left and right), a bottle (the amount, and a box for breast milk or
+formula), a diaper (boxes for wet and dirty), sleep (when your baby
+fell asleep and woke up) and notes for medicine, a bath, solid food or
+how the day went.
+
+There are 22 rows, enough for a full day with a newborn, and a totals
+row at the bottom. The top has space for your baby's name, the date and
+who was looking after them.
+
+## Tips for using it
+
+- Ask your caregiver to write the time first, even if they fill in the
+  rest a minute later. The time is the part that is hardest to remember.
+- One event per row keeps it readable. A feed followed by a diaper
+  change is two rows.
+- For medicine, write the name and the amount in Notes, so the next
+  person knows when the last dose was.
+- Keep the sheets. A week of them side by side shows a pattern that one
+  day doesn't.
+
+## When paper stops being enough
+
+Paper works well for one caregiver and one day. It gets harder when two
+parents are both logging, or when you want to know how last week
+compared with this one.
+
+[Zoey Baby](/zoey-baby) is our free baby tracker for iPhone. It logs
+the same things as this sheet, runs feed timers either parent can stop,
+and adds up the totals and trends for you. Your records stay in your own
+iCloud, with [no account and no ads](/zoey-baby/private-baby-tracker),
+and you can [log by voice with Siri](/zoey-baby/siri-baby-tracker) when
+your hands are full.

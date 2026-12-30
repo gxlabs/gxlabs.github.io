@@ -1,0 +1,56 @@
+---
+layout: null
+robots: noindex
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily baby log: feeds, diapers and sleep</title>
+<link rel="canonical" href="https://www.gxlabs.co/zoey-baby/printable-baby-log">
+<style>
+  @page { size: letter portrait; margin: 0.45in; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0 auto; max-width: 7.6in; padding: 12px; font-size: 10.5pt; }
+  h1 { font-size: 17pt; margin: 0 0 8px; }
+  .fields { display: flex; gap: 14px; margin-bottom: 10px; }
+  .fields div { flex: 1; border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 9.5pt; color: #444; height: 26px; display: flex; align-items: flex-end; }
+  .fields div.wide { flex: 2; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { border: 1px solid #444; padding: 3px 5px; vertical-align: middle; }
+  th { background: #e9f5ef; font-size: 9pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  th small { display: block; font-weight: normal; color: #444; font-size: 7.5pt; }
+  td { height: 0.36in; font-size: 8.5pt; color: #555; }
+  col.time { width: 12%; } col.breast { width: 15%; } col.bottle { width: 19%; } col.diaper { width: 15%; } col.sleep { width: 15%; }
+  td.r { text-align: right; font-size: 7.5pt; }
+  .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 2px 0 4px; vertical-align: -1px; }
+  tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  footer { display: flex; justify-content: space-between; margin-top: 8px; font-size: 8pt; color: #555; }
+  .noprint { margin: 0 0 12px; font-size: 10pt; }
+  @media print { .noprint { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<p class="noprint"><a href="/zoey-baby/printable-baby-log">&larr; About this sheet</a> · <a href="#" onclick="window.print();return false">Print</a> · <a href="/zoey-baby/daily-baby-log.pdf">Download the PDF</a></p>
+<h1>Daily baby log</h1>
+<div class="fields"><div class="wide">Baby</div><div>Date</div><div class="wide">Looked after by</div></div>
+<table>
+<colgroup><col class="time"><col class="breast"><col class="bottle"><col class="diaper"><col class="sleep"><col></colgroup>
+<thead><tr>
+<th>Time</th>
+<th>Breast feed<small>minutes each side</small></th>
+<th>Bottle<small>amount, and what was in it</small></th>
+<th>Diaper</th>
+<th>Sleep<small>fell asleep / woke up</small></th>
+<th>Notes<small>medicine, bath, solids, mood</small></th>
+</tr></thead>
+<tbody>
+{% for i in (1..22) %}<tr><td></td><td>L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; R</td><td class="r"><span class="box"></span>milk <span class="box"></span>formula</td><td><span class="box"></span>wet <span class="box"></span>dirty</td><td></td><td></td></tr>
+{% endfor %}<tr class="total"><td>Totals</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<footer><span>One row for each feed, diaper change or sleep.</span><span>Free from Zoey Baby · gxlabs.co/zoey-baby</span></footer>
+</body>
+</html>
