@@ -72,7 +72,8 @@ spray, this step is the first thing to look at. The
 
 ## A wedge distributor: the BT Wedge
 
-The BT Wedge, from Saint Anthony Industries, sits on top of the basket
+The [BT Wedge](https://stanthonyind.com/products/bt-wedge-distribution-tool),
+from Saint Anthony Industries, sits on top of the basket
 and spins. Its wedge-shaped base pushes the coffee into a flat, level
 bed without pressing it down. The depth is adjustable, so you set it
 once for your dose and it does the same thing every time.
