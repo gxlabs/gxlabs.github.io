@@ -86,11 +86,23 @@ replace the needles. Use the needles first, then the wedge, then tamp.
 Both tools are made for the standard 58 mm basket, which is what most
 prosumer machines use, so they work as a set on one portafilter.
 
-The AutoComb's funnel sits snugly on the rim of the basket. You can
-grind straight into it, spin the needles, and lift it off without
-losing any coffee over the side. The BT Wedge then drops into the same
-basket. It is 58.3 mm across, so it rests on the rim with almost no gap
-at the edge, and reaches down only as far as you have set it.
+The portafilter slides into the AutoComb's stand, and the funnel sits
+snugly on the rim of the basket. You can grind straight into it and
+spin the needles without losing any coffee over the side.
+
+<figure class="shot">
+  <img src="/bean/guides/autocomb-on-portafilter.jpg" loading="lazy" alt="A portafilter slotted into the AutoComb's stand, with the funnel sitting on the basket and the needles reaching down into it.">
+  <figcaption>The portafilter in the AutoComb. The funnel meets the rim of the basket all the way round.</figcaption>
+</figure>
+
+The BT Wedge then drops into the same basket. It is 58.3 mm across, so
+it rests on the rim with almost no gap at the edge, and reaches down
+only as far as you have set it.
+
+<figure class="shot">
+  <img src="/bean/guides/wedge-on-portafilter.jpg" loading="lazy" alt="A BT Wedge with a walnut top sitting in the basket of the same portafilter, its collar resting on the rim.">
+  <figcaption>The BT Wedge on the same portafilter, resting on the rim.</figcaption>
+</figure>
 
 Because both tools take their position from the basket and not from
 your hand, each step ends up the same on every shot. Check your basket
