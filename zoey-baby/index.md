@@ -40,6 +40,7 @@ app_id: 6786016688
         </ul>
         <p>Download for free on the <a href="https://apps.apple.com/us/app/id6786016688">iOS App Store</a>.</p>
         <p>Setting up the sensors? See the <a href="/zoey-baby/home-assistant">Home Assistant guide</a>. Coming from another app? See the <a href="/zoey-baby/export-converter">import format guide</a>.</p>
+        <p>Guides: <a href="/zoey-baby/siri-baby-tracker">logging with Siri and Apple Watch</a></p>
     </div>
 </div>
 
