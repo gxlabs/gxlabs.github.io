@@ -1,0 +1,34 @@
+{%- comment -%} A download box for the end of a guide. Pass app="zoey-baby" or app="bean". {%- endcomment -%}
+{%- if include.app == "bean" -%}
+  {%- assign cta_name = "Bean" -%}
+  {%- assign cta_line = "A free coffee journal for iPhone and the web." -%}
+  {%- assign cta_icon = "/media/bean-app-256.png" -%}
+  {%- assign cta_url = "https://apps.apple.com/us/app/id6821039584" -%}
+  {%- assign cta_web = "https://bean.gxlabs.co" -%}
+{%- else -%}
+  {%- assign cta_name = "Zoey Baby" -%}
+  {%- assign cta_line = "A free baby tracker for iPhone. No account, no ads." -%}
+  {%- assign cta_icon = "/media/zoey-baby-app-256.png" -%}
+  {%- assign cta_url = "https://apps.apple.com/us/app/id6786016688" -%}
+  {%- assign cta_web = nil -%}
+{%- endif -%}
+<style>
+  .app-cta { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin: 2.5rem 0 1rem; padding: 1.5rem; border-radius: 18px; background: rgba(23,151,99,.09); border: 1px solid rgba(23,151,99,.25); }
+  .app-cta img.app-cta-icon { width: 88px; height: 88px; border-radius: 22%; flex: 0 0 auto; }
+  .app-cta .app-cta-text { flex: 1 1 14rem; }
+  .app-cta .app-cta-name { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+  .app-cta .app-cta-line { display: block; margin-top: .25rem; }
+  .app-cta .app-cta-web { display: block; margin-top: .35rem; font-size: .95rem; }
+  .app-cta a.app-cta-button { flex: 0 0 auto; display: inline-block; padding: .9rem 1.6rem; border-radius: 14px; background: #111; color: #fff; font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+  .app-cta a.app-cta-button:hover { background: #179763; color: #fff; }
+  @media (max-width: 575.98px) { .app-cta a.app-cta-button { width: 100%; text-align: center; } }
+</style>
+<div class="app-cta">
+<img class="app-cta-icon" src="{{ cta_icon }}" alt="{{ cta_name }} app icon" width="88" height="88">
+<div class="app-cta-text">
+<span class="app-cta-name">{{ cta_name }}</span>
+<span class="app-cta-line">{{ cta_line }}</span>
+{% if cta_web %}<span class="app-cta-web">Or use it on the web at <a href="{{ cta_web }}">bean.gxlabs.co</a>.</span>{% endif %}
+</div>
+<a class="app-cta-button" href="{{ cta_url }}">Download on the App Store</a>
+</div>

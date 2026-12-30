@@ -91,5 +91,4 @@ photos as a ZIP file, and import that export again later. The export
 is not encrypted, so keep it somewhere safe. The file layout is
 described in the [import format guide](/zoey-baby/export-converter).
 
-Zoey Baby is a free download on the
-[iOS App Store](https://apps.apple.com/us/app/id6786016688).
+{% include app-cta.html app="zoey-baby" %}
