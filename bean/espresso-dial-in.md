@@ -87,6 +87,9 @@ Humidity moves things from day to day as well. On a damp day the
 grounds take up moisture and the shot runs slower, so a small change
 between one morning and the next is nothing to worry about.
 
+How long to wait before opening a bag is a separate question, covered
+in [how long to rest coffee](/bean/coffee-rest-time).
+
 ## Pick a bean that makes it easy
 
 Some coffees are much easier to dial in than others. If you are
@@ -161,7 +164,8 @@ puck needs attention:
 
 - Break up clumps and level the coffee before you tamp. We use a
   needle tool, the Barista Hustle AutoComb, and then a wedge
-  distributor.
+  distributor. Both are in
+  [espresso accessories](/bean/espresso-accessories).
 - Tamp level. Pressing flat matters much more than pressing hard.
 - Use the dose your basket is made for. Too little leaves a gap above
   the puck, and too much presses it into the shower screen.
@@ -170,7 +174,7 @@ puck needs attention:
 - If your machine has pre-infusion, use it. A puck screen or a paper
   filter on top of the coffee also spreads the water more evenly.
 - Very fresh coffee sprays more. If the bag is only a few days old,
-  let it rest longer.
+  [let it rest longer](/bean/coffee-rest-time).
 
 Sort this out before you touch the grind, or you end up dialing in
 around a fault.
