@@ -5,6 +5,7 @@ breadcrumb: "Home Assistant"
 parent: "Zoey Baby"
 parent_url: /zoey-baby
 description: "Connect Zoey Baby to Home Assistant to see smart sock vitals, log naps automatically and view a crib camera and room sensors."
+app_id: 6786016688
 ---
 
 <style>

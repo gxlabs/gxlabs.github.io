@@ -6,6 +6,7 @@ parent: "Zoey Baby"
 parent_url: /zoey-baby
 image: "/zoey-baby/guides/daily-baby-log-preview.png"
 description: "A free one-page daily baby log to print: feeds, diapers and sleep on one sheet, for a nanny, grandparent or night nurse to fill in. PDF, no sign-up."
+app_id: 6786016688
 ---
 
 <style>

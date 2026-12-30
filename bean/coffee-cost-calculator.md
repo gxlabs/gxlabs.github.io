@@ -6,6 +6,7 @@ parent: "Bean"
 parent_url: /bean
 image: "/bean/guides/price-line.png"
 description: "Work out what a bag of coffee costs per cup and per 100 g, so you can compare bags of different sizes. Works in grams or ounces."
+app_id: 6821039584
 ---
 
 <style>

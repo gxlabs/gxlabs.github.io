@@ -6,6 +6,7 @@ parent: "Bean"
 parent_url: /bean
 image: "/bean/guides/flavor-wheel.png"
 description: "What to write down about each coffee you drink, how to find words for the taste with the flavor wheel, and how notes help you pick your next bag."
+app_id: 6821039584
 ---
 
 <style>

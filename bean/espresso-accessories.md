@@ -6,6 +6,7 @@ parent: "Bean"
 parent_url: /bean
 image: "/bean/guides/espresso-shot-log.png"
 description: "An Acaia Lunar scale, an AutoComb needle tool and a BT Wedge distributor: what each one fixes when you make espresso at home, which to buy first, and how to keep track of your settings."
+app_id: 6821039584
 ---
 
 <style>
