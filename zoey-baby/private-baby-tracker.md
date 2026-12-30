@@ -4,6 +4,7 @@ title: "A baby tracker with no account"
 breadcrumb: "Where your data goes"
 parent: "Zoey Baby"
 parent_url: /zoey-baby
+image: "/zoey-baby/guides/blur-away-from-home.png"
 description: "Zoey Baby has no sign-up and no server of ours. This page says where your baby's records are stored, who can read them, and how to export or delete them."
 ---
 
@@ -12,6 +13,12 @@ description: "Zoey Baby has no sign-up and no server of ours. This page says whe
   #content table th, #content table td { border: 1px solid rgba(0,0,0,.12); padding: .5rem .75rem; text-align: left; vertical-align: top; }
   #content table th { background: rgba(23,151,99,.08); }
   #content h2 { margin-top: 2rem; }
+  #content figure.shot { margin: 1.25rem 0; }
+  #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  #content figure.shot.narrow { max-width: 360px; }
+  #content figure.shot.watch { max-width: 210px; }
+  #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
+  #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
 </style>
 
 A baby tracker ends up holding a detailed record of a child's first
@@ -60,6 +67,11 @@ see and can change the same records. A few things worth knowing:
 You can have the app blur photos when you are away from home, so a
 glance at your phone on the train doesn't show your baby to the
 carriage. Your home location is stored only on that device.
+
+<figure class="shot narrow">
+  <img src="/zoey-baby/guides/blur-away-from-home.png" loading="lazy" alt="The Photos tab in Zoey Baby with two photos blurred and marked Tap to unblur.">
+  <figcaption>Photos blurred while away from home.</figcaption>
+</figure>
 
 ## Two optional features that reach outside the app
 

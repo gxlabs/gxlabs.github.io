@@ -4,6 +4,7 @@ title: "Log feeds, diapers and naps with Siri"
 breadcrumb: "Siri and Apple Watch"
 parent: "Zoey Baby"
 parent_url: /zoey-baby
+image: "/zoey-baby/guides/siri-phrases.png"
 description: "The exact Siri phrases for logging a bottle, breast feed, diaper or nap hands-free on iPhone, plus Apple Watch, widgets and the Lock Screen."
 ---
 
@@ -12,6 +13,12 @@ description: "The exact Siri phrases for logging a bottle, breast feed, diaper o
   #content table th, #content table td { border: 1px solid rgba(0,0,0,.12); padding: .5rem .75rem; text-align: left; vertical-align: top; }
   #content table th { background: rgba(23,151,99,.08); }
   #content h2 { margin-top: 2rem; }
+  #content figure.shot { margin: 1.25rem 0; }
+  #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  #content figure.shot.narrow { max-width: 360px; }
+  #content figure.shot.watch { max-width: 210px; }
+  #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
+  #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
 </style>
 
 With a newborn you usually have one hand free, if that. Here is what
@@ -25,6 +32,11 @@ below work with "Hey Siri" on your iPhone, including through AirPods.
 
 Each phrase ends with "in Zoey Baby", which is how Siri knows which
 app you mean.
+
+<figure class="shot narrow">
+  <img src="/zoey-baby/guides/siri-phrases.png" loading="lazy" alt="Five Siri requests to Zoey Baby with Siri's replies, such as Log a wet diaper in Zoey Baby, answered Logged wet diaper.">
+  <figcaption>What Siri says back.</figcaption>
+</figure>
 
 | To do this | Say |
 | --- | --- |
@@ -60,11 +72,26 @@ The Apple Watch app shows today's totals, has a Log screen for the
 common events, and runs the feed and pump timers on your wrist. There
 is a complication for what's coming next.
 
+<figure class="shot watch">
+  <img src="/zoey-baby/guides/apple-watch-log.png" loading="lazy" alt="The Log screen on Apple Watch, with buttons for a breast milk or formula bottle and a left or right breast feed.">
+  <figcaption>The Log screen on Apple Watch.</figcaption>
+</figure>
+
 A running breast feed or pump timer also stays on the Lock Screen and
 in the Dynamic Island, where either parent can switch sides or stop it.
 
+<figure class="shot">
+  <img src="/zoey-baby/guides/lock-screen-feed-timer.png" loading="lazy" alt="A breast feed timer on the Lock Screen showing 21 minutes on the left side, with buttons for Left and Right.">
+  <figcaption>A breast feed timer on the Lock Screen.</figcaption>
+</figure>
+
 On the Home Screen there are widgets for recent activity, today's
 totals, what's next and the latest photo.
+
+<figure class="shot">
+  <img src="/zoey-baby/guides/home-screen-widget.png" loading="lazy" alt="A Home Screen widget with the last diaper, bottle and breast feed on the left and today's totals on the right.">
+  <figcaption>The medium widget: most recent on the left, today's totals on the right.</figcaption>
+</figure>
 
 ## Both parents see it
 

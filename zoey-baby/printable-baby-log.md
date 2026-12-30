@@ -4,11 +4,18 @@ title: "Free printable baby log: feeds, diapers and sleep"
 breadcrumb: "Printable baby log"
 parent: "Zoey Baby"
 parent_url: /zoey-baby
+image: "/zoey-baby/guides/daily-baby-log-preview.png"
 description: "A free one-page daily baby log to print: feeds, diapers and sleep on one sheet, for a nanny, grandparent or night nurse to fill in. PDF, no sign-up."
 ---
 
 <style>
   #content h2 { margin-top: 2rem; }
+  #content figure.shot { margin: 1.25rem 0; }
+  #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+  #content figure.shot.narrow { max-width: 360px; }
+  #content figure.shot.watch { max-width: 210px; }
+  #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
+  #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
   #content .sheet-links a { display: inline-block; margin: 0 .75rem .5rem 0; padding: .5rem 1rem; border-radius: 8px; background: #179763; color: #fff; text-decoration: none; }
   #content .sheet-links a.alt { background: none; color: inherit; border: 1px solid rgba(0,0,0,.25); }
 </style>
@@ -24,6 +31,11 @@ whole day in a minute. It is free, and there is nothing to sign up for.
 
 It prints on one side of US Letter paper, and fits A4 too. Print a
 week's worth and leave them on a clipboard by the changing table.
+
+<figure class="shot paper">
+  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, breast feed, bottle, diaper, sleep and notes, and 22 blank rows."></a>
+  <figcaption>The sheet. Click it for the PDF.</figcaption>
+</figure>
 
 ## What's on the sheet
 
