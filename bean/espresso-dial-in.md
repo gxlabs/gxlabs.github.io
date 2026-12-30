@@ -64,6 +64,32 @@ flavor:
 Lighter roasts often want a longer ratio and a finer grind. Darker
 roasts are usually happier short.
 
+## Why the setting moves as the bag ages
+
+A setting that was right on Monday will run fast two weeks later. That
+is normal, and you did nothing wrong.
+
+It is often put down to the oils in the beans drying out, but the main
+cause is gas. Roasted coffee is full of carbon dioxide, and it leaks
+out over the weeks after roasting. In a fresh puck that gas pushes back
+against the water and slows the shot. As it goes, the water meets less
+resistance, the shot speeds up and the crema gets thinner.
+
+So the rule is simple: as a bag gets older, grind a little finer. One
+small step every few days is usually enough to keep the same time and
+yield.
+
+The oils do change, but in a different way. They work their way to the
+surface and go stale in the air, which dulls the flavor. That affects
+how the coffee tastes much more than how fast it runs.
+
+Humidity moves things from day to day as well. On a damp day the
+grounds take up moisture and the shot runs slower, so a small change
+between one morning and the next is nothing to worry about.
+
+How long to wait before opening a bag is a separate question, covered
+in [how long to rest coffee](/bean/coffee-rest-time).
+
 ## Pick a bean that makes it easy
 
 Some coffees are much easier to dial in than others. If you are
