@@ -31,7 +31,7 @@ large_image: true
             <li>Drop a pin where you parked and see the street cleaning rule for that exact side of the block, drawn like the sign on the pole.</li>
             <li>Reminders the evening before and before cleaning starts. They skip holidays and other days when alternate side parking is suspended.</li>
             <li>Watch your license plate: get an alert when the city records a new ticket, boot or tow, with links to pay or dispute.</li>
-            <li>A ticket risk map for every block, from the city's own records: street cleaning, fire hydrants, meters, no standing and double parking, by season or all year.</li>
+            <li>A <a href="/sweep-nyc/parking-ticket-map">ticket risk map</a> for every block, from the city's own records: street cleaning, fire hydrants, meters, no standing and double parking, by season or all year.</li>
             <li>Save your spot automatically when CarPlay or your car's Bluetooth disconnects, with a Shortcuts automation.</li>
             <li>See the upcoming cleaning days for your block, and add the city's suspension calendar to your Calendar app from Settings.</li>
         </ul>
@@ -39,6 +39,7 @@ large_image: true
         <p>Coming soon to the iOS App Store.</p>
         <p>See every <a href="/sweep-nyc/alternate-side-parking-2027">2027 alternate side parking suspension date</a>, or explore the <a href="/sweep-nyc/parking-ticket-map">parking ticket map</a> of every block.</p>
         <p>
+            <a href="/sweep-nyc/parking-ticket-map">Parking ticket map</a> ·
             <a href="/sweep-nyc/support">Support</a> ·
             <a href="/sweep-nyc/privacy-policy">Privacy policy</a> ·
             <a href="/sweep-nyc/terms-and-conditions">Terms and conditions</a> ·
