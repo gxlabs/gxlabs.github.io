@@ -6,6 +6,7 @@ parent: "Bean"
 parent_url: /bean
 image: "/bean/guides/bag-line.png"
 description: "Rules of thumb for how many days to wait after the roast date before brewing, for filter and espresso, light and dark roasts, and how long a bag stays good."
+app_id: 6821039584
 ---
 
 <style>

@@ -6,6 +6,7 @@ parent: "Zoey Baby"
 parent_url: /zoey-baby
 image: "/zoey-baby/guides/siri-phrases.png"
 description: "The exact Siri phrases for logging a bottle, breast feed, diaper or nap hands-free on iPhone, plus Apple Watch, widgets and the Lock Screen."
+app_id: 6786016688
 ---
 
 <style>

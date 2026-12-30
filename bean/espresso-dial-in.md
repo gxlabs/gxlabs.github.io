@@ -6,6 +6,7 @@ parent: "Bean"
 parent_url: /bean
 image: "/bean/guides/monarch-brew-methods.png"
 description: "A plain method for dialing in a new bag of espresso: fix the dose and yield, change only the grind, taste, and write each shot down."
+app_id: 6821039584
 ---
 
 <style>

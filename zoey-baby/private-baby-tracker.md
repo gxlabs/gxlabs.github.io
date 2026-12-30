@@ -6,6 +6,7 @@ parent: "Zoey Baby"
 parent_url: /zoey-baby
 image: "/zoey-baby/guides/blur-away-from-home.png"
 description: "Zoey Baby has no sign-up and no server of ours. This page says where your baby's records are stored, who can read them, and how to export or delete them."
+app_id: 6786016688
 ---
 
 <style>
