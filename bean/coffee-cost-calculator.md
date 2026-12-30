@@ -82,6 +82,12 @@ A bag that looks cheap can be the expensive one once you account for
 its size. Per 100 g puts a 250 g bag, a 12 oz bag and a kilo on the
 same footing, the way a supermarket shelf label does.
 
+Price is only half of it. Whether a dearer bag was worth it depends on
+how it tasted, which is what a
+[tasting journal](/bean/coffee-tasting-journal) is for. And a bag you
+open too early or too late is money wasted, so check
+[how long to rest it](/bean/coffee-rest-time).
+
 <figure class="shot">
   <img src="/bean/guides/price-line.png" loading="lazy" alt="The top of a review in Bean, rated 4.75, reading 9 days off roast, 24 dollars, 250 grams, 9 dollars 60 per 100 grams.">
   <figcaption>Bean works out the price per 100 g from the bag's price and size.</figcaption>

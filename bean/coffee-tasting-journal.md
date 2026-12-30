@@ -41,7 +41,8 @@ washed coffees from Ethiopia or naturals from Brazil.
 ## Finding words for the taste
 
 The usual tool is the coffee flavor wheel published by the Specialty
-Coffee Association. Start in the middle with the broad groups and work
+Coffee Association. Its words come from World Coffee Research's
+[Sensory Lexicon](https://worldcoffeeresearch.org/resources/sensory-lexicon). Start in the middle with the broad groups and work
 outward:
 
 1. Pick the group: fruity, floral, sweet, nutty or cocoa, spices,
@@ -67,6 +68,11 @@ note. Nobody is checking.
   easier to taste than absolutes.
 - Rate the cup, not the bean. The same coffee can be a five as filter
   and a three as espresso.
+- Note the roast date. Many coffees taste flat simply because they
+  were opened too soon, and
+  [resting times](/bean/coffee-rest-time) vary by roast.
+- For espresso, write the grind, dose and yield as well. The
+  [dial-in guide](/bean/espresso-dial-in) shows how to use them.
 
 ## Paper or an app
 
