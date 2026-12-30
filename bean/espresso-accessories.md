@@ -81,6 +81,22 @@ A level bed means the tamper goes in flat, which is the part of tamping
 that matters. It only works the top of the coffee, so it doesn't
 replace the needles. Use the needles first, then the wedge, then tamp.
 
+## They fit the same basket
+
+Both tools are made for the standard 58 mm basket, which is what most
+prosumer machines use, so they work as a set on one portafilter.
+
+The AutoComb's funnel sits snugly on the rim of the basket. You can
+grind straight into it, spin the needles, and lift it off without
+losing any coffee over the side. The BT Wedge then drops into the same
+basket. It is 58.3 mm across, so it rests on the rim with almost no gap
+at the edge, and reaches down only as far as you have set it.
+
+Because both tools take their position from the basket and not from
+your hand, each step ends up the same on every shot. Check your basket
+size before buying. Machines with 54 mm or 51 mm baskets need other
+sizes, and the AutoComb is only made for 58 mm.
+
 ## Which to buy first
 
 1. A scale. Nothing else is worth much without it.
