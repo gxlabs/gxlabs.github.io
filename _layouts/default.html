@@ -2,11 +2,8 @@
 layout: base
 ---
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/site.css?v=1">
 <style type="text/css">
-  .jumbotron {
-    color: #efe;
-    background-color: #179763;
-  }
   /* App icons, cornered as iOS draws them, as on the app pages. */
   .rounded-4 {
     border-radius: 22%;
@@ -26,14 +23,14 @@ layout: base
 </style>
 
 {% if page.url == "/" %}
-<div class="jumbotron text-center">
-	<img src="/logo_transparent_400_cropped.png" alt="gxlabs logo" width="200" />
+<div class="hero">
+	<img src="/logo_transparent_400_cropped.png" alt="gxlabs logo" width="230" />
 	<p>
 		An app development company based in Brooklyn, NY
 	</p>
 </div>
 {% endif %}
-<div class="container justify-content-md-center py-4">
+<div class="container site-main{% if page.url == "/" %} home{% endif %} py-4">
 	{{ content }}
 </div>
 

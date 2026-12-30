@@ -1,0 +1,152 @@
+/* The site's own look, on top of Bootstrap 4. Loaded by the default layout only,
+   so the full-screen pages (games, device pages) keep their own styles. */
+
+:root {
+  --green: #179763;
+  --green-dark: #0f7a4f;
+  --green-tint: rgba(23, 151, 99, .08);
+  --ink: #17201c;
+  --muted: #5c6862;
+  --line: rgba(23, 32, 28, .1);
+  --paper: #f7f8f6;
+  --card: #fff;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.site-main h1, .site-main h2, .site-main h3, .site-main h4 {
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.site-main a { color: var(--green-dark); text-decoration: none; }
+.site-main a:hover { color: var(--green); text-decoration: underline; text-underline-offset: .15em; }
+
+/* Header and footer: the same green, a little more room. */
+.site-header { padding: 12px 24px; }
+.site-header .breadcrumbs { opacity: .95; }
+.site-footer {
+  background: transparent;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  margin-top: 56px;
+  padding: 24px;
+}
+.site-footer a { color: var(--green-dark); }
+
+/* Home: the green banner. */
+.hero {
+  background: radial-gradient(120% 140% at 50% 0%, #1fae74 0%, var(--green) 45%, #11774e 100%);
+  color: #f3fff8;
+  text-align: center;
+  padding: 72px 24px 64px;
+}
+.hero img { width: 230px; max-width: 60%; height: auto; }
+.hero p {
+  margin: 18px auto 0;
+  max-width: 34rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  opacity: .95;
+}
+
+/* Home: section labels and one card per app or device. */
+.home > h1 {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 2.5rem 0 1rem;
+}
+.home > h1:first-child { margin-top: .75rem; }
+.home > .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+  gap: 18px;
+  padding: 0;
+  max-width: none;
+}
+.home .media {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  margin: 0 !important;
+  box-shadow: 0 1px 2px rgba(23, 32, 28, .04);
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.home .media:hover { box-shadow: 0 10px 28px rgba(23, 32, 28, .09); transform: translateY(-2px); }
+.home .media > img { width: 72px; height: 72px; object-fit: cover; margin-right: 18px !important; }
+.home .media h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+.home .media h3 a { color: var(--ink); }
+.home .media h3 a:hover { color: var(--green-dark); text-decoration: none; }
+.home .media ul { padding-left: 1.1rem; margin: 0 0 .75rem; color: var(--muted); font-size: .97rem; line-height: 1.5; }
+.home .media li { margin-bottom: .3rem; }
+.home .media li::marker { color: var(--green); }
+.home .media p { margin-bottom: .4rem; font-size: .97rem; }
+.home .media p:empty { display: none; }
+.home .media p:last-child { margin-bottom: 0; }
+
+/* App pages: icon, name and what it does. */
+.site-main .app-header h3 { font-size: 2rem; margin-bottom: .6rem; }
+.site-main .app-header h3 a { color: var(--ink); }
+.site-main .app-header h3 a:hover { text-decoration: none; }
+.site-main .app-header img.app-icon { box-shadow: 0 8px 24px rgba(23, 32, 28, .14); }
+.site-main .app-header ul { padding-left: 1.2rem; color: #2f3a35; }
+.site-main .app-header li { margin-bottom: .35rem; }
+.site-main .app-header li::marker { color: var(--green); }
+.site-main .shot-grid img { border-radius: 18px; }
+
+/* Guides and other text pages: a readable column. */
+.article { max-width: 46rem; margin: 0 auto; }
+.article-title { font-size: 2.35rem; margin: .75rem 0 1.25rem; }
+.article #content { font-size: 1.09rem; line-height: 1.7; }
+.article #content h2 { font-size: 1.55rem; margin: 2.5rem 0 .8rem; }
+.article #content h3 { font-size: 1.2rem; margin: 2rem 0 .6rem; }
+.article #content p, .article #content ul, .article #content ol { margin-bottom: 1.1rem; }
+.article #content li { margin-bottom: .35rem; }
+.article #content li::marker { color: var(--green-dark); }
+.article #content img { max-width: 100%; height: auto; }
+.article #content table {
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+  font-size: .98rem;
+  line-height: 1.5;
+}
+.article #content th, .article #content td { padding: .7rem .9rem; border: 0; border-top: 1px solid var(--line); vertical-align: top; }
+.article #content thead th { background: var(--green-tint); border-top: 0; font-weight: 600; }
+.article #content tr:first-child > td { border-top: 0; }
+.article #content thead + tbody tr:first-child > td { border-top: 1px solid var(--line); }
+.article #content figure.shot img { border-radius: 16px; }
+.article #content figcaption { color: var(--muted); }
+.article #content blockquote { border-left: 3px solid var(--green); padding-left: 1rem; color: var(--muted); }
+.article #content code { color: var(--green-dark); background: var(--green-tint); padding: .1em .35em; border-radius: 6px; }
+
+@media (max-width: 575.98px) {
+  body { font-size: 1rem; }
+  .hero { padding: 48px 20px 44px; }
+  .hero p { font-size: 1.1rem; }
+  .home .media { padding: 18px; }
+  .home .media > img { width: 56px; height: 56px; margin-right: 14px !important; }
+  .article-title { font-size: 1.8rem; }
+  .article #content { font-size: 1.03rem; }
+  .article #content table { display: block; overflow-x: auto; }
+}
