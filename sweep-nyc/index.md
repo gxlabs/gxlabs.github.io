@@ -24,7 +24,7 @@ large_image: true
 <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-left app-header mb-4">
     <img src="/media/sweep-nyc-app-256.png" srcset="/media/sweep-nyc-app-256.png 1x, /media/sweep-nyc-app-512.png 2x" class="app-icon" alt="Sweep NYC app icon">
     <div>
-        <h3 class="mt-0"><a href="/sweep-nyc">Sweep NYC: ASP Street Cleaning</a></h3>
+        <h1 class="mt-0"><a href="/sweep-nyc">Sweep NYC: ASP Street Cleaning</a></h1>
         <p class="text-muted mb-2">Unofficial ASP reminders</p>
         <p>Sweep NYC tells New York City drivers when to move the car for street cleaning, and warns you when the city writes a ticket against your plate.</p>
         <ul class="text-left">

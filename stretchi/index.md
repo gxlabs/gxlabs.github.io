@@ -20,7 +20,7 @@ app_id: 6743675758
 <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-left app-header mb-4">
     <img src="/media/stretchi-app-256.png" srcset="/media/stretchi-app-256.png 1x, /media/stretchi-app-512.png 2x" class="app-icon" alt="Stretchi app icon">
     <div>
-        <h3 class="mt-0"><a href="https://apps.apple.com/us/app/id6743675758">Stretchi</a></h3>
+        <h1 class="mt-0"><a href="https://apps.apple.com/us/app/id6743675758">Stretchi</a></h1>
         <p>Stretchi is a simple, calm stretch timer for iPhone and Apple Watch. Pay once and it's yours: no subscription, no ads, no account, and your data stays in your own iCloud.</p>
         <ul class="text-left">
             <li><strong>Keep your music on:</strong> play your meditation app or anything else. Stretchi never stops it; a soft gong just tells you when to move to the next stretch.</li>
