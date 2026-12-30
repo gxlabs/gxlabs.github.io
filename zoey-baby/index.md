@@ -47,32 +47,27 @@ title: "Zoey Baby"
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/02-home-screen.png" loading="lazy" alt="Lock Screen controls, a breast feed timer in the Dynamic Island, widgets and notifications">
+            <img src="/zoey-baby/screenshots/02-trends.png" loading="lazy" alt="The last seven days compared against the week before, and feeds per day">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/03-scan.png" loading="lazy" alt="A photographed handwritten note read into a nap, a bottle and a diaper, ready to log">
+            <img src="/zoey-baby/screenshots/03-home-screen.png" loading="lazy" alt="Lock Screen controls, a breast feed timer in the Dynamic Island, widgets and notifications">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/04-chat.png" loading="lazy" alt="Chat answering a question, logging a bottle and drawing a graph of bottles by week">
+            <img src="/zoey-baby/screenshots/04-scan.png" loading="lazy" alt="A photographed handwritten note read into a nap, a bottle and a diaper, ready to log">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/05-caregivers.png" loading="lazy" alt="Invite code for sharing a baby's records with another caregiver">
+            <img src="/zoey-baby/screenshots/05-chat.png" loading="lazy" alt="Chat answering a question, logging a bottle and drawing a graph of bottles by week">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/06-trends.png" loading="lazy" alt="The last seven days compared against the week before, and feeds per day">
-        </figure>
-    </div>
-    <div class="col mb-4">
-        <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/07-privacy.png" loading="lazy" alt="Diaper and feeding photos blurred while away from home">
+            <img src="/zoey-baby/screenshots/06-caregivers.png" loading="lazy" alt="Invite code for sharing a baby's records with another caregiver">
         </figure>
     </div>
 </div>
