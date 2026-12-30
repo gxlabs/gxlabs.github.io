@@ -73,3 +73,5 @@ and adds up the totals and trends for you. Your records stay in your own
 iCloud, with [no account and no ads](/zoey-baby/private-baby-tracker),
 and you can [log by voice with Siri](/zoey-baby/siri-baby-tracker) when
 your hands are full.
+
+{% include app-cta.html app="zoey-baby" %}
