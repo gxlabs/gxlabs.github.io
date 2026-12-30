@@ -79,7 +79,8 @@ puck needs attention:
 
 - Break up clumps before you tamp. Stirring the grounds in the basket
   with a few thin needles does it. This is known as WDT, the Weiss
-  Distribution Technique.
+  Distribution Technique. There is more on the tools in
+  [espresso accessories](/bean/espresso-accessories).
 - Tamp level. Pressing flat matters much more than pressing hard.
 - Use the dose your basket is made for. Too little leaves a gap above
   the puck, and too much presses it into the shower screen.
