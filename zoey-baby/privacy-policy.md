@@ -34,6 +34,16 @@ If you configure the optional Home Assistant integration, the app, its widget, a
 
 The address and access token for that integration are stored in the iOS Keychain on your device. They are also stored with your family's data in your iCloud account, so your other devices and the caregivers you share with can use the same connection. They are never transmitted to gxlabs LLC. If the address you enter starts with http rather than https, requests to it, including the token, are not encrypted in transit.
 
+**Apple Intelligence, the camera and the microphone**
+
+Some features use Apple Intelligence, on iPhones where Apple offers it. They send what is described below to Apple's Private Cloud Compute to be processed, subject to [Apple's Privacy Policy](https://www.apple.com/privacy/). None of it is sent to gxlabs LLC, and the app sends it nowhere else.
+
+- Chat: your question, and what the app knows about your child so it can be answered: their name, age and sex, a summary of what you have logged (feeds, diapers, sleep, pumping, measurements and the last two days' events), and the times the app expects next. Chat is for everyday care and does not answer questions about illness or medicine. The conversation is kept on your iPhone only, is not synced or shared with your caregivers, and is erased when you clear it or delete the app.
+- Scan a note: the photo of the note, so its lines can be read. Where Apple Intelligence isn't available, the photo is read on your iPhone and goes nowhere.
+- Importing from another app: if the file's layout isn't one the app recognises, the column names and a few sample rows. Otherwise the file is read on your iPhone only.
+
+Scanning a note uses the camera, or a photo you choose. Saying a note out loud uses the microphone and Apple's speech recognition, on your iPhone where it supports that and otherwise through Apple. The app does not keep the recording. A photo you send to Zoey Baby from another app's share sheet stays on your iPhone until you log it.
+
 **Location**
 
 If you turn on blurring photos away from home, the app uses your location on your device to tell whether you are at home. Your home location is stored only on that device. It is sent to Apple to look up its address and show it on a map, and to no one else.
@@ -52,7 +62,7 @@ The app does not use cookies.
 
 **Service Providers**
 
-We use [Apple iCloud / CloudKit](https://www.apple.com/legal/internet-services/icloud/) to store and sync your data across your own devices and any devices you have shared with, and Apple Maps for the optional home location. We do not employ additional third-party service providers.
+We use [Apple iCloud / CloudKit](https://www.apple.com/legal/internet-services/icloud/) to store and sync your data across your own devices and any devices you have shared with, Apple Maps for the optional home location, and Apple Intelligence and Apple's speech recognition for the features described above. We do not employ additional third-party service providers.
 
 **Security**
 
