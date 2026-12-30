@@ -137,7 +137,9 @@ Lab is a good bag to learn on. It is their most developed roast, a
 blend built for espresso and milk, with dark chocolate and winey berry
 notes. It has natural coffee in it, but at that roast it is forgiving.
 
-This is our own setting for it, as its page in Bean shows it:
+This is our own setting for it, as
+[its page in Bean](https://bean.gxlabs.co/b/tDaPULb5R2BiyHfRDrnZ)
+shows it:
 
 <figure class="shot narrow">
   <img src="/bean/guides/monarch-brew-methods.png" loading="lazy" alt="The Brew methods card on Onyx Monarch's page in Bean: espresso on a Niche Zero at grind 15, a 19.5 gram dose and a 30 gram yield on a La Marzocco Linea Mini, with the tastes Caramelized, Dark Chocolate, Winey and Berry.">

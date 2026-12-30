@@ -56,6 +56,10 @@ tastes good for four to six weeks from the roast date and then fades
 slowly. Once the bag is open, try to finish it within two or three
 weeks.
 
+For espresso, an older bag also runs faster. The
+[dial-in guide](/bean/espresso-dial-in) explains why, and how to adjust
+the grind as the bag ages.
+
 To keep it longer, freeze it. Divide it into airtight portions while it
 is in its good window, and grind each portion straight from the
 freezer.
