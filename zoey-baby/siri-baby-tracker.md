@@ -13,10 +13,11 @@ description: "The exact Siri phrases for logging a bottle, breast feed, diaper o
   #content table th, #content table td { border: 1px solid rgba(0,0,0,.12); padding: .5rem .75rem; text-align: left; vertical-align: top; }
   #content table th { background: rgba(23,151,99,.08); }
   #content h2 { margin-top: 2rem; }
-  #content figure.shot { margin: 1.25rem 0; }
+  #content figure.shot { margin: 1.25rem 0; max-width: 520px; }
   #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
   #content figure.shot.narrow { max-width: 360px; }
   #content figure.shot.watch { max-width: 210px; }
+  #content figure.shot.paper { max-width: 640px; }
   #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
   #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
 </style>

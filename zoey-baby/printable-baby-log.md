@@ -10,10 +10,11 @@ description: "A free one-page daily baby log to print: feeds, diapers and sleep 
 
 <style>
   #content h2 { margin-top: 2rem; }
-  #content figure.shot { margin: 1.25rem 0; }
+  #content figure.shot { margin: 1.25rem 0; max-width: 520px; }
   #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
   #content figure.shot.narrow { max-width: 360px; }
   #content figure.shot.watch { max-width: 210px; }
+  #content figure.shot.paper { max-width: 640px; }
   #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
   #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
   #content .sheet-links a { display: inline-block; margin: 0 .75rem .5rem 0; padding: .5rem 1rem; border-radius: 8px; background: #179763; color: #fff; text-decoration: none; }
