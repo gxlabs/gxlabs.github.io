@@ -90,9 +90,15 @@ On the Home Screen there are widgets for recent activity, today's
 totals, what's next and the latest photo.
 
 <figure class="shot">
-  <img src="/zoey-baby/guides/home-screen-widget.png" loading="lazy" alt="A Home Screen widget with the last diaper, bottle and breast feed on the left and today's totals on the right.">
+  <img src="/zoey-baby/guides/home-screen-widget.png" loading="lazy" alt="A Home Screen widget with the last diaper, bottle and breast feed on the left, today's totals on the right, and sleep and heart rate readings from a smart sock along the top.">
   <figcaption>The medium widget: most recent on the left, today's totals on the right.</figcaption>
 </figure>
+
+The sleep and heart rate readings along the top of that widget come
+from a smart sock. They only appear if you have connected one through
+your own Home Assistant, which takes some setting up. The
+[Home Assistant guide](/zoey-baby/home-assistant) walks through it.
+Everything else on this page works without it.
 
 ## Both parents see it
 
