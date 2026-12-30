@@ -52,42 +52,27 @@ title: "Zoey Baby"
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/03-caregivers.png" loading="lazy" alt="Invite code for sharing a baby's records with another caregiver">
+            <img src="/zoey-baby/screenshots/03-scan.png" loading="lazy" alt="A photographed handwritten note read into a nap, a bottle and a diaper, ready to log">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/04-trends.png" loading="lazy" alt="The last seven days compared against the week before, and feeds per day">
+            <img src="/zoey-baby/screenshots/04-chat.png" loading="lazy" alt="Chat answering a question, logging a bottle and drawing a graph of bottles by week">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/05-growth.png" loading="lazy" alt="Weight and height plotted against WHO percentile curves">
+            <img src="/zoey-baby/screenshots/05-caregivers.png" loading="lazy" alt="Invite code for sharing a baby's records with another caregiver">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/06-siri.png" loading="lazy" alt="Siri phrases for logging a diaper, starting a breast feed, and asking when the last feed was">
+            <img src="/zoey-baby/screenshots/06-trends.png" loading="lazy" alt="The last seven days compared against the week before, and feeds per day">
         </figure>
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/07-scan.png" loading="lazy" alt="A photographed handwritten note read into a nap, a bottle and a diaper, ready to log">
-        </figure>
-    </div>
-    <div class="col mb-4">
-        <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/08-chat.png" loading="lazy" alt="Chat answering a question, logging a bottle and drawing a graph of bottles by week">
-        </figure>
-    </div>
-    <div class="col mb-4">
-        <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/09-import.png" loading="lazy" alt="The welcome screen, with a choice to import from another app">
-        </figure>
-    </div>
-    <div class="col mb-4">
-        <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/10-privacy.png" loading="lazy" alt="Diaper and feeding photos blurred while away from home">
+            <img src="/zoey-baby/screenshots/07-privacy.png" loading="lazy" alt="Diaper and feeding photos blurred while away from home">
         </figure>
     </div>
 </div>
