@@ -100,9 +100,9 @@ body {
 .home .media p:last-child { margin-bottom: 0; }
 
 /* App pages: icon, name and what it does. */
-.site-main .app-header h3 { font-size: 2rem; margin-bottom: .6rem; }
-.site-main .app-header h3 a { color: var(--ink); }
-.site-main .app-header h3 a:hover { text-decoration: none; }
+.site-main .app-header h1, .site-main .app-header h3 { font-size: 2rem; margin-bottom: .6rem; }
+.site-main .app-header h1 a, .site-main .app-header h3 a { color: var(--ink); }
+.site-main .app-header h1 a:hover, .site-main .app-header h3 a:hover { text-decoration: none; }
 .site-main .app-header img.app-icon { box-shadow: 0 8px 24px rgba(23, 32, 28, .14); }
 .site-main .app-header ul { padding-left: 1.2rem; color: #2f3a35; }
 .site-main .app-header li { margin-bottom: .35rem; }

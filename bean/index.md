@@ -19,7 +19,7 @@ app_id: 6821039584
 <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-left app-header mb-4">
     <img src="/media/bean-app-256.png" srcset="/media/bean-app-256.png 1x, /media/bean-app-512.png 2x" class="app-icon" alt="Bean app icon">
     <div>
-        <h3 class="mt-0"><a href="/bean">Bean: coffee reviews</a></h3>
+        <h1 class="mt-0"><a href="/bean">Bean: coffee reviews</a></h1>
         <p>Keep track of every coffee you brew: rate each cup, find your next favorite bag, and see what your friends are drinking.</p>
         <ul class="text-left">
             <li>Log a cup in seconds: rating, brew method, tasting notes, a photo, and where you bought the bag.</li>
