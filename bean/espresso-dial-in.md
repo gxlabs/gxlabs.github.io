@@ -4,7 +4,7 @@ title: "How to dial in espresso, one change at a time"
 breadcrumb: "Dialing in espresso"
 parent: "Bean"
 parent_url: /bean
-image: "/bean/guides/espresso-shot-log.png"
+image: "/bean/guides/monarch-brew-methods.png"
 description: "A plain method for dialing in a new bag of espresso: fix the dose and yield, change only the grind, taste, and write each shot down."
 ---
 
@@ -64,6 +64,54 @@ flavor:
 Lighter roasts often want a longer ratio and a finer grind. Darker
 roasts are usually happier short.
 
+## Pick a bean that makes it easy
+
+Some coffees are much easier to dial in than others. If you are
+learning, the bean matters as much as the grinder.
+
+**Washed coffees at a light-medium to medium roast are the easy ones.**
+The fruit is removed before the beans dry, so they come out even in
+size and density. They grind evenly, the shot flows steadily, and one
+bag behaves much like the last.
+
+**Naturals are harder.** A natural is dried inside the whole fruit, and
+the beans end up less uniform. Three things follow:
+
+- They are softer and break up more in the grinder, which makes extra
+  fine dust. The dust packs the puck unevenly, so water breaks through
+  in one spot. That is why naturals spray and channel more.
+- They often run fast at a setting that suited your last coffee, and
+  need a finer grind than you expect.
+- The fruity, winey flavors get loud as espresso. A small change in
+  yield swings the taste a long way.
+
+Roast changes things too. A dark roast is brittle and oily and wants a
+coarser grind and a short shot. A very light roast is hard and dense
+and wants a fine grind, hotter water and a longer shot.
+
+None of this means you should avoid naturals. Start on a washed medium
+roast or a blend made for espresso, and move on once your shots are
+repeatable.
+
+## An example: Onyx Monarch
+
+[Monarch](https://onyxcoffeelab.com/products/monarch) from Onyx Coffee
+Lab is a good bag to learn on. It is their most developed roast, a
+blend built for espresso and milk, with dark chocolate and winey berry
+notes. It has natural coffee in it, but at that roast it is forgiving.
+
+This is our own setting for it, as its page in Bean shows it:
+
+<figure class="shot narrow">
+  <img src="/bean/guides/monarch-brew-methods.png" loading="lazy" alt="The Brew methods card on Onyx Monarch's page in Bean: espresso on a Niche Zero at grind 15, a 19.5 gram dose and a 30 gram yield on a La Marzocco Linea Mini, with the tastes Caramelized, Dark Chocolate, Winey and Berry.">
+  <figcaption>Monarch's page in Bean: the grind, dose and yield people used, by grinder.</figcaption>
+</figure>
+
+That is 19.5 g in and 30 g out with a Niche Zero at 15, on a Linea
+Mini. It is a short shot, about 1:1.5, which suits a darker roast that
+is going into a cortado. Your grinder will land on a different number,
+but the dose and yield carry over.
+
 ## If the shot sprays
 
 With a bottomless portafilter you may see thin jets of espresso
@@ -77,9 +125,9 @@ tastes sour and bitter at once, and no grind setting fixes that. One or
 two small spritzes at the start are normal. Jets on every shot mean the
 puck needs attention:
 
-- Break up clumps before you tamp. Stirring the grounds in the basket
-  with a few thin needles does it. This is known as WDT, the Weiss
-  Distribution Technique. There is more on the tools in
+- Break up clumps and level the coffee before you tamp. We use a
+  needle tool, the Barista Hustle AutoComb, and then a wedge
+  distributor. Both are in
   [espresso accessories](/bean/espresso-accessories).
 - Tamp level. Pressing flat matters much more than pressing hard.
 - Use the dose your basket is made for. Too little leaves a gap above
@@ -94,27 +142,12 @@ puck needs attention:
 Sort this out before you touch the grind, or you end up dialing in
 around a fault.
 
-## Write each shot down
+## Start from someone else's numbers
 
-By the fourth shot nobody remembers what the second one was. For each
-shot, note the grind setting, dose, yield, time and one word about the
-taste. Three or four lines are usually enough to see which way to go.
-
-Keep the notes after you have it right. The same bag will need a finer
-grind as it ages, and when you buy that coffee again your last settings
-are the place to start.
-
-<figure class="shot narrow">
-  <img src="/bean/guides/espresso-shot-log.png" loading="lazy" alt="An espresso logged in Bean: rated 4.75, 9 days off roast, grind 11.5 on a Niche Zero, an 18 gram dose and a 38 gram yield on a Linea Micra, a ratio of 1 to 2.1.">
-  <figcaption>An espresso logged in Bean: grind, dose, yield and the ratio worked out for you.</figcaption>
-</figure>
-
-## Doing it in Bean
-
-[Bean](/bean) is our coffee journal. Each cup you log can carry the
-grinder, grind setting, dose, yield, temperature and time. When you
-log the same bean again, those fields start from your last cup, so
-dialing in is changing one number and tasting. Your machine and grinder
-are saved once under My gear.
+[Bean](/bean) is our coffee journal. Every bean has a page, and when
+people log a cup with their grind setting it shows up there under Brew
+methods, grouped by grinder with your own grinder first. Look a new bag
+up before you open it and you may find a setting for your grinder
+already there, which saves the first few shots.
 
 {% include app-cta.html app="bean" %}

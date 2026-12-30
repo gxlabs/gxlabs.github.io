@@ -4,7 +4,7 @@ title: "Coffee cost per cup calculator"
 breadcrumb: "Cost per cup"
 parent: "Bean"
 parent_url: /bean
-image: "/bean/guides/bag-line.png"
+image: "/bean/guides/price-line.png"
 description: "Work out what a bag of coffee costs per cup and per 100 g, so you can compare bags of different sizes. Works in grams or ounces."
 ---
 
@@ -83,8 +83,8 @@ its size. Per 100 g puts a 250 g bag, a 12 oz bag and a kilo on the
 same footing, the way a supermarket shelf label does.
 
 <figure class="shot">
-  <img src="/bean/guides/bag-line.png" loading="lazy" alt="The top of a review in Bean reading 12 days off roast, 21 dollars 50, 250 grams, 8 dollars 60 per 100 grams.">
-  <figcaption>Bean works out the price per 100 g for each bag.</figcaption>
+  <img src="/bean/guides/price-line.png" loading="lazy" alt="The top of a review in Bean, rated 4.75, reading 9 days off roast, 24 dollars, 250 grams, 9 dollars 60 per 100 grams.">
+  <figcaption>Bean works out the price per 100 g from the bag's price and size.</figcaption>
 </figure>
 
 [Bean](/bean) is our coffee journal. Enter the price and size when you
