@@ -1,6 +1,11 @@
 ---
 layout: default
-title: "Zoey Baby"
+title: "Zoey Baby: Newborn Tracker"
+breadcrumb: "Zoey Baby"
+description: "A private baby tracker for iPhone: feeds, diapers, sleep, pumping and growth, shared with your partner over iCloud. No account, no ads."
+image: "/media/zoey-baby-header.jpg"
+large_image: true
+app_id: 6786016688
 ---
 
 <style>

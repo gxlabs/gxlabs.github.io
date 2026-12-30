@@ -1,6 +1,9 @@
 ---
 layout: default
 title: "Bean: coffee reviews"
+description: "A coffee journal for iPhone and web: rate each cup, dial in espresso, track your bags and see what your friends are drinking."
+image: "/media/bean-app-512.png"
+app_id: 6821039584
 ---
 
 <style>

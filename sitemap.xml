@@ -1,0 +1,18 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.gxlabs.co/</loc></url>
+  <url><loc>https://www.gxlabs.co/now-playing/</loc></url>
+  <url><loc>https://www.gxlabs.co/claude-buddy/</loc></url>
+{%- for p in site.pages %}
+  {%- assign section = p.url | split: "/" %}
+  {%- assign dir = section[1] %}
+  {%- if dir == "sweep-nyc" or dir == "zoey-baby" or dir == "stretchi" or dir == "bean" %}
+    {%- unless p.robots == "noindex" %}
+  <url><loc>{{ p.url | replace: "index.html", "" | remove: ".html" | prepend: "https://www.gxlabs.co" }}</loc></url>
+    {%- endunless %}
+  {%- endif %}
+{%- endfor %}
+</urlset>
