@@ -25,8 +25,12 @@ description: "An interactive map of New York City parking tickets on 58,000 bloc
   .tm-season button:disabled { cursor: default; opacity: .45; }
   .tm-season button:disabled[aria-pressed="true"] { background: rgba(23,32,28,.35); }
   .tm-stage { position: relative; height: min(72vh, 680px); min-height: 420px; }
-  .tm:fullscreen { border-radius: 0; display: flex; flex-direction: column; }
-  .tm:fullscreen .tm-stage { flex: 1; height: auto; }
+  .tm:fullscreen, .tm.tm-full { border-radius: 0; display: flex; flex-direction: column; }
+  .tm:fullscreen .tm-stage, .tm.tm-full .tm-stage { flex: 1; height: auto; min-height: 0; }
+  /* Where the browser has no full screen (iPhone), the map fills the window instead. */
+  .tm.tm-full { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100vh; height: 100dvh; margin: 0; border: 0; z-index: 99999; }
+  .tm.tm-full .tm-legend { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
+  html.tm-locked, html.tm-locked body { overflow: hidden; }
   .tm-map { position: absolute; inset: 0; }
   .tm-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; background: rgba(247,248,246,.85); color: #5c6862; z-index: 3; }
   .tm-status[hidden], .tm-panel[hidden] { display: none; }
@@ -35,10 +39,10 @@ description: "An interactive map of New York City parking tickets on 58,000 bloc
   .tm-legend-scale i { display: inline-block; width: 22px; height: 8px; border-radius: 2px; margin-right: -4px; }
   .tm-legend-scale i.tm-none { margin: 0 0 0 .5rem; width: 14px; }
   .tm-panel { position: absolute; z-index: 4; top: 10px; left: 10px; width: 280px; max-width: calc(100% - 64px); max-height: calc(100% - 20px); overflow-y: auto; background: #fff; border-radius: 14px; padding: .7rem .85rem .75rem; font-size: .88rem; box-shadow: 0 4px 18px rgba(0,0,0,.22); }
-  #content .tm-panel h3 { font-size: 1.05rem; margin: 0 2rem .1rem 0; }
-  #content .tm-panel h4 { font-size: .92rem; margin: .6rem 0 .3rem; }
-  #content .tm-panel p { margin: 0 0 .3rem; }
-  #content .tm-panel p:last-child { margin-bottom: 0; }
+  #content .tm-panel h3, .tm-full .tm-panel h3 { font-size: 1.05rem; margin: 0 2rem .1rem 0; }
+  #content .tm-panel h4, .tm-full .tm-panel h4 { font-size: .92rem; margin: .6rem 0 .3rem; }
+  #content .tm-panel p, .tm-full .tm-panel p { margin: 0 0 .3rem; }
+  #content .tm-panel p:last-child, .tm-full .tm-panel p:last-child { margin-bottom: 0; }
   .tm-where, .tm-note { color: #5c6862; font-size: .82rem; }
   .tm-rule span { display: inline-block; background: #b3261e; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: .1rem .4rem; border-radius: 5px; margin-right: .25rem; }
   .tm-summary { font-weight: 600; }
@@ -46,7 +50,7 @@ description: "An interactive map of New York City parking tickets on 58,000 bloc
   .tm-more { font: inherit; font-size: .82rem; font-weight: 600; color: #fff; background: #0f7a4f; flex: 0 0 auto; border: 0; border-radius: 999px; padding: .15rem .6rem; cursor: pointer; }
   /* Each part of the panel is its own rounded box. */
   .tm-box { background: rgba(23,32,28,.055); border-radius: 10px; padding: .5rem .6rem; margin-top: .45rem; }
-  #content .tm-box h4 { margin: 0 0 .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #5c6862; }
+  #content .tm-box h4, .tm-full .tm-box h4 { margin: 0 0 .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #5c6862; }
   .tm-box .tm-note { color: #17201c; font-size: .88rem; }
   .tm-summary i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .4rem; }
   .tm-close { position: absolute; top: .45rem; right: .5rem; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(23,32,28,.07); font-size: 1.3rem; line-height: 1; color: #17201c; cursor: pointer; }
@@ -182,4 +186,4 @@ Sweep NYC shows the same map on your phone, and reminds you to move the car befo
 <p class="text-muted small">Unofficial, and not affiliated with the City of New York. Past tickets do not predict whether you will get one. The sign on the street always wins.</p>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
-<script src="/sweep-nyc/ticket-map/map.js?v=7"></script>
+<script src="/sweep-nyc/ticket-map/map.js?v=8"></script>

@@ -408,6 +408,75 @@
     map.fitBounds([[west, south], [east, north]], { padding: 30, minZoom: 13, maxZoom: 15.5 });
   }
 
+  // ---------------------------------------------------------------- full screen
+
+  // The library's own button needs the browser's Fullscreen API, which iPhones don't have for
+  // anything but video, and its fallback leaves the map at its in-page height here. So: real full
+  // screen where the browser can, and otherwise the map is lifted out of the article to fill the window.
+  function fullScreenButton() {
+    var button, home = null;
+    var native = !!(document.fullscreenEnabled && root.requestFullscreen);
+
+    function isFull() { return native ? document.fullscreenElement === root : root.classList.contains('tm-full'); }
+
+    function changed() {
+      var full = isFull();
+      button.className = full ? 'maplibregl-ctrl-shrink' : 'maplibregl-ctrl-fullscreen';
+      button.title = full ? 'Exit full screen' : 'Full screen';
+      button.setAttribute('aria-label', button.title);
+      // Filling the screen, there is no page to scroll: one finger moves the map.
+      if (full) map.cooperativeGestures.disable(); else map.cooperativeGestures.enable();
+      map.resize();
+      if (picked >= 0) fitPanel();
+    }
+
+    function toggle() {
+      if (native) {
+        if (isFull()) document.exitFullscreen(); else root.requestFullscreen();
+        return;
+      }
+      if (isFull()) {
+        root.classList.remove('tm-full');
+        document.documentElement.classList.remove('tm-locked');
+        home.parentNode.insertBefore(root, home);
+        home.parentNode.removeChild(home);
+        home = null;
+      } else {
+        // Straight under <body>, so nothing in the article can clip it or hold it in place.
+        home = document.createComment('ticket map');
+        root.parentNode.insertBefore(home, root);
+        document.body.appendChild(root);
+        root.classList.add('tm-full');
+        document.documentElement.classList.add('tm-locked');
+      }
+      changed();
+    }
+
+    return {
+      onAdd: function () {
+        var box = document.createElement('div');
+        box.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'maplibregl-ctrl-fullscreen';
+        button.title = 'Full screen';
+        button.setAttribute('aria-label', 'Full screen');
+        var icon = document.createElement('span');
+        icon.className = 'maplibregl-ctrl-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        button.appendChild(icon);
+        button.addEventListener('click', toggle);
+        box.appendChild(button);
+        if (native) document.addEventListener('fullscreenchange', changed);
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !native && isFull()) toggle();
+        });
+        return box;
+      },
+      onRemove: function () {}
+    };
+  }
+
   // ---------------------------------------------------------------- start
 
   function fail(message) {
@@ -431,7 +500,7 @@
     });
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-    map.addControl(new maplibregl.FullscreenControl({ container: root }), 'top-right');
+    map.addControl(fullScreenButton(), 'top-right');
     map.addControl(new maplibregl.GeolocateControl({ fitBoundsOptions: { maxZoom: 15.5 } }), 'top-right');
 
     var data = fetch(root.getAttribute('data-src')).then(function (response) {
