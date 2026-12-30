@@ -87,5 +87,4 @@ log the same bean again, those fields start from your last cup, so
 dialing in is changing one number and tasting. Your machine and grinder
 are saved once under My gear.
 
-Bean is free on the [iOS App Store](https://apps.apple.com/us/app/id6821039584),
-and on the web at [bean.gxlabs.co](https://bean.gxlabs.co).
+{% include app-cta.html app="bean" %}

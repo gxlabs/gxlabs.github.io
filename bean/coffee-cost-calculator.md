@@ -91,5 +91,4 @@ same footing, the way a supermarket shelf label does.
 add a bag and it shows the price per 100 g next to your rating, so you
 can see whether the expensive bags were the ones you liked.
 
-Bean is free on the [iOS App Store](https://apps.apple.com/us/app/id6821039584),
-and on the web at [bean.gxlabs.co](https://bean.gxlabs.co).
+{% include app-cta.html app="bean" %}

@@ -76,5 +76,4 @@ a bag and every cup you log shows how many days off roast it was. After
 a few bags from the same roaster you can see when you rated them
 highest.
 
-Bean is free on the [iOS App Store](https://apps.apple.com/us/app/id6821039584),
-and on the web at [bean.gxlabs.co](https://bean.gxlabs.co).
+{% include app-cta.html app="bean" %}

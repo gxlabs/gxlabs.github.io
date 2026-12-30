@@ -85,5 +85,4 @@ everything as a ZIP.
   <img src="/bean/guides/stats.png" loading="lazy" alt="Bean's My stats screen: 46 cups, 6 this month, 23 beans, 9 roasters and an average rating of 4.12, with cups by brew method below.">
   <figcaption>Your cups, beans and roasters added up.</figcaption>
 </figure>
-Bean is free on the [iOS App Store](https://apps.apple.com/us/app/id6821039584),
-and on the web at [bean.gxlabs.co](https://bean.gxlabs.co).
+{% include app-cta.html app="bean" %}
