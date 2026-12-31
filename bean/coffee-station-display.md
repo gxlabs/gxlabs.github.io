@@ -38,16 +38,14 @@ nothing to solder and nothing to wire.
 
 ## What you need
 
-- **The board.** A [Waveshare ESP32-S3 1.54" e-Paper board](https://link.amazon/B0jdEHUei),
-  about $25. It is a 1.54 inch black-and-white e-ink screen with Wi-Fi,
+- **The board.** A [Waveshare ESP32-S3 1.54" e-Paper board](https://link.amazon/B0jdEHUei)
+  (affiliate link), about $25. It is a 1.54 inch black-and-white e-ink screen with Wi-Fi,
   in a white case, powered over USB-C.
 - **A USB-C cable and a USB power supply.** Any phone charger works. The
   display stays plugged in.
 - **[Bean](/bean)**, our free coffee journal, with at least one cup
   logged. That is where the numbers come from.
 - **A computer** to load the software onto the board, once.
-
-<p class="small-print">The link to the board is an Amazon affiliate link. As an Amazon Associate, gxlabs earns from qualifying purchases, at no extra cost to you.</p>
 
 ## Why e-ink
 
@@ -129,3 +127,6 @@ layout as a short Python script that draws the screen as a picture, so
 you can try a new design without touching the board.
 
 {% include app-cta.html app="bean" %}
+
+<p class="small-print">The link to the board is an Amazon affiliate link. As an Amazon Associate, gxlabs earns from qualifying purchases, at no extra cost to you.</p>
+
