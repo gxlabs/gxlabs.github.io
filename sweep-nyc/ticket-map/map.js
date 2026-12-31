@@ -20,9 +20,8 @@
   var BLOCK_ZOOM = 12.5;
   var SURFACE_CELL = 300;    // feet: one pixel of the surface
   var SURFACE_BLUR = 2.2;    // cells: how far each block side's figure spreads
-  // Yellow to purple: each step is a different hue as well as darker, so the steps stay apart on the
-  // pale map and the dark end doesn't turn to brown.
-  var RAMP = ['#F6C445', '#F58B1F', '#E8452C', '#B5179E', '#5A189A'];
+  // Traffic light: green for the fewest tickets, through yellow, to red for the most.
+  var RAMP = ['#2E9E4F', '#9BC53D', '#F5C518', '#F58B1F', '#D7261E'];
   var GREY = '#8b949e';
   var LEVEL_NAMES = ['Very low', 'Low', 'Medium', 'High', 'Very high'];
   var SEASONS = ['Winter', 'Spring', 'Summer', 'Fall'];
