@@ -47,7 +47,7 @@ decide how to dress your baby for a walk. To do that it asks your
 browser for your location and sends an approximate version of it to
 [Open-Meteo](https://open-meteo.com), a free weather service. That
 only happens when you press the button. The name and anything else you
-type stay in your browser.
+type are not saved or sent anywhere, so the sheet opens blank each time.
 
 <figure class="shot paper">
   <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, breast feed, bottle, diaper, sleep and notes, 22 blank rows, and a QR code for the app in the bottom corner."></a>

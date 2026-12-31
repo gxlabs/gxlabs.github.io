@@ -62,7 +62,7 @@ robots: noindex
 <button type="button" id="btn-clear">Clear</button>
 <button type="button" class="go" onclick="window.print()">Print</button>
 </div>
-<p id="wx-status">Leave everything empty to print the blank sheet. What you type stays in this browser. The weather button asks for your location and sends an approximate version of it to Open-Meteo, a free weather service, to get today's forecast.</p>
+<p id="wx-status">Leave everything empty to print the blank sheet. What you type is not saved or sent anywhere. The weather button asks for your location and sends an approximate version of it to Open-Meteo, a free weather service, to get today's forecast.</p>
 </details>
 <div class="top"><h1>Daily baby log</h1><span id="wx"></span></div>
 <div class="fields"><div class="wide">Baby <b id="v-name"></b></div><div class="date">Date <b id="v-date"></b></div><div class="wide">Looked after by <b id="v-carer"></b></div></div>
@@ -85,8 +85,6 @@ robots: noindex
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var store = { get: function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
-                set: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
   var name = $("in-name"), date = $("in-date"), carer = $("in-carer"), status = $("wx-status");
   var blankStatus = status.textContent;
 
@@ -100,8 +98,6 @@ robots: noindex
     $("v-name").textContent = name.value.trim();
     $("v-carer").textContent = carer.value.trim();
     showDate();
-    store.set("babylog-name", name.value.trim());
-    store.set("babylog-carer", carer.value.trim());
   }
   function today() {
     var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -135,9 +131,6 @@ robots: noindex
     { maximumAge: 3600000, timeout: 15000 });
   }
 
-  name.value = store.get("babylog-name");
-  carer.value = store.get("babylog-carer");
-  if (name.value || carer.value) { $("custom").open = true; }
   show();
   [name, date, carer].forEach(function (el) { el.addEventListener("input", show); });
   $("btn-today").addEventListener("click", function () { date.value = today(); show(); });
