@@ -44,7 +44,7 @@ Prefilled times and the Time column is printed for you, every half hour
 from 8 am. You can start earlier or later, or make it hourly.
 
 There is also a button for today's weather. It puts the forecast, with
-the high and the low, at the top of the page, which helps a sitter
+the high and the low, at the foot of the page, which helps a sitter
 decide how to dress your baby for a walk. Type a town or ZIP code, or
 leave that empty and let your browser share where you are. Either way
 the town, or an approximate version of your location, goes to
