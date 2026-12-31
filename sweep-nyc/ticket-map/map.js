@@ -283,8 +283,6 @@
   }
 
   function zoomChanged() {
-    // Zoomed out, a click zooms in.
-    map.getCanvas().style.cursor = map.getZoom() < BLOCK_ZOOM ? 'zoom-in' : '';
     if (picked >= 0) fitPanel();
   }
 

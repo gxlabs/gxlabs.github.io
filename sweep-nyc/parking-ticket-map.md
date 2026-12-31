@@ -186,4 +186,4 @@ Sweep NYC shows the same map on your phone, and reminds you to move the car befo
 <p class="text-muted small">Unofficial, and not affiliated with the City of New York. Past tickets do not predict whether you will get one. The sign on the street always wins.</p>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
-<script src="/sweep-nyc/ticket-map/map.js?v=9"></script>
+<script src="/sweep-nyc/ticket-map/map.js?v=10"></script>
