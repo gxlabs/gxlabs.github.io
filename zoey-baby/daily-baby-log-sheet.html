@@ -40,7 +40,8 @@ robots: noindex
   details.noprint summary { cursor: pointer; font-weight: 600; }
   details.noprint .row { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 10px 0 6px; align-items: flex-end; }
   details.noprint label { display: flex; flex-direction: column; gap: 3px; font-size: 9pt; color: #444; }
-  details.noprint input { font: inherit; font-size: 11pt; padding: 4px 6px; border: 1px solid #999; border-radius: 6px; min-width: 9.5rem; }
+  details.noprint input { font: inherit; font-size: 11pt; padding: 4px 6px; border: 1px solid #999; border-radius: 6px; min-width: 9.5rem; height: 2.1rem; box-sizing: border-box; }
+  details.noprint #in-place { min-width: 15rem; }
   details.noprint button { font: inherit; font-size: 10pt; padding: 5px 10px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
   details.noprint button.go { background: #179763; border-color: #179763; color: #fff; }
   details.noprint p { margin: 6px 0 2px; font-size: 9pt; color: #555; }
@@ -58,11 +59,12 @@ robots: noindex
 </div>
 <div class="row">
 <button type="button" id="btn-today">Use today's date</button>
+<label>Town or ZIP code, for the weather<input id="in-place" type="text" autocomplete="off" maxlength="60" placeholder="Leave empty to use your location"></label>
 <button type="button" id="btn-wx">Add today's weather</button>
 <button type="button" id="btn-clear">Clear</button>
 <button type="button" class="go" onclick="window.print()">Print</button>
 </div>
-<p id="wx-status">Leave everything empty to print the blank sheet. What you type is not saved or sent anywhere. The weather button asks for your location and sends an approximate version of it to Open-Meteo, a free weather service, to get today's forecast.</p>
+<p id="wx-status">Leave everything empty to print the blank sheet. What you type is not saved or sent anywhere. The weather button sends the town you type, or an approximate version of your location if you leave it empty, to Open-Meteo, a free weather service, to get today's forecast.</p>
 </details>
 <div class="top"><h1>Daily baby log</h1><span id="wx"></span></div>
 <div class="fields"><div class="wide">Baby <b id="v-name"></b></div><div class="date">Date <b id="v-date"></b></div><div class="wide">Looked after by <b id="v-carer"></b></div></div>
@@ -85,7 +87,7 @@ robots: noindex
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var name = $("in-name"), date = $("in-date"), carer = $("in-carer"), status = $("wx-status");
+  var name = $("in-name"), date = $("in-date"), carer = $("in-carer"), place = $("in-place"), status = $("wx-status");
   var blankStatus = status.textContent;
 
   function showDate() {
@@ -110,33 +112,51 @@ robots: noindex
     71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow", 80: "light showers", 81: "showers", 82: "heavy showers",
     85: "snow showers", 86: "heavy snow showers", 95: "thunderstorms", 96: "thunderstorms with hail", 99: "thunderstorms with hail" };
 
+  function forecast(lat, lon, f, place) {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(1) + "&longitude=" + lon.toFixed(1) +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1" +
+      (f ? "&temperature_unit=fahrenheit" : "");
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
+      var u = f ? "\u00b0F" : "\u00b0C", d = j.daily;
+      var w = words[d.weather_code[0]];
+      $("wx").textContent = (place || "Today") + ": " + (w ? w + ", " : "") + "high " +
+        Math.round(d.temperature_2m_max[0]) + u + ", low " + Math.round(d.temperature_2m_min[0]) + u;
+      if (!date.value) { date.value = today(); showDate(); }
+      status.textContent = "Weather added at the top right of the sheet.";
+    });
+  }
   function weather() {
-    if (!navigator.geolocation) { status.textContent = "This browser can't share a location, so the weather can't be added."; return; }
+    var localF = /-(US|BS|BZ|KY|PW|LR)$/i.test(navigator.language || "");
+    var down = function () { status.textContent = "The weather service didn't answer. Try again in a minute."; };
+    var typed = place.value.trim();
     status.textContent = "Getting the weather\u2026";
+    if (typed) {
+      // A typed town is looked up by name, so no location is asked for.
+      fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(typed))
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (j) {
+          var hit = j.results && j.results[0];
+          if (!hit) { status.textContent = "Couldn't find \u201c" + typed + "\u201d. Try a nearby town or a ZIP code."; return; }
+          return forecast(hit.latitude, hit.longitude, /^(US|BS|BZ|KY|PW|LR)$/.test(hit.country_code || ""), hit.name);
+        }).catch(down);
+      return;
+    }
+    if (!navigator.geolocation) { status.textContent = "This browser can't share a location. Type a town or ZIP code instead."; return; }
     navigator.geolocation.getCurrentPosition(function (pos) {
-      var f = /-(US|BS|BZ|KY|PW|LR)$/i.test(navigator.language || "");
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + pos.coords.latitude.toFixed(1) +
-        "&longitude=" + pos.coords.longitude.toFixed(1) +
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1" +
-        (f ? "&temperature_unit=fahrenheit" : "");
-      fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
-        var u = f ? "\u00b0F" : "\u00b0C", d = j.daily;
-        var w = words[d.weather_code[0]];
-        $("wx").textContent = "Today: " + (w ? w + ", " : "") + "high " + Math.round(d.temperature_2m_max[0]) + u +
-          ", low " + Math.round(d.temperature_2m_min[0]) + u;
-        if (!date.value) { date.value = today(); showDate(); }
-        status.textContent = "Weather added at the top right of the sheet.";
-      }).catch(function () { status.textContent = "The weather service didn't answer. Try again in a minute."; });
-    }, function () { status.textContent = "No location was shared, so the weather wasn't added."; },
+      forecast(pos.coords.latitude, pos.coords.longitude, localF).catch(down);
+    }, function () { status.textContent = "No location was shared. Type a town or ZIP code and press the button again."; place.focus(); },
     { maximumAge: 3600000, timeout: 15000 });
   }
 
   show();
-  [name, date, carer].forEach(function (el) { el.addEventListener("input", show); });
+  [name, date, carer].forEach(function (el) { el.addEventListener("input", show); el.addEventListener("change", show); });
+  // A reload can put back what was typed without saying so.
+  window.addEventListener("pageshow", show);
+  place.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); weather(); } });
   $("btn-today").addEventListener("click", function () { date.value = today(); show(); });
   $("btn-wx").addEventListener("click", weather);
   $("btn-clear").addEventListener("click", function () {
-    name.value = date.value = carer.value = ""; $("wx").textContent = ""; status.textContent = blankStatus; show();
+    name.value = date.value = carer.value = place.value = ""; $("wx").textContent = ""; status.textContent = blankStatus; show();
   });
 })();
 </script>

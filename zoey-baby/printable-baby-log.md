@@ -43,16 +43,12 @@ add who is looking after them, and it all prints in place.
 
 There is also a button for today's weather. It puts the forecast, with
 the high and the low, at the top of the page, which helps a sitter
-decide how to dress your baby for a walk. To do that it asks your
-browser for your location and sends an approximate version of it to
-[Open-Meteo](https://open-meteo.com), a free weather service. That
-only happens when you press the button. The name and anything else you
-type are not saved or sent anywhere, so the sheet opens blank each time.
-
-<figure class="shot paper">
-  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, breast feed, bottle, diaper, sleep and notes, 22 blank rows, and a QR code for the app in the bottom corner."></a>
-  <figcaption>The sheet. Click it for the PDF.</figcaption>
-</figure>
+decide how to dress your baby for a walk. Type a town or ZIP code, or
+leave that empty and let your browser share where you are. Either way
+the town, or an approximate version of your location, goes to
+[Open-Meteo](https://open-meteo.com), a free weather service, and only
+when you press the button. The name and anything else you type are not
+saved, so the sheet opens blank each time.
 
 ## What's on the sheet
 
