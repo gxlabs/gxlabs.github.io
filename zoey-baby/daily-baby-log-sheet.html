@@ -22,10 +22,11 @@ robots: noindex
   h1 { font-family: var(--round); font-size: 14pt; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
   h1::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%; background: var(--pink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* The weather sits at the foot, built like the app line beside it. */
-  .wx { display: flex; align-items: center; gap: 7px; margin-right: auto; line-height: 1.35; font-size: 8pt; color: #555; }
+  .wx { display: flex; align-items: center; gap: 10px; margin-right: auto; line-height: 1.3; font-size: 10pt; color: #444; }
   .wx:empty { display: none; }
-  .wx .glyph { flex: 0 0 auto; width: 0.42in; height: 0.42in; border-radius: 22%; background: var(--yellow-tint); border: 1px solid var(--yellow); color: #8a6d0a; font-size: 19pt; line-height: 1; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wx strong { display: block; color: #111; font-family: var(--round); }
+  .wx .glyph { flex: 0 0 auto; width: 0.6in; height: 0.6in; border-radius: 22%; background: var(--yellow-tint); border: 1px solid var(--yellow); color: #b8900f; font-size: 26pt; line-height: 1; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wx .glyph svg { width: 76%; height: 76%; display: block; }
+  .wx strong { display: block; color: #111; font-family: var(--round); font-size: 12pt; }
   .wx .sep { margin: 0 5px; opacity: 0.45; }
   .wx .mark { margin-left: 10px; }
   .fields { display: flex; gap: 14px; margin-bottom: 10px; }
@@ -59,11 +60,11 @@ robots: noindex
   td.t .w { font-size: 10.5pt; }
   td.b .w { margin-left: 8px; }
   tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  footer { display: flex; flex-wrap: wrap; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 18px; font-size: 8pt; color: #555; }
+  footer { display: flex; flex-wrap: wrap; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 18px; font-size: 8.5pt; color: #555; }
   footer .app { display: flex; align-items: center; gap: 7px; text-align: right; line-height: 1.35; }
   footer .app strong { color: #111; font-family: var(--round); }
   footer .qr { width: 0.6in; height: 0.6in; flex: 0 0 auto; }
-  footer .icon { width: 0.42in; height: 0.42in; border-radius: 22%; flex: 0 0 auto; }
+  footer .icon { width: 0.6in; height: 0.6in; border-radius: 22%; flex: 0 0 auto; }
   footer .app span { text-align: left; }
   .noprint { margin: 0 0 12px; font-size: 10pt; }
   details.noprint { border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; }
@@ -159,6 +160,17 @@ robots: noindex
   // Set once the app has filled the sheet, which the form then leaves alone.
   var filled = false;
 
+  // The weather tile's pictures, by the symbol that names each.
+  var cloud = '<path d="M7 17a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.7-1A4.1 4.1 0 0 1 16.6 17Z"/>';
+  var high = '<path d="M7 14a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.7-1A4.1 4.1 0 0 1 16.6 14Z"/>';
+  var art = {
+    "\u2600": '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".25"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/>',
+    "\u2601": cloud.replace("/>", ' fill="currentColor" fill-opacity=".2"/>'),
+    "\u2602": high + '<path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',
+    "\u2744": high + '<path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/>',
+    "\u26a1": high + '<path d="M12.8 15.5l-2.3 3.3h3l-2.2 3.2"/>'
+  };
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) { e.className = cls; }
@@ -216,7 +228,11 @@ robots: noindex
           line.appendChild(mark ? el("span", "mark", part.trim()) : document.createTextNode(part));
         });
         words.appendChild(line);
-        pill.appendChild(el("span", "glyph", wx.glyph + "\ufe0e"));
+        var tile = el("span", "glyph"), kind = art[wx.glyph.charAt(0)];
+        // Drawn, not typed: a symbol from a font comes out a different size on every device.
+        if (kind) { tile.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + kind + "</svg>"; }
+        else { tile.textContent = wx.glyph + "\ufe0e"; }
+        pill.appendChild(tile);
         pill.appendChild(words);
       }
       pages.appendChild(page);
