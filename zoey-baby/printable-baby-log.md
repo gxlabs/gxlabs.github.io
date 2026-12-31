@@ -39,18 +39,24 @@ week's worth and leave them on a clipboard by the changing table.
 The blank sheet is ready to print as it is. If you'd like the top
 filled in for you, [open the sheet](/zoey-baby/daily-baby-log-sheet)
 and choose Customize. You can type your baby's name, pick the date and
-add who is looking after them, and it all prints in place. Tick
-Prefilled times and the Time column is printed for you, every half hour
-from 8 am. You can start earlier or later, or make it hourly.
+add the caregiver's name, and it all prints in place. Tick Prefilled
+times and the Time column is printed for you, every half hour from 8 am.
+You can start earlier or later, or make it hourly.
 
-There is also a button for today's weather. It puts the forecast, with
-the high and the low, at the foot of the page, which helps a sitter
-decide how to dress your baby for a walk. Type a town or ZIP code, or
-leave that empty and let your browser share where you are. Either way
-the town, or an approximate version of your location, goes to
-[Open-Meteo](https://open-meteo.com), a free weather service, and only
-when you press the button. The name and anything else you type are not
-saved, so the sheet opens blank each time.
+Printing for the week? Choose up to 7 days and you get a sheet for each
+one, dated in order from the day you picked.
+
+There is also a button for the weather. It puts the day's forecast, with
+the high and the low, at the foot of each sheet, which helps a sitter
+decide how to dress your baby for a walk. Start typing a town or ZIP
+code and pick yours from the list, or leave that empty and let your
+browser share where you are. Either way what you type in that box, or
+an approximate version of your location, goes to
+[Open-Meteo](https://open-meteo.com), a free weather service. The name
+and the caregiver never leave your browser.
+
+Nothing is saved unless you tick Remember for next time, which keeps
+your choices in that browser so the sheet is ready the next morning.
 
 <figure class="shot paper">
   <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, bottle, diaper, sleep and notes, 18 blank rows, and a QR code for the app in the bottom corner."></a>

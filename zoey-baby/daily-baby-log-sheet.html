@@ -21,9 +21,11 @@ robots: noindex
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 4px; }
   h1 { font-family: var(--round); font-size: 14pt; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
   h1::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%; background: var(--pink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wx { font-family: var(--round); font-size: 9pt; font-weight: 600; color: #4a3f12; background: var(--yellow-tint); border: 1px solid var(--yellow); border-radius: 999px; padding: 2px 10px; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* The weather sits at the foot, built like the app line beside it. */
+  .wx { display: flex; align-items: center; gap: 7px; margin-right: auto; line-height: 1.35; font-size: 8pt; color: #555; }
   .wx:empty { display: none; }
-  .wx .glyph { margin-right: 5px; }
+  .wx .glyph { flex: 0 0 auto; width: 0.42in; height: 0.42in; border-radius: 22%; background: var(--yellow-tint); border: 1px solid var(--yellow); color: #8a6d0a; font-size: 19pt; line-height: 1; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wx strong { display: block; color: #111; font-family: var(--round); }
   .wx .sep { margin: 0 5px; opacity: 0.45; }
   .wx .mark { margin-left: 10px; }
   .fields { display: flex; gap: 14px; margin-bottom: 10px; }
@@ -58,7 +60,6 @@ robots: noindex
   td.b .w { margin-left: 8px; }
   tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   footer { display: flex; flex-wrap: wrap; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 18px; font-size: 8pt; color: #555; }
-  footer .wx { margin-right: auto; font-size: 8pt; padding: 2px 8px; }
   footer .app { display: flex; align-items: center; gap: 7px; text-align: right; line-height: 1.35; }
   footer .app strong { color: #111; font-family: var(--round); }
   footer .qr { width: 0.6in; height: 0.6in; flex: 0 0 auto; }
@@ -85,6 +86,10 @@ robots: noindex
   details.noprint select { font: inherit; font-size: 11pt; height: 2.1rem; border: 1px solid #999; border-radius: 6px; padding: 0 6px; background: #fff; }
   details.noprint input[type=time] { min-width: 7.5rem; }
   /* In the app each page is a sheet of paper, drawn at 96 to the inch. */
+  /* One sheet a day: each on its own paper, and set apart on screen. */
+  .page + .page { break-before: page; }
+  @media screen { .page + .page { margin-top: 28px; padding-top: 28px; border-top: 2px dashed #ccc; } }
+  html.app .page + .page { margin-top: 0; padding-top: 43px; border-top: 0; }
   html.app body { margin: 0; padding: 0; max-width: none; }
   html.app .noprint { display: none; }
   html.app .page { width: var(--paper-w); height: var(--paper-h); padding: 43px; overflow: hidden; }
@@ -101,6 +106,7 @@ robots: noindex
 <label>Baby's name<input id="in-name" type="text" autocomplete="off" maxlength="40"></label>
 <label>Date<input id="in-date" type="date"></label>
 <button type="button" id="btn-today">Today</button>
+<label>Sheets<select id="in-days"><option value="1" selected>1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></label>
 <label>Caregiver<input id="in-carer" type="text" autocomplete="off" maxlength="40"></label>
 </fieldset>
 <fieldset class="times">
@@ -111,14 +117,15 @@ robots: noindex
 </fieldset>
 <fieldset class="weather">
 <legend>Weather</legend>
-<label>Town or ZIP code<input id="in-place" type="text" autocomplete="off" maxlength="60" placeholder="Leave empty to use your location"></label>
+<label>Town or ZIP code<input id="in-place" type="text" autocomplete="off" maxlength="60" list="places" placeholder="Leave empty to use your location"></label><datalist id="places"></datalist>
 <button type="button" id="btn-wx">Add today's weather</button>
 </fieldset>
 <div class="row">
 <button type="button" class="go" onclick="window.print()">Print</button>
 <button type="button" id="btn-clear">Clear</button>
+<label class="check"><input id="in-keep" type="checkbox"> Remember for next time</label>
 </div>
-<p id="wx-status">What you type is not saved or sent anywhere. The weather button sends the town you type, or an approximate version of your location if you leave it empty, to Open-Meteo, a free weather service, to get today's forecast.</p>
+<p id="wx-status">Nothing is saved unless you tick Remember, which keeps it in this browser only. The name, date and caregiver are not sent anywhere. What you type in the town box goes to Open-Meteo, a free weather service, to suggest places and get today's forecast. Leave it empty and the weather button sends an approximate version of your location instead.</p>
 </details>
 <noscript><p>This sheet needs JavaScript to draw its rows. The <a href="/zoey-baby/daily-baby-log.pdf">PDF</a> works without it.</p></noscript>
 <div id="pages"></div>
@@ -182,27 +189,35 @@ robots: noindex
   }
 
   function draw() {
-    var pages = $("pages"), count = Math.max(1, Math.ceil(state.rows.length / ROWS));
+    // The website prints the same rows for each day; the app runs one
+    // day's rows on over as many pages as they need.
+    var pages = $("pages"), count = state.days || Math.max(1, Math.ceil(state.rows.length / ROWS));
     pages.textContent = "";
     for (var p = 0; p < count; p++) {
       var page = $("page").content.cloneNode(true), body = page.querySelector("tbody");
-      for (var i = 0; i < ROWS; i++) { body.appendChild(rowEl(state.rows[p * ROWS + i] || {})); }
+      for (var i = 0; i < ROWS; i++) { body.appendChild(rowEl(state.rows[(state.days ? 0 : p * ROWS) + i] || {})); }
       var total = el("tr", "total");
       total.appendChild(el("td", "", "Totals"));
       for (var c = 0; c < 4; c++) { total.appendChild(el("td")); }
       body.appendChild(total);
       page.querySelector(".v-name").textContent = state.name;
-      page.querySelector(".v-date").textContent = state.date;
+      page.querySelector(".v-date").textContent = state.dates ? state.dates[p] || "" : state.date;
       page.querySelector(".v-carer").textContent = state.carer;
       var pill = page.querySelector(".wx");
-      if (state.wx) {
-        pill.appendChild(el("span", "glyph", state.wx.glyph + "\ufe0e"));
-        state.wx.parts.forEach(function (part, n) {
+      var wx = state.wxDays ? state.wxDays[p] : state.wx;
+      if (wx) {
+        // The first part names the place; the rest is the forecast.
+        var words = el("span"), line = el("span");
+        words.appendChild(el("strong", "", wx.parts[0].replace(/:$/, "")));
+        wx.parts.slice(1).forEach(function (part, n) {
           // Apple's weather mark, sent by the app, closes the line as it is.
           var mark = part.indexOf("\uf8ff") >= 0;
-          if (n > 1 && !mark) { pill.appendChild(el("span", "sep", "\u00b7")); }
-          pill.appendChild(mark ? el("span", "mark", part.trim()) : document.createTextNode((n === 1 ? " " : "") + part));
+          if (n > 0 && !mark) { line.appendChild(el("span", "sep", "\u00b7")); }
+          line.appendChild(mark ? el("span", "mark", part.trim()) : document.createTextNode(part));
         });
+        words.appendChild(line);
+        pill.appendChild(el("span", "glyph", wx.glyph + "\ufe0e"));
+        pill.appendChild(words);
       }
       pages.appendChild(page);
     }
@@ -229,6 +244,8 @@ robots: noindex
 
   var name = $("in-name"), date = $("in-date"), carer = $("in-carer"), place = $("in-place"), status = $("wx-status");
   var blankStatus = status.textContent;
+  // Places the weather service suggested for what's typed, by the label shown.
+  var known = {};
 
   function clock(minutes) {
     var h = Math.floor(minutes / 60) % 24, m = minutes % 60;
@@ -238,17 +255,53 @@ robots: noindex
     if (filled) { return; }
     state.name = name.value.trim();
     state.carer = carer.value.trim();
-    state.date = "";
-    if (date.value) {
-      var p = date.value.split("-");
-      state.date = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-    }
+    state.days = +$("in-days").value;
+    state.dates = days().map(function (d) {
+      return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    });
     state.rows = [];
     var start = ($("in-start").value || "08:00").split(":"), every = +$("in-every").value;
     if ($("in-times").checked) {
       for (var i = 0; i < ROWS; i++) { state.rows.push({ time: clock(+start[0] * 60 + +start[1] + i * every), printed: true }); }
     }
     draw();
+    keep();
+  }
+
+  // Kept in this browser only, and only when asked. The date isn't:
+  // next time is another day.
+  var KEY = "zoey-daily-log";
+  function keep() {
+    try {
+      if (!$("in-keep").checked) { localStorage.removeItem(KEY); return; }
+      localStorage.setItem(KEY, JSON.stringify({ name: name.value, carer: carer.value, place: place.value,
+        days: $("in-days").value, times: $("in-times").checked, start: $("in-start").value, every: $("in-every").value,
+        weather: state.wxDays ? { hit: known[place.value.trim()] || null } : null }));
+    } catch (e) {}
+  }
+  function restore() {
+    var kept;
+    try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!kept) { return; }
+    $("in-keep").checked = true;
+    $("custom").open = true;
+    name.value = kept.name || ""; carer.value = kept.carer || ""; place.value = kept.place || "";
+    $("in-days").value = kept.days || "1"; $("in-times").checked = !!kept.times; $("in-start").value = kept.start || "08:00"; $("in-every").value = kept.every || "30";
+    if (kept.weather) {
+      if (kept.weather.hit) { known[place.value.trim()] = kept.weather.hit; }
+      weather();
+    }
+  }
+  // The days being printed, from the date picked; none without a date.
+  function days() {
+    if (!date.value) { return []; }
+    var p = date.value.split("-"), out = [];
+    for (var i = 0; i < +$("in-days").value; i++) { out.push(new Date(+p[0], +p[1] - 1, +p[2] + i)); }
+    return out;
+  }
+  function iso(d) {
+    var z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
   }
   function today() {
     var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -261,28 +314,72 @@ robots: noindex
     71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow", 80: "light showers", 81: "showers", 82: "heavy showers",
     85: "snow showers", 86: "heavy snow showers", 95: "thunderstorms", 96: "thunderstorms with hail", 99: "thunderstorms with hail" };
 
+  // The forecast last asked for, so changing the date or the number
+  // of days can ask again.
+  var last = null;
   function forecast(lat, lon, f, where) {
+    last = [lat, lon, f, where];
+    if (!date.value) { date.value = today(); }
+    var all = days();
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(1) + "&longitude=" + lon.toFixed(1) +
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1" +
-      (f ? "&temperature_unit=fahrenheit" : "");
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
-      var u = f ? "\u00b0F" : "\u00b0C", d = j.daily, code = d.weather_code[0], w = words[code];
-      var glyph = code <= 1 ? "\u2600" : code <= 48 ? "\u2601" : code >= 71 && code <= 77 || code === 85 || code === 86 ? "\u2744" : code >= 95 ? "\u26a1" : "\u2602";
-      state.wx = { glyph: glyph, parts: [(where ? where + " weather:" : "Today's weather:"), w ? w.charAt(0).toUpperCase() + w.slice(1) : "",
-        "High " + Math.round(d.temperature_2m_max[0]) + "\u00b0", "Low " + Math.round(d.temperature_2m_min[0]) + u].filter(Boolean) };
-      if (!date.value) { date.value = today(); }
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&start_date=" + iso(all[0]) +
+      "&end_date=" + iso(all[all.length - 1]) + (f ? "&temperature_unit=fahrenheit" : "");
+    return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.daily) {
+        state.wxDays = null; show();
+        status.textContent = "There's no forecast for those dates. It only reaches about two weeks ahead.";
+        return;
+      }
+      var u = f ? "\u00b0F" : "\u00b0C", d = j.daily;
+      state.wxDays = d.weather_code.map(function (code, n) {
+        var w = words[code];
+        var glyph = code <= 1 ? "\u2600" : code <= 48 ? "\u2601" : code >= 71 && code <= 77 || code === 85 || code === 86 ? "\u2744" : code >= 95 ? "\u26a1" : "\u2602";
+        return { glyph: glyph, parts: [(where ? where + " weather" : "Weather"), w ? w.charAt(0).toUpperCase() + w.slice(1) : "",
+          "High " + Math.round(d.temperature_2m_max[n]) + "\u00b0", "Low " + Math.round(d.temperature_2m_min[n]) + u].filter(Boolean) };
+      });
       show();
-      status.textContent = "Weather added at the bottom left of the sheet.";
+      status.textContent = "Weather added at the bottom left of " + (all.length > 1 ? "each sheet." : "the sheet.");
     });
   }
+
+  var asked = 0, wait;
+  function suggest() {
+    var typed = place.value.trim();
+    clearTimeout(wait);
+    if (typed.length < 3 || known[typed]) { return; }
+    wait = setTimeout(function () {
+      var mine = ++asked;
+      fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=" + encodeURIComponent(typed))
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (j) {
+          // A slower answer to an earlier letter doesn't replace a newer one.
+          if (mine !== asked) { return; }
+          var list = $("places");
+          list.textContent = "";
+          (j.results || []).forEach(function (hit) {
+            var label = [hit.name, hit.admin1, hit.country].filter(Boolean).join(", ");
+            if (known[label] && known[label] !== hit && list.querySelector('option[value="' + label.replace(/"/g, "") + '"]')) { return; }
+            known[label] = hit;
+            var option = el("option"); option.value = label;
+            list.appendChild(option);
+          });
+        }).catch(function () {});
+    }, 250);
+  }
+
   function weather() {
     var localF = /-(US|BS|BZ|KY|PW|LR)$/i.test(navigator.language || "");
     var down = function () { status.textContent = "The weather service didn't answer. Try again in a minute."; };
     var typed = place.value.trim();
     status.textContent = "Getting the weather\u2026";
+    var us = /^(US|BS|BZ|KY|PW|LR)$/;
+    if (known[typed]) {
+      forecast(known[typed].latitude, known[typed].longitude, us.test(known[typed].country_code || ""), known[typed].name).catch(down);
+      return;
+    }
     if (typed) {
       // A typed town is looked up by name, so no location is asked for.
-      fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(typed))
+      fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(typed.split(",")[0].trim()))
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
         .then(function (j) {
           var hit = j.results && j.results[0];
@@ -298,17 +395,23 @@ robots: noindex
     { maximumAge: 3600000, timeout: 15000 });
   }
 
+  restore();
   show();
-  [name, date, carer, $("in-times"), $("in-start"), $("in-every")].forEach(function (e) {
+  [name, carer, $("in-times"), $("in-start"), $("in-every"), $("in-keep")].forEach(function (e) {
     e.addEventListener("input", show); e.addEventListener("change", show);
   });
   // A reload can put back what was typed without saying so.
   window.addEventListener("pageshow", show);
+  place.addEventListener("input", suggest);
+  place.addEventListener("change", keep);
   place.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); weather(); } });
-  $("btn-today").addEventListener("click", function () { date.value = today(); show(); });
+  // Another day, or more of them, needs its own forecast.
+  function again() { show(); if (last && state.wxDays) { forecast.apply(null, last).catch(function () {}); } }
+  [date, $("in-days")].forEach(function (e) { e.addEventListener("change", again); });
+  $("btn-today").addEventListener("click", function () { date.value = today(); again(); });
   $("btn-wx").addEventListener("click", weather);
   $("btn-clear").addEventListener("click", function () {
-    name.value = date.value = carer.value = place.value = ""; $("in-times").checked = false; $("in-start").value = "08:00"; $("in-every").value = "30"; state.wx = null; status.textContent = blankStatus; show();
+    name.value = date.value = carer.value = place.value = ""; $("in-times").checked = $("in-keep").checked = false; $("in-start").value = "08:00"; $("in-every").value = "30"; $("in-days").value = "1"; state.wxDays = last = null; status.textContent = blankStatus; show();
   });
 })();
 </script>
