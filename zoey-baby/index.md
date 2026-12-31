@@ -29,7 +29,6 @@ app_id: 6786016688
         <ul class="text-left">
             <li><strong>Logging:</strong> feeds, solids, diapers, sleep, pumping, growth and more, each with an optional photo.</li>
             <li><strong>Scan a note:</strong> point the camera at a caregiver's handwritten note, or say it out loud, and log everything on it at once.</li>
-            <li><strong>Chat:</strong> ask about sleep and feeds, say what happened to log it, or ask for a graph. On iPhones with Apple Intelligence.</li>
             <li><strong>Live timers:</strong> breast feed and pump timers either parent can start, switch or stop.</li>
             <li><strong>Partner syncing:</strong> over iCloud, with a ping, a like or a comment on what they log. No accounts, no ads.</li>
             <li><strong>Smart sock:</strong> <a href="/zoey-baby/home-assistant">Home Assistant integration</a> for vitals, automatic naps, sleep alerts and nap prediction.</li>
@@ -68,7 +67,7 @@ app_id: 6786016688
     </div>
     <div class="col mb-4">
         <figure class="shot mb-0">
-            <img src="/zoey-baby/screenshots/05-chat.png" loading="lazy" alt="Chat answering a question, logging a bottle and drawing a graph of bottles by week">
+            <img src="/zoey-baby/screenshots/05-siri.png" loading="lazy" alt="Siri phrases that log a diaper, start a breast feed, switch sides and say when the last feed and diaper were">
         </figure>
     </div>
     <div class="col mb-4">

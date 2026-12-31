@@ -38,7 +38,6 @@ The address and access token for that integration are stored in the iOS Keychain
 
 Some features use Apple Intelligence, on iPhones where Apple offers it. They send what is described below to Apple's Private Cloud Compute to be processed, subject to [Apple's Privacy Policy](https://www.apple.com/privacy/). None of it is sent to gxlabs LLC, and the app sends it nowhere else.
 
-- Chat: your question, and what the app knows about your child so it can be answered: their name, age and sex, a summary of what you have logged (feeds, diapers, sleep, pumping, measurements and the last two days' events), and the times the app expects next. Chat is for everyday care and does not answer questions about illness or medicine. The conversation is kept on your iPhone only, is not synced or shared with your caregivers, and is erased when you clear it or delete the app.
 - Scan a note: the photo of the note, so its lines can be read. Where Apple Intelligence isn't available, the photo is read on your iPhone and goes nowhere.
 - Importing from another app: if the file's layout isn't one the app recognises, the column names and a few sample rows. Otherwise the file is read on your iPhone only.
 
@@ -80,7 +79,7 @@ The Zoey Baby app is intended for parents and caregivers to track information ab
 
 We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
 
-This policy is effective as of 2026-12-27
+This policy is effective as of 2026-12-31
 
 **Contact Us**
 
