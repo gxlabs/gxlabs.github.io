@@ -69,20 +69,20 @@ app and the old one stops working.
 
 ## Set it up
 
-1. **Install ESPHome.** It is the free tool that builds the software
-   for the board. On a computer with Python: `pip install esphome`.
-2. **Download the display's files** from
-   [github.com/gxlabs/bean-display](https://github.com/gxlabs/bean-display).
-3. **Plug the board into your computer** and run
-   `esphome run bean-display.yaml` in that folder. The first build takes
-   a few minutes.
-4. **Put it on your Wi-Fi.** The board starts a hotspot called "Bean
-   display". Join it from your phone and pick your home network.
-5. **Make your link.** In Bean, open Settings, then Coffee station
-   display, and tap Create link, then Copy link.
-6. **Give the link to the display.** Open
+1. **Make your link.** Sign in at
+   [bean.gxlabs.co/display](https://bean.gxlabs.co/display) on a
+   computer, in Chrome or Edge, and press Create link, then Copy link.
+   (The app has the same thing under Settings, Coffee station display.)
+2. **Install the software.** Plug the board into the computer with a
+   USB-C cable and press "Install on the display" on that page. At the
+   end it asks for your Wi-Fi.
+3. **Give the link to the display.** Open
    [http://bean-display.local](http://bean-display.local) in a browser
    on the same Wi-Fi and paste the link into "Display link".
+
+There is nothing to download or build. If you would rather build the
+software yourself, or change it, the files are at
+[github.com/gxlabs/bean-display](https://github.com/gxlabs/bean-display).
 
 A few seconds later the screen shows your bag. Move the board to a USB
 charger by the grinder and you are done.
