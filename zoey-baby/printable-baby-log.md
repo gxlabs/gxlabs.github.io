@@ -23,8 +23,8 @@ app_id: 6786016688
 </style>
 
 A one-page sheet for whoever is looking after your baby today. Each row
-is half an hour, with boxes to tick for a bottle or a diaper change, so
-at pickup you can read the whole day in a minute. It is free, and there is nothing to sign up for.
+has boxes to tick for a bottle or a diaper change, so at pickup you can
+read the whole day in a minute. It is free, and there is nothing to sign up for.
 
 <p class="sheet-links">
   <a href="/zoey-baby/daily-baby-log.pdf">Download the PDF</a>
@@ -39,10 +39,9 @@ week's worth and leave them on a clipboard by the changing table.
 The blank sheet is ready to print as it is. If you'd like the top
 filled in for you, [open the sheet](/zoey-baby/daily-baby-log-sheet)
 and choose Customize. You can type your baby's name, pick the date and
-add who is looking after them, and it all prints in place. The times
-down the side start at 7 am and go up by half an hour. You can start
-them earlier or later, make them hourly, or turn them off and have a
-blank Time column to write in.
+add who is looking after them, and it all prints in place. Tick
+Prefilled times and the Time column is printed for you, every half hour
+from 8 am. You can start earlier or later, or make it hourly.
 
 There is also a button for today's weather. It puts the forecast, with
 the high and the low, at the top of the page, which helps a sitter
@@ -54,7 +53,7 @@ when you press the button. The name and anything else you type are not
 saved, so the sheet opens blank each time.
 
 <figure class="shot paper">
-  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, bottle, diaper, sleep and notes, 22 rows with a time printed beside each, and a QR code for the app in the bottom corner."></a>
+  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, bottle, diaper, sleep and notes, 18 blank rows, and a QR code for the app in the bottom corner."></a>
   <figcaption>The sheet. Click it for the PDF.</figcaption>
 </figure>
 
@@ -67,17 +66,17 @@ medicine, a bath, solid food or how the day went. There is no column
 for breast feeds, since the sheet is for someone looking after your
 baby while you are out.
 
-There are 22 rows, which covers 7 am to 5:30 pm in half hours, and a
+There are 18 rows, enough for 8 am to 4:30 pm in half hours, and a
 totals row at the bottom. The top has space for your baby's name, the date and
 who was looking after them. The corner has a QR code for Zoey Baby, in
 case whoever fills in the sheet would rather log on a phone.
 
 ## Tips for using it
 
-- Use the row nearest the time. A bottle and a diaper change in the same
-  half hour can share a row.
-- For sleep, write the real times in the Sleep column, since a nap
-  rarely starts on the half hour.
+- Ask your caregiver to write the time first, even if they fill in the
+  rest a minute later. The time is the part that is hardest to remember.
+- With prefilled times, use the row nearest the time, and write the real
+  times of a nap in the Sleep column.
 - For medicine, write the name and the amount in Notes, so the next
   person knows when the last dose was.
 - Keep the sheets. A week of them side by side shows a pattern that one

@@ -31,32 +31,33 @@ robots: noindex
   .fields div.wide { flex: 1.6; }
   .fields div.date { flex: 1.5; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { border: 1px solid #444; padding: 3px 5px; vertical-align: middle; }
+  th, td { border: 1px solid #444; padding: 2px 5px; vertical-align: middle; }
   th { background: #f3f3f3; font-family: var(--round); font-size: 9.5pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* Each icon has the same width, so the headings stay evenly spaced for the app's reader. */
-  th .h { display: flex; align-items: center; gap: 5px; }
-  th .ic { flex: 0 0 16px; width: 16px; display: flex; justify-content: center; }
-  th .ico { height: 15px; width: auto; display: block; }
-  th small { display: block; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: normal; color: #444; font-size: 7.5pt; }
+  th .h { display: flex; align-items: center; gap: 7px; }
+  th .ic { flex: 0 0 22px; width: 22px; display: flex; justify-content: center; }
+  th .ico, th .ic svg { height: 20px; width: auto; display: block; }
+  th small { display: block; white-space: nowrap; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: normal; color: #444; font-size: 7.5pt; }
   th.bottle { background: var(--blue-tint); } th.diaper { background: var(--brown-tint); }
   th.sleep { background: var(--purple-tint); } th.notes { background: var(--teal-tint); }
-  td { height: 0.36in; font-size: 8.5pt; color: #555; }
+  td { height: 0.43in; font-size: 8.5pt; color: #555; }
   col.time { width: 12%; } col.bottle { width: 24%; } col.diaper { width: 15%; } col.sleep { width: 18%; }
   /* Bottle: the two boxes first, then room to write the amount. */
-  td.b { font-size: 7.5pt; }
+  td.b { font-size: 8pt; padding-left: 7px; }
   td.b div { display: flex; align-items: center; }
-  td.b .box { flex: 0 0 auto; vertical-align: 0; }
-  td.b .two { line-height: 1.05; }
-  .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 2px 0 4px; vertical-align: -1px; position: relative; }
+  td.b .box { flex: 0 0 auto; vertical-align: 0; margin: 0 5px 0 0; }
+  td.b .two { line-height: 1.15; margin-right: 11px; }
+  .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 4px 0 4px; vertical-align: -1px; position: relative; }
   /* A tick the app prints for what's already logged. */
   .box.on::after { content: ""; position: absolute; left: 2px; top: -6px; width: 5px; height: 11px; border: solid #111; border-width: 0 2px 2px 0; transform: rotate(40deg); }
   /* Times printed down the side, and what the app fills in. */
   .pt { color: #777; font-size: 9pt; }
   .w { color: #111; font-size: 9.5pt; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   td.t .w { font-size: 10.5pt; }
-  td.b .w { margin-left: 6px; }
+  td.b .w { margin-left: 8px; }
   tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  footer { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 6px; font-size: 8pt; color: #555; }
+  footer { display: flex; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 6px; font-size: 8pt; color: #555; }
+  footer .wx { margin-right: auto; }
   footer .app { display: flex; align-items: center; gap: 7px; text-align: right; line-height: 1.35; }
   footer .app strong { color: #111; font-family: var(--round); }
   footer .qr { width: 0.6in; height: 0.6in; flex: 0 0 auto; }
@@ -65,7 +66,13 @@ robots: noindex
   .noprint { margin: 0 0 12px; font-size: 10pt; }
   details.noprint { border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; }
   details.noprint summary { cursor: pointer; font-weight: 600; }
-  details.noprint .row { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 10px 0 6px; align-items: flex-end; }
+  details.noprint .row, details.noprint fieldset { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 12px 0 6px; align-items: flex-end; }
+  /* Each part of the form in a tinted card of its own. */
+  details.noprint fieldset { border: 1px solid; border-radius: 10px; padding: 8px 12px 12px; }
+  details.noprint legend { font-family: var(--round); font-size: 9.5pt; font-weight: 700; padding: 0 6px; color: #333; }
+  fieldset.who { background: var(--pink-tint); border-color: var(--pink); }
+  fieldset.times { background: var(--purple-tint); border-color: var(--purple); }
+  fieldset.weather { background: var(--yellow-tint); border-color: var(--yellow); }
   details.noprint label { display: flex; flex-direction: column; gap: 3px; font-size: 9pt; color: #444; }
   details.noprint input { font: inherit; font-size: 11pt; padding: 4px 6px; border: 1px solid #999; border-radius: 6px; min-width: 9.5rem; height: 2.1rem; box-sizing: border-box; }
   details.noprint #in-place { min-width: 15rem; }
@@ -78,7 +85,7 @@ robots: noindex
   details.noprint input[type=time] { min-width: 7.5rem; }
   /* In the app each page is a sheet of paper, drawn at 96 to the inch. */
   html.app body { margin: 0; padding: 0; max-width: none; }
-  html.app .noprint, html.app footer { display: none; }
+  html.app .noprint, html.app footer .app, html.app footer .qr { display: none; }
   html.app .page { width: var(--paper-w); height: var(--paper-h); padding: 43px; overflow: hidden; }
   @media print { .noprint { display: none; } body { padding: 0; } }
 </style>
@@ -88,22 +95,27 @@ robots: noindex
 
 <details class="noprint" id="custom">
 <summary>Customize before printing (optional)</summary>
-<div class="row">
+<fieldset class="who">
+<legend>Who and when</legend>
 <label>Baby's name<input id="in-name" type="text" autocomplete="off" maxlength="40"></label>
 <label>Date<input id="in-date" type="date"></label>
+<button type="button" id="btn-today">Today</button>
 <label>Looked after by<input id="in-carer" type="text" autocomplete="off" maxlength="40"></label>
-<button type="button" id="btn-today">Use today's date</button>
-</div>
-<div class="row">
-<label class="check"><input id="in-times" type="checkbox" checked> Times down the side</label>
-<label>Starting at<input id="in-start" type="time" value="07:00" step="900"></label>
+</fieldset>
+<fieldset class="times">
+<legend>Times</legend>
+<label class="check"><input id="in-times" type="checkbox"> Prefilled times</label>
+<label>Starting at<input id="in-start" type="time" value="08:00" step="900"></label>
 <label>Every<select id="in-every"><option value="30" selected>30 minutes</option><option value="60">hour</option></select></label>
-</div>
-<div class="row">
-<label>Town or ZIP code, for the weather<input id="in-place" type="text" autocomplete="off" maxlength="60" placeholder="Leave empty to use your location"></label>
+</fieldset>
+<fieldset class="weather">
+<legend>Weather</legend>
+<label>Town or ZIP code<input id="in-place" type="text" autocomplete="off" maxlength="60" placeholder="Leave empty to use your location"></label>
 <button type="button" id="btn-wx">Add today's weather</button>
-<button type="button" id="btn-clear">Clear</button>
+</fieldset>
+<div class="row">
 <button type="button" class="go" onclick="window.print()">Print</button>
+<button type="button" id="btn-clear">Clear</button>
 </div>
 <p id="wx-status">What you type is not saved or sent anywhere. The weather button sends the town you type, or an approximate version of your location if you leave it empty, to Open-Meteo, a free weather service, to get today's forecast.</p>
 </details>
@@ -111,7 +123,7 @@ robots: noindex
 <div id="pages"></div>
 <template id="page">
 <section class="page">
-<div class="top"><h1>Daily baby log</h1><span class="wx"></span></div>
+<div class="top"><h1>Daily baby log</h1></div>
 <div class="fields"><div class="wide">Baby <b class="v-name"></b></div><div class="date">Date <b class="v-date"></b></div><div class="wide">Looked after by <b class="v-carer"></b></div></div>
 <table>
 <colgroup><col class="time"><col class="bottle"><col class="diaper"><col class="sleep"><col></colgroup>
@@ -124,7 +136,7 @@ robots: noindex
 </tr></thead>
 <tbody></tbody>
 </table>
-<footer><span class="app"><img class="icon" src="/media/zoey-baby-app-256.png" alt="Zoey Baby app icon"><span>This log can be imported to <strong>Zoey Baby</strong>,<br>the free baby tracker for iPhone. Scan to download.</span><svg class="qr" role="img" aria-label="QR code for Zoey Baby on the App Store" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 35 35" shape-rendering="crispEdges"><rect x="-2" y="-2" width="35" height="35" fill="#fff"/><path fill="#000" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM11 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1z"/></svg></span></footer>
+<footer><span class="wx"></span><span class="app"><img class="icon" src="/media/zoey-baby-app-256.png" alt="Zoey Baby app icon"><span>This log can be imported to <strong>Zoey Baby</strong>,<br>the free baby tracker for iPhone. Scan to download.</span><svg class="qr" role="img" aria-label="QR code for Zoey Baby on the App Store" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 35 35" shape-rendering="crispEdges"><rect x="-2" y="-2" width="35" height="35" fill="#fff"/><path fill="#000" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM11 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1z"/></svg></span></footer>
 </section>
 </template>
 <script>
@@ -134,7 +146,7 @@ robots: noindex
 // reader's measurements changed with it.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var ROWS = 22;
+  var ROWS = 18;
   var state = { name: "", date: "", carer: "", wx: null, rows: [] };
   // Set once the app has filled the sheet, which the form then leaves alone.
   var filled = false;
@@ -186,7 +198,8 @@ robots: noindex
       if (state.wx) {
         pill.appendChild(el("span", "glyph", state.wx.glyph + "\ufe0e"));
         state.wx.parts.forEach(function (part, n) {
-          if (n > 1) { pill.appendChild(el("span", "sep", "\u00b7")); }
+          // Apple's weather mark, sent by the app, closes the line as it is.
+          if (n > 1 && part.indexOf("\uf8ff") < 0) { pill.appendChild(el("span", "sep", "\u00b7")); }
           pill.appendChild(document.createTextNode((n === 1 ? " " : "") + part));
         });
       }
@@ -204,9 +217,11 @@ robots: noindex
       root.classList.add("app");
       root.style.setProperty("--paper-w", data.paper.w + "px");
       root.style.setProperty("--paper-h", data.paper.h + "px");
-      state = { name: data.name || "", date: data.date || "", carer: "", wx: null, rows: data.rows.slice() };
-      var pages = Math.max(1, Math.ceil((data.rows.length + 4) / ROWS));
-      while (state.rows.length < pages * ROWS) { state.rows.push({}); }
+      state = { name: data.name || "", date: data.date || "", carer: data.carer || "", wx: data.wx || null, rows: data.rows.slice() };
+      var pages = Math.max(1, Math.ceil((data.rows.length + 4) / ROWS)), at = data.times;
+      for (var i = 0; state.rows.length < pages * ROWS; i++) {
+        state.rows.push(at ? { time: clock(at.from + i * at.every), printed: true } : {});
+      }
       return draw();
     }
   };
@@ -228,7 +243,7 @@ robots: noindex
       state.date = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
     }
     state.rows = [];
-    var start = ($("in-start").value || "07:00").split(":"), every = +$("in-every").value;
+    var start = ($("in-start").value || "08:00").split(":"), every = +$("in-every").value;
     if ($("in-times").checked) {
       for (var i = 0; i < ROWS; i++) { state.rows.push({ time: clock(+start[0] * 60 + +start[1] + i * every), printed: true }); }
     }
@@ -256,7 +271,7 @@ robots: noindex
         "High " + Math.round(d.temperature_2m_max[0]) + "\u00b0", "Low " + Math.round(d.temperature_2m_min[0]) + u].filter(Boolean) };
       if (!date.value) { date.value = today(); }
       show();
-      status.textContent = "Weather added at the top right of the sheet.";
+      status.textContent = "Weather added at the bottom left of the sheet.";
     });
   }
   function weather() {
@@ -292,7 +307,7 @@ robots: noindex
   $("btn-today").addEventListener("click", function () { date.value = today(); show(); });
   $("btn-wx").addEventListener("click", weather);
   $("btn-clear").addEventListener("click", function () {
-    name.value = date.value = carer.value = place.value = ""; state.wx = null; status.textContent = blankStatus; show();
+    name.value = date.value = carer.value = place.value = ""; $("in-times").checked = false; $("in-start").value = "08:00"; $("in-every").value = "30"; state.wx = null; status.textContent = blankStatus; show();
   });
 })();
 </script>
