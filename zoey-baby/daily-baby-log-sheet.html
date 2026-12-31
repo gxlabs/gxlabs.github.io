@@ -56,7 +56,7 @@ robots: noindex
   td.t .w { font-size: 10.5pt; }
   td.b .w { margin-left: 8px; }
   tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  footer { display: flex; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 6px; font-size: 8pt; color: #555; }
+  footer { display: flex; flex-wrap: wrap; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 6px; font-size: 8pt; color: #555; }
   footer .wx { margin-right: auto; }
   footer .app { display: flex; align-items: center; gap: 7px; text-align: right; line-height: 1.35; }
   footer .app strong { color: #111; font-family: var(--round); }
@@ -85,7 +85,7 @@ robots: noindex
   details.noprint input[type=time] { min-width: 7.5rem; }
   /* In the app each page is a sheet of paper, drawn at 96 to the inch. */
   html.app body { margin: 0; padding: 0; max-width: none; }
-  html.app .noprint, html.app footer .app, html.app footer .qr { display: none; }
+  html.app .noprint { display: none; }
   html.app .page { width: var(--paper-w); height: var(--paper-h); padding: 43px; overflow: hidden; }
   @media print { .noprint { display: none; } body { padding: 0; } }
 </style>
