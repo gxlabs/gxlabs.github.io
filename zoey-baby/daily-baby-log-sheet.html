@@ -13,44 +13,467 @@ robots: noindex
 <style>
   @page { size: letter portrait; margin: 0.45in; }
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0 auto; max-width: 7.6in; padding: 12px; font-size: 10.5pt; }
-  h1 { font-size: 17pt; margin: 0 0 8px; }
+  /* The app's pastels, and their lighter tints for fills that print. */
+  :root { --pink: #f2adc2; --blue: #8cc7e6; --brown: #c78c47; --purple: #a39eed; --teal: #94d1cc; --yellow: #f0d473;
+    --pink-tint: #fceef3; --blue-tint: #e8f4fa; --brown-tint: #f7ecdf; --purple-tint: #edecfb; --teal-tint: #e9f6f4; --yellow-tint: #fcf5dc;
+    --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0 auto; max-width: calc(7.6in + 24px); padding: 12px; font-size: 10.5pt; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 4px; }
+  h1 { font-family: var(--round); font-size: 14pt; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+  h1::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%; background: var(--pink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* The weather sits at the foot, built like the app line beside it. */
+  .wx { display: flex; align-items: center; gap: 9px; margin-right: auto; line-height: 1.2; font-size: 9.5pt; color: #333; }
+  .wx:empty { display: none; }
+  .wx .glyph { flex: 0 0 auto; width: 0.6in; height: 0.6in; border-radius: 22%; background: var(--yellow-tint); border: 1px solid var(--yellow); color: #f2b632; font-size: 26pt; line-height: 1; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wx .glyph.wet { background: var(--blue-tint); border-color: var(--blue); color: #6fb4dc; }
+  .wx .glyph svg { width: 78%; height: 78%; display: block; }
+  .wx strong { display: block; color: #111; font-family: var(--round); font-size: 12.5pt; }
+  .wx .where { display: block; color: #666; }
+  .wx .sep { margin: 0 4px; opacity: 0.45; }
+  .wx .mark { margin-left: 10px; }
   .fields { display: flex; gap: 14px; margin-bottom: 10px; }
-  .fields div { flex: 1; border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 9.5pt; color: #444; height: 26px; display: flex; align-items: flex-end; }
-  .fields div.wide { flex: 2; }
+  .fields div { flex: 1; border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 9.5pt; color: #444; height: 26px; display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; overflow: hidden; }
+  .fields div b { font-family: var(--round); font-size: 11pt; color: #111; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .fields div.wide { flex: 1.6; }
+  .fields div.date { flex: 1.5; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { border: 1px solid #444; padding: 3px 5px; vertical-align: middle; }
-  th { background: #e9f5ef; font-size: 9pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  th small { display: block; font-weight: normal; color: #444; font-size: 7.5pt; }
-  td { height: 0.36in; font-size: 8.5pt; color: #555; }
-  col.time { width: 12%; } col.breast { width: 15%; } col.bottle { width: 19%; } col.diaper { width: 15%; } col.sleep { width: 15%; }
-  td.r { text-align: right; font-size: 7.5pt; }
-  .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 2px 0 4px; vertical-align: -1px; }
+  th, td { border: 1px solid #444; padding: 2px 5px; vertical-align: middle; }
+  th { padding: 6px 4px; background: #f3f3f3; font-family: var(--round); font-size: 9.5pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Each icon has the same width, so the headings stay evenly spaced for the app's reader. */
+  th .h { display: flex; align-items: center; gap: 3px; }
+  th .ic { flex: 0 0 20px; width: 20px; display: flex; justify-content: center; }
+  th .ico, th .ic svg { height: 20px; width: auto; display: block; }
+  th small { display: block; white-space: nowrap; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: normal; color: #444; font-size: 7.5pt; }
+  th.bottle { background: var(--blue-tint); } th.diaper { background: var(--brown-tint); }
+  th.sleep { background: var(--purple-tint); } th.notes { background: var(--teal-tint); }
+  td { height: 0.43in; font-size: 8.5pt; color: #555; }
+  col.time { width: 12%; } col.bottle { width: 24%; } col.diaper { width: 15%; } col.sleep { width: 18%; }
+  /* Bottle: the two boxes first, then room to write the amount. */
+  td.b { font-size: 8pt; padding-left: 7px; }
+  td.b div { display: flex; align-items: center; }
+  td.b .box { flex: 0 0 auto; vertical-align: 0; margin: 0 5px 0 0; }
+  td.b .first { margin-right: 11px; }
+  .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 4px 0 4px; vertical-align: -1px; position: relative; }
+  /* A tick the app prints for what's already logged. */
+  .box.on::after { content: ""; position: absolute; left: 2px; top: -6px; width: 5px; height: 11px; border: solid #111; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+  /* Times printed down the side, and what the app fills in. */
+  .pt { color: #777; font-size: 9pt; }
+  .w { color: #111; font-size: 9.5pt; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  td.t .w { font-size: 10.5pt; }
+  td.b .w { margin-left: 8px; }
   tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  footer { display: flex; justify-content: space-between; margin-top: 8px; font-size: 8pt; color: #555; }
+  footer { display: flex; flex-wrap: wrap; justify-content: flex-end; min-height: 0.6in; align-items: center; gap: 12px; margin-top: 18px; font-size: 8.5pt; color: #555; }
+  footer .app { display: flex; align-items: center; gap: 7px; text-align: right; line-height: 1.3; }
+  footer .app strong { color: #111; font-family: var(--round); }
+  footer .qr { width: 0.6in; height: 0.6in; flex: 0 0 auto; }
+  footer .icon { width: 0.6in; height: 0.6in; border-radius: 22%; flex: 0 0 auto; }
+  footer .app span { text-align: left; }
   .noprint { margin: 0 0 12px; font-size: 10pt; }
+  details.noprint { border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; }
+  details.noprint summary { cursor: pointer; font-weight: 600; }
+  details.noprint .row, details.noprint fieldset { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 12px 0 6px; align-items: flex-end; }
+  /* Each part of the form in a tinted card of its own. */
+  details.noprint fieldset { border: 1px solid; border-radius: 10px; padding: 8px 12px 12px; }
+  details.noprint legend { font-family: var(--round); font-size: 9.5pt; font-weight: 700; padding: 0 6px; color: #333; }
+  fieldset.who { background: var(--pink-tint); border-color: var(--pink); }
+  fieldset.times { background: var(--purple-tint); border-color: var(--purple); }
+  fieldset.weather { background: var(--yellow-tint); border-color: var(--yellow); }
+  details.noprint label { display: flex; flex-direction: column; gap: 3px; font-size: 9pt; color: #444; }
+  details.noprint input { font: inherit; font-size: 11pt; padding: 4px 6px; border: 1px solid #999; border-radius: 6px; min-width: 9.5rem; height: 2.1rem; box-sizing: border-box; }
+  details.noprint #in-place { min-width: 15rem; }
+  details.noprint button { font: inherit; font-size: 10pt; padding: 5px 10px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+  details.noprint button.go { background: var(--pink); border-color: var(--pink); color: #3a1522; font-weight: 600; }
+  details.noprint p { margin: 6px 0 2px; font-size: 9pt; color: #555; }
+  details.noprint label.check { flex-direction: row; align-items: center; gap: 6px; font-size: 10pt; color: #111; height: 2.1rem; }
+  details.noprint label.check input { min-width: 0; height: auto; }
+  details.noprint select { font: inherit; font-size: 11pt; height: 2.1rem; border: 1px solid #999; border-radius: 6px; padding: 0 6px; background: #fff; }
+  details.noprint input[type=time] { min-width: 7.5rem; }
+  /* In the app each page is a sheet of paper, drawn at 96 to the inch. */
+  /* One sheet a day: each on its own paper, and set apart on screen. */
+  .page + .page { break-before: page; }
+  @media screen { .page + .page { margin-top: 28px; padding-top: 28px; border-top: 2px dashed #ccc; } }
+  html.app .page + .page { margin-top: 0; padding-top: 43px; border-top: 0; }
+  html.app body { margin: 0; padding: 0; max-width: none; }
+  html.app .noprint { display: none; }
+  html.app .page { width: var(--paper-w); height: var(--paper-h); padding: 43px; overflow: hidden; }
   @media print { .noprint { display: none; } body { padding: 0; } }
 </style>
 </head>
 <body>
 <p class="noprint"><a href="/zoey-baby/printable-baby-log">&larr; About this sheet</a> · <a href="#" onclick="window.print();return false">Print</a> · <a href="/zoey-baby/daily-baby-log.pdf">Download the PDF</a></p>
-<h1>Daily baby log</h1>
-<div class="fields"><div class="wide">Baby</div><div>Date</div><div class="wide">Looked after by</div></div>
+
+<details class="noprint" id="custom">
+<summary>Customize before printing (optional)</summary>
+<fieldset class="who">
+<legend>Who and when</legend>
+<label>Baby's name<input id="in-name" type="text" autocomplete="off" maxlength="40"></label>
+<label>Date<input id="in-date" type="date"></label>
+<button type="button" id="btn-today">Today</button>
+<label>Sheets<select id="in-days"><option value="1" selected>1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option></select></label>
+<label>Caregiver<input id="in-carer" type="text" autocomplete="off" maxlength="40"></label>
+</fieldset>
+<fieldset class="times">
+<legend>Times</legend>
+<label class="check"><input id="in-times" type="checkbox"> Prefilled times</label>
+<label>Starting at<input id="in-start" type="time" value="08:00" step="900"></label>
+<label>Every<select id="in-every"><option value="30" selected>30 minutes</option><option value="60">hour</option></select></label>
+</fieldset>
+<fieldset class="weather">
+<legend>Weather</legend>
+<label>Town or ZIP code<input id="in-place" type="text" autocomplete="off" maxlength="60" list="places" placeholder="Leave empty to use your location"></label><datalist id="places"></datalist>
+<button type="button" id="btn-wx">Add today's weather</button>
+</fieldset>
+<div class="row">
+<button type="button" class="go" onclick="window.print()">Print</button>
+<button type="button" id="btn-clear">Clear</button>
+<button type="button" id="btn-link">Copy link</button>
+<label class="check"><input id="in-keep" type="checkbox"> Remember for next time</label>
+</div>
+<p id="wx-status">Nothing is saved unless you tick Remember, which keeps it in this browser only. The name, date and caregiver are not sent anywhere. What you type in the town box goes to Open-Meteo, a free weather service, to suggest places and get today's forecast. Leave it empty and the weather button sends an approximate version of your location instead.</p>
+</details>
+<noscript><p>This sheet needs JavaScript to draw its rows. The <a href="/zoey-baby/daily-baby-log.pdf">PDF</a> works without it.</p></noscript>
+<div id="pages"></div>
+<template id="page">
+<section class="page">
+<div class="top"><h1>Daily baby log</h1></div>
+<div class="fields"><div class="wide">Baby <b class="v-name"></b></div><div class="date">Date <b class="v-date"></b></div><div class="wide">Caregiver <b class="v-carer"></b></div></div>
 <table>
-<colgroup><col class="time"><col class="breast"><col class="bottle"><col class="diaper"><col class="sleep"><col></colgroup>
+<colgroup><col class="time"><col class="bottle"><col class="diaper"><col class="sleep"><col></colgroup>
 <thead><tr>
-<th>Time</th>
-<th>Breast feed<small>minutes each side</small></th>
-<th>Bottle<small>amount, and what was in it</small></th>
-<th>Diaper</th>
-<th>Sleep<small>fell asleep / woke up</small></th>
-<th>Notes<small>medicine, bath, solids, mood</small></th>
+<th><div class="h"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div>Time</div></div></th>
+<th class="bottle"><div class="h"><span class="ic"><img class="ico" alt="" src="data:image/png;base64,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"></span><div>Bottle<small>amount, and what was in it</small></div></div></th>
+<th class="diaper"><div class="h"><span class="ic"><img class="ico" alt="" src="data:image/png;base64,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"></span><div>Diaper</div></div></th>
+<th class="sleep"><div class="h"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#8580d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span><div>Sleep<small>fell asleep / woke up</small></div></div></th>
+<th class="notes"><div class="h"><span class="ic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#5fb3ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20z"/><path d="M14.5 6l3 3"/></svg></span><div>Notes<small>medicine, bath, solids, mood</small></div></div></th>
 </tr></thead>
-<tbody>
-{% for i in (1..22) %}<tr><td></td><td>L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; R</td><td class="r"><span class="box"></span>milk <span class="box"></span>formula</td><td><span class="box"></span>wet <span class="box"></span>dirty</td><td></td><td></td></tr>
-{% endfor %}<tr class="total"><td>Totals</td><td></td><td></td><td></td><td></td><td></td></tr>
-</tbody>
+<tbody></tbody>
 </table>
-<footer><span>One row for each feed, diaper change or sleep.</span><span>Free from Zoey Baby · gxlabs.co/zoey-baby</span></footer>
+<footer><span class="wx"></span><span class="app"><img class="icon" src="/media/zoey-baby-app-256.png" alt="Zoey Baby app icon"><span>This log can be imported to <strong>Zoey Baby</strong>.<br>The free baby tracker for iPhone.<br>Scan to download.</span><svg class="qr" role="img" aria-label="QR code for Zoey Baby on the App Store" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 35 35" shape-rendering="crispEdges"><rect x="-2" y="-2" width="35" height="35" fill="#fff"/><path fill="#000" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM11 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1z"/></svg></span></footer>
+</section>
+</template>
+<script>
+// One file draws the sheet on the website and in the Zoey Baby app, which
+// calls DailyLog.fill with the day so far. The app's reader finds the tick
+// boxes by where they sit, so a change to the table's layout needs the
+// reader's measurements changed with it.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ROWS = 18;
+  var state = { name: "", date: "", carer: "", wx: null, rows: [] };
+  // Set once the app has filled the sheet, which the form then leaves alone.
+  var filled = false;
+
+  // The weather tile's pictures, by the symbol that names each.
+  var cloud = '<path d="M7 17a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.7-1A4.1 4.1 0 0 1 16.6 17Z"/>';
+  var high = '<path d="M7 14a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.7-1A4.1 4.1 0 0 1 16.6 14Z"/>';
+  var art = {
+    "\u2600": '<circle cx="12" cy="12" r="4.6" fill="#fbe08a"/><path d="M12 3.2v2.3M12 18.5v2.3M3.2 12h2.3M18.5 12h2.3M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/>',
+    "\u2601": cloud.replace("/>", ' fill="#fff"/>'),
+    "\u2602": high + '<path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',
+    "\u2744": high + '<path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/>',
+    "\u26a1": high + '<path d="M12.8 15.5l-2.3 3.3h3l-2.2 3.2"/>'
+  };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text) { e.textContent = text; }
+    return e;
+  }
+  function box(on) { return el("span", on ? "box on" : "box"); }
+  function written(td, text) { if (text) { td.appendChild(el("span", "w", text)); } }
+
+  function rowEl(r) {
+    var tr = el("tr");
+    var time = el("td", "t");
+    if (r.time) { time.appendChild(el("span", r.printed ? "pt" : "w", r.time)); }
+    var bottle = el("td", "b"), line = el("div");
+    line.appendChild(box(r.milk));
+    line.appendChild(el("span", "first", "breast"));
+    line.appendChild(box(r.formula));
+    line.appendChild(el("span", "", "formula"));
+    written(line, r.bottle);
+    bottle.appendChild(line);
+    var diaper = el("td");
+    diaper.appendChild(box(r.wet)); diaper.appendChild(document.createTextNode("wet "));
+    diaper.appendChild(box(r.dirty)); diaper.appendChild(document.createTextNode("dirty"));
+    var sleep = el("td"), notes = el("td");
+    written(sleep, r.sleep); written(notes, r.notes);
+    [time, bottle, diaper, sleep, notes].forEach(function (td) { tr.appendChild(td); });
+    return tr;
+  }
+
+  function draw() {
+    // The website prints the same rows for each day; the app runs one
+    // day's rows on over as many pages as they need.
+    var pages = $("pages"), count = state.days || Math.max(1, Math.ceil(state.rows.length / ROWS));
+    pages.textContent = "";
+    for (var p = 0; p < count; p++) {
+      var page = $("page").content.cloneNode(true), body = page.querySelector("tbody");
+      for (var i = 0; i < ROWS; i++) { body.appendChild(rowEl(state.rows[(state.days ? 0 : p * ROWS) + i] || {})); }
+      var total = el("tr", "total");
+      total.appendChild(el("td", "", "Totals"));
+      for (var c = 0; c < 4; c++) { total.appendChild(el("td")); }
+      body.appendChild(total);
+      page.querySelector(".v-name").textContent = state.name;
+      page.querySelector(".v-date").textContent = state.dates ? state.dates[p] || "" : state.date;
+      page.querySelector(".v-carer").textContent = state.carer;
+      var pill = page.querySelector(".wx");
+      var wx = state.wxDays ? state.wxDays[p] : state.wx;
+      if (wx) {
+        // The first part names the place; the rest is the forecast.
+        var words = el("span"), line = el("span");
+        words.appendChild(el("strong", "", wx.parts[0].replace(/:$/, "")));
+        wx.parts.slice(1).forEach(function (part, n) {
+          // Apple's weather mark, sent by the app, closes the line as it is.
+          var mark = part.indexOf("\uf8ff") >= 0;
+          if (n > 0 && !mark) { line.appendChild(el("span", "sep", "\u00b7")); }
+          line.appendChild(mark ? el("span", "mark", part.trim()) : document.createTextNode(part));
+        });
+        words.appendChild(line);
+        if (wx.place) { words.appendChild(el("span", "where", wx.place)); }
+        var tile = el("span", wx.glyph.charAt(0) === "\u2600" ? "glyph" : "glyph wet"), kind = art[wx.glyph.charAt(0)];
+        // Drawn, not typed: a symbol from a font comes out a different size on every device.
+        if (kind) { tile.innerHTML = '<svg viewBox="2 2 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + kind + "</svg>"; }
+        else { tile.textContent = wx.glyph + "\ufe0e"; }
+        pill.appendChild(tile);
+        pill.appendChild(words);
+      }
+      pages.appendChild(page);
+    }
+    return count;
+  }
+
+  // The app's way in: the day so far, with blank rows after it and
+  // always a few to write in. Returns how many pages that came to.
+  window.DailyLog = {
+    fill: function (data) {
+      var root = document.documentElement;
+      filled = true;
+      root.classList.add("app");
+      root.style.setProperty("--paper-w", data.paper.w + "px");
+      root.style.setProperty("--paper-h", data.paper.h + "px");
+      state = { name: data.name || "", date: data.date || "", carer: data.carer || "", wx: data.wx || null, rows: data.rows.slice() };
+      var pages = Math.max(1, Math.ceil((data.rows.length + 4) / ROWS)), at = data.times;
+      for (var i = 0; state.rows.length < pages * ROWS; i++) {
+        state.rows.push(at ? { time: clock(at.from + i * at.every), printed: true } : {});
+      }
+      return draw();
+    }
+  };
+
+  var name = $("in-name"), date = $("in-date"), carer = $("in-carer"), place = $("in-place"), status = $("wx-status");
+  var blankStatus = status.textContent;
+  // Places the weather service suggested for what's typed, by the label shown.
+  var known = {};
+
+  function clock(minutes) {
+    var h = Math.floor(minutes / 60) % 24, m = minutes % 60;
+    return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " am" : " pm");
+  }
+  function show() {
+    if (filled) { return; }
+    state.name = name.value.trim();
+    state.carer = carer.value.trim();
+    state.days = +$("in-days").value;
+    state.dates = days().map(function (d) {
+      return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    });
+    state.rows = [];
+    var start = ($("in-start").value || "08:00").split(":"), every = +$("in-every").value;
+    if ($("in-times").checked) {
+      for (var i = 0; i < ROWS; i++) { state.rows.push({ time: clock(+start[0] * 60 + +start[1] + i * every), printed: true }); }
+    }
+    draw();
+    keep();
+  }
+
+  // Kept in this browser only, and only when asked. The date isn't:
+  // next time is another day.
+  var KEY = "zoey-daily-log";
+  function keep() {
+    try {
+      if (!$("in-keep").checked) { localStorage.removeItem(KEY); return; }
+      localStorage.setItem(KEY, JSON.stringify({ name: name.value, carer: carer.value, place: place.value,
+        days: $("in-days").value, times: $("in-times").checked, start: $("in-start").value, every: $("in-every").value,
+        weather: state.wxDays ? { hit: known[place.value.trim()] || null } : null }));
+    } catch (e) {}
+  }
+  function restore() {
+    var kept;
+    try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!kept) { return; }
+    $("in-keep").checked = true;
+    $("custom").open = true;
+    name.value = kept.name || ""; carer.value = kept.carer || ""; place.value = kept.place || "";
+    $("in-days").value = kept.days || "1"; $("in-times").checked = !!kept.times; $("in-start").value = kept.start || "08:00"; $("in-every").value = kept.every || "30";
+    if (kept.weather) {
+      if (kept.weather.hit) { known[place.value.trim()] = kept.weather.hit; }
+      weather();
+    }
+  }
+  // The days being printed, from the date picked; none without a date.
+  function days() {
+    if (!date.value) { return []; }
+    var p = date.value.split("-"), out = [];
+    for (var i = 0; i < +$("in-days").value; i++) { out.push(new Date(+p[0], +p[1] - 1, +p[2] + i)); }
+    return out;
+  }
+  function iso(d) {
+    var z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+  // A link can carry the form: ...#name=Zoey&date=today&days=5&times=1&place=Brooklyn.
+  // After the #, so it never reaches the server; a ? works too.
+  function fromLink() {
+    var q = new URLSearchParams((location.search + "&" + location.hash.slice(1)).replace(/^\?/, ""));
+    var any = false, set = function (key, into, value) {
+      if (!q.has(key)) { return; }
+      any = true;
+      into.value = value ? value(q.get(key)) : q.get(key);
+    };
+    set("name", name); set("caregiver", carer); set("place", place);
+    set("date", date, function (v) { return v === "today" ? today() : /^\d{4}-\d\d-\d\d$/.test(v) ? v : ""; });
+    set("days", $("in-days"), function (v) { return String(Math.min(7, Math.max(1, +v || 1))); });
+    set("start", $("in-start"), function (v) { return /^\d\d:\d\d$/.test(v) ? v : "08:00"; });
+    set("every", $("in-every"), function (v) { return v === "60" ? "60" : "30"; });
+    if (q.has("times")) { any = true; $("in-times").checked = q.get("times") !== "0"; }
+    if (any) { $("custom").open = true; }
+    // Naming a place asks for its weather.
+    if (q.get("place")) { weather(); }
+  }
+  function link() {
+    var q = new URLSearchParams();
+    if (name.value.trim()) { q.set("name", name.value.trim()); }
+    if (carer.value.trim()) { q.set("caregiver", carer.value.trim()); }
+    // Today stays today whenever the link is opened.
+    if (date.value) { q.set("date", date.value === today() ? "today" : date.value); }
+    if ($("in-days").value !== "1") { q.set("days", $("in-days").value); }
+    if ($("in-times").checked) {
+      q.set("times", "1");
+      if ($("in-start").value !== "08:00") { q.set("start", $("in-start").value); }
+      if ($("in-every").value !== "30") { q.set("every", $("in-every").value); }
+    }
+    if (state.wxDays && place.value.trim()) { q.set("place", place.value.trim()); }
+    var url = location.origin + location.pathname + (q.toString() ? "#" + q.toString() : "");
+    var done = function () { status.textContent = "Link copied: " + url; };
+    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, function () { status.textContent = url; }); }
+    else { status.textContent = url; }
+  }
+  function today() {
+    var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+
+  var words = { 0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "cloudy", 45: "fog", 48: "fog",
+    51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 56: "freezing drizzle", 57: "freezing drizzle",
+    61: "light rain", 63: "rain", 65: "heavy rain", 66: "freezing rain", 67: "freezing rain",
+    71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow", 80: "light showers", 81: "showers", 82: "heavy showers",
+    85: "snow showers", 86: "heavy snow showers", 95: "thunderstorms", 96: "thunderstorms with hail", 99: "thunderstorms with hail" };
+
+  // The forecast last asked for, so changing the date or the number
+  // of days can ask again.
+  var last = null;
+  function forecast(lat, lon, f, where) {
+    last = [lat, lon, f, where];
+    if (!date.value) { date.value = today(); }
+    var all = days();
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(1) + "&longitude=" + lon.toFixed(1) +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&start_date=" + iso(all[0]) +
+      "&end_date=" + iso(all[all.length - 1]) + (f ? "&temperature_unit=fahrenheit" : "");
+    return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.daily) {
+        state.wxDays = null; show();
+        status.textContent = "There's no forecast for those dates. It only reaches about two weeks ahead.";
+        return;
+      }
+      var u = f ? "\u00b0F" : "\u00b0C", d = j.daily;
+      state.wxDays = d.weather_code.map(function (code, n) {
+        var w = words[code];
+        var glyph = code <= 1 ? "\u2600" : code <= 48 ? "\u2601" : code >= 71 && code <= 77 || code === 85 || code === 86 ? "\u2744" : code >= 95 ? "\u26a1" : "\u2602";
+        // The same order the app prints: what it's like, low, high, and the town under them.
+        return { glyph: glyph, place: where || "", parts: [w ? w.charAt(0).toUpperCase() + w.slice(1) : "Weather",
+          "Low " + Math.round(d.temperature_2m_min[n]) + "\u00b0", "High " + Math.round(d.temperature_2m_max[n]) + u] };
+      });
+      show();
+      status.textContent = "Weather added at the bottom left of " + (all.length > 1 ? "each sheet." : "the sheet.");
+    });
+  }
+
+  var asked = 0, wait;
+  function suggest() {
+    var typed = place.value.trim();
+    clearTimeout(wait);
+    if (typed.length < 3 || known[typed]) { return; }
+    wait = setTimeout(function () {
+      var mine = ++asked;
+      fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name=" + encodeURIComponent(typed))
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (j) {
+          // A slower answer to an earlier letter doesn't replace a newer one.
+          if (mine !== asked) { return; }
+          var list = $("places");
+          list.textContent = "";
+          (j.results || []).forEach(function (hit) {
+            var label = [hit.name, hit.admin1, hit.country].filter(Boolean).join(", ");
+            if (known[label] && known[label] !== hit && list.querySelector('option[value="' + label.replace(/"/g, "") + '"]')) { return; }
+            known[label] = hit;
+            var option = el("option"); option.value = label;
+            list.appendChild(option);
+          });
+        }).catch(function () {});
+    }, 250);
+  }
+
+  function weather() {
+    var localF = /-(US|BS|BZ|KY|PW|LR)$/i.test(navigator.language || "");
+    var down = function () { status.textContent = "The weather service didn't answer. Try again in a minute."; };
+    var typed = place.value.trim();
+    status.textContent = "Getting the weather\u2026";
+    var us = /^(US|BS|BZ|KY|PW|LR)$/;
+    if (known[typed]) {
+      forecast(known[typed].latitude, known[typed].longitude, us.test(known[typed].country_code || ""), known[typed].name).catch(down);
+      return;
+    }
+    if (typed) {
+      // A typed town is looked up by name, so no location is asked for.
+      fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=" + encodeURIComponent(typed.split(",")[0].trim()))
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (j) {
+          var hit = j.results && j.results[0];
+          if (!hit) { status.textContent = "Couldn't find \u201c" + typed + "\u201d. Try a nearby town or a ZIP code."; return; }
+          return forecast(hit.latitude, hit.longitude, /^(US|BS|BZ|KY|PW|LR)$/.test(hit.country_code || ""), hit.name);
+        }).catch(down);
+      return;
+    }
+    if (!navigator.geolocation) { status.textContent = "This browser can't share a location. Type a town or ZIP code instead."; return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      forecast(pos.coords.latitude, pos.coords.longitude, localF).catch(down);
+    }, function () { status.textContent = "No location was shared. Type a town or ZIP code and press the button again."; place.focus(); },
+    { maximumAge: 3600000, timeout: 15000 });
+  }
+
+  restore();
+  fromLink();
+  show();
+  [name, carer, $("in-times"), $("in-start"), $("in-every"), $("in-keep")].forEach(function (e) {
+    e.addEventListener("input", show); e.addEventListener("change", show);
+  });
+  // A reload can put back what was typed without saying so.
+  window.addEventListener("pageshow", show);
+  place.addEventListener("input", suggest);
+  place.addEventListener("change", keep);
+  place.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); weather(); } });
+  // Another day, or more of them, needs its own forecast.
+  function again() { show(); if (last && state.wxDays) { forecast.apply(null, last).catch(function () {}); } }
+  [date, $("in-days")].forEach(function (e) { e.addEventListener("change", again); });
+  $("btn-today").addEventListener("click", function () { date.value = today(); again(); });
+  $("btn-wx").addEventListener("click", weather);
+  $("btn-link").addEventListener("click", link);
+  $("btn-clear").addEventListener("click", function () {
+    name.value = date.value = carer.value = place.value = ""; $("in-times").checked = $("in-keep").checked = false; $("in-start").value = "08:00"; $("in-every").value = "30"; $("in-days").value = "1"; state.wxDays = last = null; status.textContent = blankStatus; show();
+  });
+})();
+</script>
 </body>
 </html>
