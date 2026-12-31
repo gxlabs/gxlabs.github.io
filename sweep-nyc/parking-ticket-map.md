@@ -87,7 +87,7 @@ Zoomed out, the map is shaded by the average for the blocks around each point. Z
 <select class="tm-kind" aria-label="Which tickets the map shows"><option value="5">All tickets</option><option value="0">Street cleaning</option></select>
 <div class="tm-season" role="group" aria-label="Season"><button type="button" value="0" aria-pressed="true">All year</button><button type="button" value="1" aria-pressed="false">Winter</button><button type="button" value="2" aria-pressed="false">Spring</button><button type="button" value="3" aria-pressed="false">Summer</button><button type="button" value="4" aria-pressed="false">Fall</button></div>
 </div>
-<div class="tm-legend-scale"><span>Fewer</span><i style="background:#E88A45"></i><i style="background:#D36A20"></i><i style="background:#AE4E14"></i><i style="background:#85390D"></i><i style="background:#5C2607;margin-right:0"></i><span>More</span><i class="tm-none" style="background:#9a9a9a"></i><span>No data</span></div>
+<div class="tm-legend-scale"><span>Fewer</span><i style="background:#F6C445"></i><i style="background:#F58B1F"></i><i style="background:#E8452C"></i><i style="background:#B5179E"></i><i style="background:#5A189A;margin-right:0"></i><span>More</span><i class="tm-none" style="background:#8b949e"></i><span>No data</span></div>
 </div>
 <div class="tm-panel" hidden></div>
 <div class="tm-status">Loading 58,000 block sides…</div>
@@ -186,4 +186,4 @@ Sweep NYC shows the same map on your phone, and reminds you to move the car befo
 <p class="text-muted small">Unofficial, and not affiliated with the City of New York. Past tickets do not predict whether you will get one. The sign on the street always wins.</p>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
-<script src="/sweep-nyc/ticket-map/map.js?v=8"></script>
+<script src="/sweep-nyc/ticket-map/map.js?v=9"></script>

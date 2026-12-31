@@ -20,8 +20,10 @@
   var BLOCK_ZOOM = 12.5;
   var SURFACE_CELL = 300;    // feet: one pixel of the surface
   var SURFACE_BLUR = 2.2;    // cells: how far each block side's figure spreads
-  var RAMP = ['#E88A45', '#D36A20', '#AE4E14', '#85390D', '#5C2607'];
-  var GREY = '#9a9a9a';
+  // Yellow to purple: each step is a different hue as well as darker, so the steps stay apart on the
+  // pale map and the dark end doesn't turn to brown.
+  var RAMP = ['#F6C445', '#F58B1F', '#E8452C', '#B5179E', '#5A189A'];
+  var GREY = '#8b949e';
   var LEVEL_NAMES = ['Very low', 'Low', 'Medium', 'High', 'Very high'];
   var SEASONS = ['Winter', 'Spring', 'Summer', 'Fall'];
 
@@ -249,7 +251,8 @@
 
   // Busier blocks are drawn thicker as well as darker, and everything thins out when zoomed out.
   function widthOf(name) {
-    var w = ['+', 3.2, ['*', 0.9, ['max', ['get', name], 0]]];
+    // Sides with no data are thin, so they read as a note under the coloured ones and not as pale bars.
+    var w = ['case', ['<', ['get', name], 0], 1.6, ['+', 3.2, ['*', 0.9, ['get', name]]]];
     return ['interpolate', ['linear'], ['zoom'], 12, ['*', 0.3, w], 14, ['*', 0.6, w], 16, w, 19, ['*', 2.2, w]];
   }
 
@@ -270,7 +273,7 @@
     map.setPaintProperty('tm-blocks', 'line-width', widthOf(name));
     // The lines come in as the surface goes out.
     map.setPaintProperty('tm-blocks', 'line-opacity',
-      ['interpolate', ['linear'], ['zoom'], 11.6, 0, 13, ['case', ['<', ['get', name], 0], 0.55, 1]]);
+      ['interpolate', ['linear'], ['zoom'], 11.6, 0, 13, ['case', ['<', ['get', name], 0], 0.9, 1]]);
     map.setLayoutProperty('tm-blocks', 'line-sort-key', ['get', name]);
     map.getSource('tm-surface').updateImage({ url: surfaceImage(kind, s), coordinates: surfaceGrid().corners });
     // Only street cleaning is known by season: for the other types the season buttons rest on "All year".
@@ -529,7 +532,7 @@
       // The surface lies on the ground, under the water lines, buildings and roads.
       map.addLayer({
         id: 'tm-surface', type: 'raster', source: 'tm-surface', maxzoom: 14,
-        paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 11.6, 0.75, 13.6, 0], 'raster-fade-duration': 0 }
+        paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 11.6, 0.8, 13.6, 0], 'raster-fade-duration': 0 }
       }, map.getLayer('waterway') ? 'waterway' : before);
       map.addLayer({
         id: 'tm-blocks', type: 'line', source: 'tm-blocks', minzoom: 11.6,
