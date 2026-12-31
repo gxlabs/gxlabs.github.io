@@ -32,10 +32,10 @@ robots: noindex
   .fields div.date { flex: 1.5; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { border: 1px solid #444; padding: 2px 5px; vertical-align: middle; }
-  th { background: #f3f3f3; font-family: var(--round); font-size: 9.5pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  th { padding: 6px 4px; background: #f3f3f3; font-family: var(--round); font-size: 9.5pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* Each icon has the same width, so the headings stay evenly spaced for the app's reader. */
-  th .h { display: flex; align-items: center; gap: 7px; }
-  th .ic { flex: 0 0 22px; width: 22px; display: flex; justify-content: center; }
+  th .h { display: flex; align-items: center; gap: 3px; }
+  th .ic { flex: 0 0 20px; width: 20px; display: flex; justify-content: center; }
   th .ico, th .ic svg { height: 20px; width: auto; display: block; }
   th small { display: block; white-space: nowrap; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: normal; color: #444; font-size: 7.5pt; }
   th.bottle { background: var(--blue-tint); } th.diaper { background: var(--brown-tint); }
@@ -46,7 +46,7 @@ robots: noindex
   td.b { font-size: 8pt; padding-left: 7px; }
   td.b div { display: flex; align-items: center; }
   td.b .box { flex: 0 0 auto; vertical-align: 0; margin: 0 5px 0 0; }
-  td.b .two { line-height: 1.15; margin-right: 11px; }
+  td.b .first { margin-right: 11px; }
   .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 4px 0 4px; vertical-align: -1px; position: relative; }
   /* A tick the app prints for what's already logged. */
   .box.on::after { content: ""; position: absolute; left: 2px; top: -6px; width: 5px; height: 11px; border: solid #111; border-width: 0 2px 2px 0; transform: rotate(40deg); }
@@ -166,8 +166,7 @@ robots: noindex
     if (r.time) { time.appendChild(el("span", r.printed ? "pt" : "w", r.time)); }
     var bottle = el("td", "b"), line = el("div");
     line.appendChild(box(r.milk));
-    var two = el("span", "two"); two.appendChild(document.createTextNode("breast")); two.appendChild(el("br")); two.appendChild(document.createTextNode("milk"));
-    line.appendChild(two);
+    line.appendChild(el("span", "first", "breast"));
     line.appendChild(box(r.formula));
     line.appendChild(el("span", "", "formula"));
     written(line, r.bottle);
