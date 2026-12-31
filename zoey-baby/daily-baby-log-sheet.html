@@ -124,6 +124,7 @@ robots: noindex
 <div class="row">
 <button type="button" class="go" onclick="window.print()">Print</button>
 <button type="button" id="btn-clear">Clear</button>
+<button type="button" id="btn-link">Copy link</button>
 <label class="check"><input id="in-keep" type="checkbox"> Remember for next time</label>
 </div>
 <p id="wx-status">Nothing is saved unless you tick Remember, which keeps it in this browser only. The name, date and caregiver are not sent anywhere. What you type in the town box goes to Open-Meteo, a free weather service, to suggest places and get today's forecast. Leave it empty and the weather button sends an approximate version of your location instead.</p>
@@ -319,6 +320,43 @@ robots: noindex
     var z = function (n) { return (n < 10 ? "0" : "") + n; };
     return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
   }
+  // A link can carry the form: ...#name=Zoey&date=today&days=5&times=1&place=Brooklyn.
+  // After the #, so it never reaches the server; a ? works too.
+  function fromLink() {
+    var q = new URLSearchParams((location.search + "&" + location.hash.slice(1)).replace(/^\?/, ""));
+    var any = false, set = function (key, into, value) {
+      if (!q.has(key)) { return; }
+      any = true;
+      into.value = value ? value(q.get(key)) : q.get(key);
+    };
+    set("name", name); set("caregiver", carer); set("place", place);
+    set("date", date, function (v) { return v === "today" ? today() : /^\d{4}-\d\d-\d\d$/.test(v) ? v : ""; });
+    set("days", $("in-days"), function (v) { return String(Math.min(7, Math.max(1, +v || 1))); });
+    set("start", $("in-start"), function (v) { return /^\d\d:\d\d$/.test(v) ? v : "08:00"; });
+    set("every", $("in-every"), function (v) { return v === "60" ? "60" : "30"; });
+    if (q.has("times")) { any = true; $("in-times").checked = q.get("times") !== "0"; }
+    if (any) { $("custom").open = true; }
+    // Naming a place asks for its weather.
+    if (q.get("place")) { weather(); }
+  }
+  function link() {
+    var q = new URLSearchParams();
+    if (name.value.trim()) { q.set("name", name.value.trim()); }
+    if (carer.value.trim()) { q.set("caregiver", carer.value.trim()); }
+    // Today stays today whenever the link is opened.
+    if (date.value) { q.set("date", date.value === today() ? "today" : date.value); }
+    if ($("in-days").value !== "1") { q.set("days", $("in-days").value); }
+    if ($("in-times").checked) {
+      q.set("times", "1");
+      if ($("in-start").value !== "08:00") { q.set("start", $("in-start").value); }
+      if ($("in-every").value !== "30") { q.set("every", $("in-every").value); }
+    }
+    if (state.wxDays && place.value.trim()) { q.set("place", place.value.trim()); }
+    var url = location.origin + location.pathname + (q.toString() ? "#" + q.toString() : "");
+    var done = function () { status.textContent = "Link copied: " + url; };
+    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, function () { status.textContent = url; }); }
+    else { status.textContent = url; }
+  }
   function today() {
     var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
     return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
@@ -350,8 +388,9 @@ robots: noindex
       state.wxDays = d.weather_code.map(function (code, n) {
         var w = words[code];
         var glyph = code <= 1 ? "\u2600" : code <= 48 ? "\u2601" : code >= 71 && code <= 77 || code === 85 || code === 86 ? "\u2744" : code >= 95 ? "\u26a1" : "\u2602";
-        return { glyph: glyph, parts: [(where || "Weather"), w ? w.charAt(0).toUpperCase() + w.slice(1) : "",
-          "High " + Math.round(d.temperature_2m_max[n]) + "\u00b0", "Low " + Math.round(d.temperature_2m_min[n]) + u].filter(Boolean) };
+        // The same order the app prints: what it's like, where, low, high.
+        return { glyph: glyph, parts: [w ? w.charAt(0).toUpperCase() + w.slice(1) : "Weather", where || "",
+          "Low " + Math.round(d.temperature_2m_min[n]) + "\u00b0", "High " + Math.round(d.temperature_2m_max[n]) + u].filter(Boolean) };
       });
       show();
       status.textContent = "Weather added at the bottom left of " + (all.length > 1 ? "each sheet." : "the sheet.");
@@ -412,6 +451,7 @@ robots: noindex
   }
 
   restore();
+  fromLink();
   show();
   [name, carer, $("in-times"), $("in-start"), $("in-every"), $("in-keep")].forEach(function (e) {
     e.addEventListener("input", show); e.addEventListener("change", show);
@@ -426,6 +466,7 @@ robots: noindex
   [date, $("in-days")].forEach(function (e) { e.addEventListener("change", again); });
   $("btn-today").addEventListener("click", function () { date.value = today(); again(); });
   $("btn-wx").addEventListener("click", weather);
+  $("btn-link").addEventListener("click", link);
   $("btn-clear").addEventListener("click", function () {
     name.value = date.value = carer.value = place.value = ""; $("in-times").checked = $("in-keep").checked = false; $("in-start").value = "08:00"; $("in-every").value = "30"; $("in-days").value = "1"; state.wxDays = last = null; status.textContent = blankStatus; show();
   });

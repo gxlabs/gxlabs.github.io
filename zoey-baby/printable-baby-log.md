@@ -58,6 +58,10 @@ and the caregiver never leave your browser.
 Nothing is saved unless you tick Remember for next time, which keeps
 your choices in that browser so the sheet is ready the next morning.
 
+Copy link gives you a link that opens the sheet already filled in, which
+is handy to bookmark or send to a partner. If the date is today, the
+link says today, so it is right whichever morning you open it.
+
 <figure class="shot paper">
   <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, bottle, diaper, sleep and notes, 18 blank rows, and a QR code for the app in the bottom corner."></a>
   <figcaption>The sheet. Click it for the PDF.</figcaption>
