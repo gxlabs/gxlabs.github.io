@@ -1,10 +1,16 @@
-{%- comment -%} A download box for the end of a guide. Pass app="zoey-baby" or app="bean". {%- endcomment -%}
+{%- comment -%} A download box for the end of a guide. Pass app="zoey-baby", app="bean" or app="stretchi". {%- endcomment -%}
 {%- if include.app == "bean" -%}
   {%- assign cta_name = "Bean" -%}
   {%- assign cta_line = "A free coffee journal for iPhone and the web." -%}
   {%- assign cta_icon = "/media/bean-app-256.png" -%}
   {%- assign cta_url = "https://apps.apple.com/us/app/id6821039584" -%}
   {%- assign cta_web = "https://bean.gxlabs.co" -%}
+{%- elsif include.app == "stretchi" -%}
+  {%- assign cta_name = "Stretchi" -%}
+  {%- assign cta_line = "A calm stretch timer for iPhone and Apple Watch. Pay once, no subscription." -%}
+  {%- assign cta_icon = "/media/stretchi-app-256.png" -%}
+  {%- assign cta_url = "https://apps.apple.com/us/app/id6743675758" -%}
+  {%- assign cta_web = nil -%}
 {%- else -%}
   {%- assign cta_name = "Zoey Baby" -%}
   {%- assign cta_line = "A free baby tracker for iPhone. No account, no ads." -%}
