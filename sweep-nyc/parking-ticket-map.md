@@ -29,12 +29,12 @@ description: "An interactive map of New York City parking tickets on 58,000 bloc
   .tm:fullscreen .tm-stage, .tm.tm-full .tm-stage { flex: 1; height: auto; min-height: 0; }
   /* Where the browser has no full screen (iPhone), the map fills the window instead. */
   .tm.tm-full { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100vh; height: 100dvh; margin: 0; border: 0; z-index: 99999; }
-  .tm.tm-full .tm-legend { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); }
+  .tm.tm-full .tm-legend { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   html.tm-locked, html.tm-locked body { overflow: hidden; }
   .tm-map { position: absolute; inset: 0; }
   .tm-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; background: rgba(247,248,246,.85); color: #5c6862; z-index: 3; }
   .tm-status[hidden], .tm-panel[hidden] { display: none; }
-  .tm-legend { position: absolute; left: 10px; bottom: 34px; z-index: 2; background: rgba(255,255,255,.93); border-radius: 10px; padding: .45rem .6rem; box-shadow: 0 1px 5px rgba(0,0,0,.18); font-size: .8rem; max-width: min(calc(100% - 20px), 27rem); }
+  .tm-legend { position: absolute; left: 10px; bottom: 10px; z-index: 2; background: rgba(255,255,255,.93); border-radius: 10px; padding: .45rem .6rem; box-shadow: 0 1px 5px rgba(0,0,0,.18); font-size: .8rem; max-width: min(calc(100% - 20px), 27rem); }
   .tm-legend-scale { white-space: nowrap; display: flex; align-items: center; gap: .35rem; margin: .25rem 0 .15rem; color: #5c6862; }
   .tm-legend-scale i { display: inline-block; width: 22px; height: 8px; border-radius: 2px; margin-right: -4px; }
   .tm-legend-scale i.tm-none { margin: 0 0 0 .5rem; width: 14px; }
@@ -70,7 +70,6 @@ description: "An interactive map of New York City parking tickets on 58,000 bloc
   @media (max-width: 575.98px) {
     .tm { margin-left: -8px; margin-right: -8px; }
     .tm-stage { height: 70vh; }
-    .tm-legend { bottom: 30px; }
   }
   #content td a[data-area], #content p a[data-area] { cursor: pointer; }
 </style>
@@ -87,7 +86,7 @@ Zoomed out, the map is shaded by the average for the blocks around each point. Z
 <select class="tm-kind" aria-label="Which tickets the map shows"><option value="5">All tickets</option><option value="0">Street cleaning</option></select>
 <div class="tm-season" role="group" aria-label="Season"><button type="button" value="0" aria-pressed="true">All year</button><button type="button" value="1" aria-pressed="false">Winter</button><button type="button" value="2" aria-pressed="false">Spring</button><button type="button" value="3" aria-pressed="false">Summer</button><button type="button" value="4" aria-pressed="false">Fall</button></div>
 </div>
-<div class="tm-legend-scale"><span>Fewer</span><i style="background:#F6C445"></i><i style="background:#F58B1F"></i><i style="background:#E8452C"></i><i style="background:#B5179E"></i><i style="background:#5A189A;margin-right:0"></i><span>More</span><i class="tm-none" style="background:#8b949e"></i><span>No data</span></div>
+<div class="tm-legend-scale"><span>Fewer</span><i style="background:#2E9E4F"></i><i style="background:#9BC53D"></i><i style="background:#F5C518"></i><i style="background:#F58B1F"></i><i style="background:#D7261E;margin-right:0"></i><span>More</span><i class="tm-none" style="background:#8b949e"></i><span>No data</span></div>
 </div>
 <div class="tm-panel" hidden></div>
 <div class="tm-status">Loading 58,000 block sides…</div>
@@ -186,4 +185,4 @@ Sweep NYC shows the same map on your phone, and reminds you to move the car befo
 <p class="text-muted small">Unofficial, and not affiliated with the City of New York. Past tickets do not predict whether you will get one. The sign on the street always wins.</p>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
-<script src="/sweep-nyc/ticket-map/map.js?v=9"></script>
+<script src="/sweep-nyc/ticket-map/map.js?v=11"></script>

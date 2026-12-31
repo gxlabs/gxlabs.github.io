@@ -47,6 +47,8 @@ Scanning a note uses the camera, or a photo you choose. Saying a note out loud u
 
 If you turn on blurring photos away from home, the app uses your location on your device to tell whether you are at home. Your home location is stored only on that device. It is sent to Apple to look up its address and show it on a map, and to no one else.
 
+If you print a daily log with the weather forecast included, the app sends that home location to Apple's weather service to get the day's forecast and the name of the town. It is not sent to gxlabs LLC, and the app asks for no other location to do this.
+
 **Exporting and deleting your data**
 
 In Settings → Privacy & data you can export your records and photos as a ZIP file, and delete all data, which erases it from the app and from your iCloud. The export is not encrypted, apart from the Home Assistant address and token, so keep it somewhere safe.
@@ -61,7 +63,7 @@ The app does not use cookies.
 
 **Service Providers**
 
-We use [Apple iCloud / CloudKit](https://www.apple.com/legal/internet-services/icloud/) to store and sync your data across your own devices and any devices you have shared with, Apple Maps for the optional home location, and Apple Intelligence and Apple's speech recognition for the features described above. We do not employ additional third-party service providers.
+We use [Apple iCloud / CloudKit](https://www.apple.com/legal/internet-services/icloud/) to store and sync your data across your own devices and any devices you have shared with, Apple Maps for the optional home location, Apple Weather for the forecast on a printed daily log, and Apple Intelligence and Apple's speech recognition for the features described above. We do not employ additional third-party service providers.
 
 **Security**
 
