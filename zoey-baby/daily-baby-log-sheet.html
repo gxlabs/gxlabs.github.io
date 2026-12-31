@@ -22,12 +22,12 @@ robots: noindex
   h1 { font-family: var(--round); font-size: 14pt; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
   h1::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.4em; border-radius: 50%; background: var(--pink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* The weather sits at the foot, built like the app line beside it. */
-  .wx { display: flex; align-items: center; gap: 10px; margin-right: auto; line-height: 1.3; font-size: 10pt; color: #444; }
+  .wx { display: flex; align-items: center; gap: 9px; margin-right: auto; line-height: 1.25; font-size: 10.5pt; color: #333; }
   .wx:empty { display: none; }
   .wx .glyph { flex: 0 0 auto; width: 0.6in; height: 0.6in; border-radius: 22%; background: var(--yellow-tint); border: 1px solid var(--yellow); color: #b8900f; font-size: 26pt; line-height: 1; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wx .glyph svg { width: 76%; height: 76%; display: block; }
-  .wx strong { display: block; color: #111; font-family: var(--round); font-size: 12pt; }
-  .wx .sep { margin: 0 5px; opacity: 0.45; }
+  .wx .glyph svg { width: 94%; height: 94%; display: block; }
+  .wx strong { display: block; color: #111; font-family: var(--round); font-size: 13.5pt; }
+  .wx .sep { margin: 0 4px; opacity: 0.45; }
   .wx .mark { margin-left: 10px; }
   .fields { display: flex; gap: 14px; margin-bottom: 10px; }
   .fields div { flex: 1; border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 9.5pt; color: #444; height: 26px; display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; overflow: hidden; }
@@ -164,7 +164,7 @@ robots: noindex
   var cloud = '<path d="M7 17a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.7-1A4.1 4.1 0 0 1 16.6 17Z"/>';
   var high = '<path d="M7 14a3.6 3.6 0 0 1-.4-7.2 5 5 0 0 1 9.7-1A4.1 4.1 0 0 1 16.6 14Z"/>';
   var art = {
-    "\u2600": '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".25"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/>',
+    "\u2600": '<circle cx="12" cy="12" r="4.6" fill="currentColor" fill-opacity=".3"/><path d="M12 3.2v2.3M12 18.5v2.3M3.2 12h2.3M18.5 12h2.3M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/>',
     "\u2601": cloud.replace("/>", ' fill="currentColor" fill-opacity=".2"/>'),
     "\u2602": high + '<path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',
     "\u2744": high + '<path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01" stroke-width="2.6"/>',
@@ -230,7 +230,7 @@ robots: noindex
         words.appendChild(line);
         var tile = el("span", "glyph"), kind = art[wx.glyph.charAt(0)];
         // Drawn, not typed: a symbol from a font comes out a different size on every device.
-        if (kind) { tile.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + kind + "</svg>"; }
+        if (kind) { tile.innerHTML = '<svg viewBox="2 2 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + kind + "</svg>"; }
         else { tile.textContent = wx.glyph + "\ufe0e"; }
         pill.appendChild(tile);
         pill.appendChild(words);
@@ -350,7 +350,7 @@ robots: noindex
       state.wxDays = d.weather_code.map(function (code, n) {
         var w = words[code];
         var glyph = code <= 1 ? "\u2600" : code <= 48 ? "\u2601" : code >= 71 && code <= 77 || code === 85 || code === 86 ? "\u2744" : code >= 95 ? "\u26a1" : "\u2602";
-        return { glyph: glyph, parts: [(where ? where + " weather" : "Weather"), w ? w.charAt(0).toUpperCase() + w.slice(1) : "",
+        return { glyph: glyph, parts: [(where || "Weather"), w ? w.charAt(0).toUpperCase() + w.slice(1) : "",
           "High " + Math.round(d.temperature_2m_max[n]) + "\u00b0", "Low " + Math.round(d.temperature_2m_min[n]) + u].filter(Boolean) };
       });
       show();
