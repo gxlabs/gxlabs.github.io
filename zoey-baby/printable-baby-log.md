@@ -34,8 +34,23 @@ whole day in a minute. It is free, and there is nothing to sign up for.
 It prints on one side of US Letter paper, and fits A4 too. Print a
 week's worth and leave them on a clipboard by the changing table.
 
+## Fill in the top before you print
+
+The blank sheet is ready to print as it is. If you'd like the top
+filled in for you, [open the sheet](/zoey-baby/daily-baby-log-sheet)
+and choose Customize. You can type your baby's name, pick the date and
+add who is looking after them, and it all prints in place.
+
+There is also a button for today's weather. It puts the forecast, with
+the high and the low, at the top of the page, which helps a sitter
+decide how to dress your baby for a walk. To do that it asks your
+browser for your location and sends an approximate version of it to
+[Open-Meteo](https://open-meteo.com), a free weather service. That
+only happens when you press the button. The name and anything else you
+type stay in your browser.
+
 <figure class="shot paper">
-  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, breast feed, bottle, diaper, sleep and notes, and 22 blank rows."></a>
+  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, breast feed, bottle, diaper, sleep and notes, 22 blank rows, and a QR code for the app in the bottom corner."></a>
   <figcaption>The sheet. Click it for the PDF.</figcaption>
 </figure>
 
@@ -49,7 +64,8 @@ how the day went.
 
 There are 22 rows, enough for a full day with a newborn, and a totals
 row at the bottom. The top has space for your baby's name, the date and
-who was looking after them.
+who was looking after them. The corner has a QR code for Zoey Baby, in
+case whoever fills in the sheet would rather log on a phone.
 
 ## Tips for using it
 

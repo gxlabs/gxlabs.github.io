@@ -14,10 +14,14 @@ robots: noindex
   @page { size: letter portrait; margin: 0.45in; }
   * { box-sizing: border-box; }
   body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0 auto; max-width: 7.6in; padding: 12px; font-size: 10.5pt; }
-  h1 { font-size: 17pt; margin: 0 0 8px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 4px; }
+  h1 { font-size: 12pt; margin: 0; }
+  #wx { font-size: 9pt; color: #333; text-align: right; }
   .fields { display: flex; gap: 14px; margin-bottom: 10px; }
-  .fields div { flex: 1; border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 9.5pt; color: #444; height: 26px; display: flex; align-items: flex-end; }
-  .fields div.wide { flex: 2; }
+  .fields div { flex: 1; border-bottom: 1px solid #111; padding-bottom: 2px; font-size: 9.5pt; color: #444; height: 26px; display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; overflow: hidden; }
+  .fields div b { font-size: 11pt; color: #111; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .fields div.wide { flex: 1.6; }
+  .fields div.date { flex: 1.5; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { border: 1px solid #444; padding: 3px 5px; vertical-align: middle; }
   th { background: #e9f5ef; font-size: 9pt; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -27,15 +31,41 @@ robots: noindex
   td.r { text-align: right; font-size: 7.5pt; }
   .box { display: inline-block; width: 9px; height: 9px; border: 1px solid #444; margin: 0 2px 0 4px; vertical-align: -1px; }
   tr.total td { font-weight: 600; color: #111; background: #f4f4f4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  footer { display: flex; justify-content: space-between; margin-top: 8px; font-size: 8pt; color: #555; }
+  footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; font-size: 8pt; color: #555; }
+  footer .app { display: flex; align-items: center; gap: 7px; text-align: right; line-height: 1.35; }
+  footer .app strong { color: #111; }
+  footer .qr { width: 0.6in; height: 0.6in; flex: 0 0 auto; }
   .noprint { margin: 0 0 12px; font-size: 10pt; }
+  details.noprint { border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; }
+  details.noprint summary { cursor: pointer; font-weight: 600; }
+  details.noprint .row { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 10px 0 6px; align-items: flex-end; }
+  details.noprint label { display: flex; flex-direction: column; gap: 3px; font-size: 9pt; color: #444; }
+  details.noprint input { font: inherit; font-size: 11pt; padding: 4px 6px; border: 1px solid #999; border-radius: 6px; min-width: 9.5rem; }
+  details.noprint button { font: inherit; font-size: 10pt; padding: 5px 10px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+  details.noprint button.go { background: #179763; border-color: #179763; color: #fff; }
+  details.noprint p { margin: 6px 0 2px; font-size: 9pt; color: #555; }
   @media print { .noprint { display: none; } body { padding: 0; } }
 </style>
 </head>
 <body>
 <p class="noprint"><a href="/zoey-baby/printable-baby-log">&larr; About this sheet</a> · <a href="#" onclick="window.print();return false">Print</a> · <a href="/zoey-baby/daily-baby-log.pdf">Download the PDF</a></p>
-<h1>Daily baby log</h1>
-<div class="fields"><div class="wide">Baby</div><div>Date</div><div class="wide">Looked after by</div></div>
+<details class="noprint" id="custom">
+<summary>Customize before printing (optional)</summary>
+<div class="row">
+<label>Baby's name<input id="in-name" type="text" autocomplete="off" maxlength="40"></label>
+<label>Date<input id="in-date" type="date"></label>
+<label>Looked after by<input id="in-carer" type="text" autocomplete="off" maxlength="40"></label>
+</div>
+<div class="row">
+<button type="button" id="btn-today">Use today's date</button>
+<button type="button" id="btn-wx">Add today's weather</button>
+<button type="button" id="btn-clear">Clear</button>
+<button type="button" class="go" onclick="window.print()">Print</button>
+</div>
+<p id="wx-status">Leave everything empty to print the blank sheet. What you type stays in this browser. The weather button asks for your location and sends an approximate version of it to Open-Meteo, a free weather service, to get today's forecast.</p>
+</details>
+<div class="top"><h1>Daily baby log</h1><span id="wx"></span></div>
+<div class="fields"><div class="wide">Baby <b id="v-name"></b></div><div class="date">Date <b id="v-date"></b></div><div class="wide">Looked after by <b id="v-carer"></b></div></div>
 <table>
 <colgroup><col class="time"><col class="breast"><col class="bottle"><col class="diaper"><col class="sleep"><col></colgroup>
 <thead><tr>
@@ -51,6 +81,71 @@ robots: noindex
 {% endfor %}<tr class="total"><td>Totals</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody>
 </table>
-<footer><span>One row for each feed, diaper change or sleep.</span><span>Free from Zoey Baby · gxlabs.co/zoey-baby</span></footer>
+<footer><span>One row for each feed, diaper change or sleep.</span><span class="app"><span>Prefer your phone? Scan to get <strong>Zoey Baby</strong>,<br>the free baby tracker for iPhone. gxlabs.co/zoey-baby</span><svg class="qr" role="img" aria-label="QR code for Zoey Baby on the App Store" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 35 35" shape-rendering="crispEdges"><rect x="-2" y="-2" width="35" height="35" fill="#fff"/><path fill="#000" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM11 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1z"/></svg></span></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var store = { get: function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+                set: function (k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  var name = $("in-name"), date = $("in-date"), carer = $("in-carer"), status = $("wx-status");
+  var blankStatus = status.textContent;
+
+  function showDate() {
+    if (!date.value) { $("v-date").textContent = ""; return; }
+    var p = date.value.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    $("v-date").textContent = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  }
+  function show() {
+    $("v-name").textContent = name.value.trim();
+    $("v-carer").textContent = carer.value.trim();
+    showDate();
+    store.set("babylog-name", name.value.trim());
+    store.set("babylog-carer", carer.value.trim());
+  }
+  function today() {
+    var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+
+  var words = { 0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "cloudy", 45: "fog", 48: "fog",
+    51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 56: "freezing drizzle", 57: "freezing drizzle",
+    61: "light rain", 63: "rain", 65: "heavy rain", 66: "freezing rain", 67: "freezing rain",
+    71: "light snow", 73: "snow", 75: "heavy snow", 77: "snow", 80: "light showers", 81: "showers", 82: "heavy showers",
+    85: "snow showers", 86: "heavy snow showers", 95: "thunderstorms", 96: "thunderstorms with hail", 99: "thunderstorms with hail" };
+
+  function weather() {
+    if (!navigator.geolocation) { status.textContent = "This browser can't share a location, so the weather can't be added."; return; }
+    status.textContent = "Getting the weather\u2026";
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var f = /-(US|BS|BZ|KY|PW|LR)$/i.test(navigator.language || "");
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + pos.coords.latitude.toFixed(1) +
+        "&longitude=" + pos.coords.longitude.toFixed(1) +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1" +
+        (f ? "&temperature_unit=fahrenheit" : "");
+      fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) {
+        var u = f ? "\u00b0F" : "\u00b0C", d = j.daily;
+        var w = words[d.weather_code[0]];
+        $("wx").textContent = "Today: " + (w ? w + ", " : "") + "high " + Math.round(d.temperature_2m_max[0]) + u +
+          ", low " + Math.round(d.temperature_2m_min[0]) + u;
+        if (!date.value) { date.value = today(); showDate(); }
+        status.textContent = "Weather added at the top right of the sheet.";
+      }).catch(function () { status.textContent = "The weather service didn't answer. Try again in a minute."; });
+    }, function () { status.textContent = "No location was shared, so the weather wasn't added."; },
+    { maximumAge: 3600000, timeout: 15000 });
+  }
+
+  name.value = store.get("babylog-name");
+  carer.value = store.get("babylog-carer");
+  if (name.value || carer.value) { $("custom").open = true; }
+  show();
+  [name, date, carer].forEach(function (el) { el.addEventListener("input", show); });
+  $("btn-today").addEventListener("click", function () { date.value = today(); show(); });
+  $("btn-wx").addEventListener("click", weather);
+  $("btn-clear").addEventListener("click", function () {
+    name.value = date.value = carer.value = ""; $("wx").textContent = ""; status.textContent = blankStatus; show();
+  });
+})();
+</script>
 </body>
 </html>
