@@ -66,6 +66,21 @@ dose.
   <figcaption>The AutoComb: twelve needles on a spinning carrier above a dosing funnel.</figcaption>
 </figure>
 
+Here is the same dose before and after. Straight from the grinder the
+coffee sits in a lopsided heap with clumps in it. After a few turns of
+the knob it is loose and spread evenly across the basket, ready to
+level and tamp.
+
+<figure class="shot">
+  <img src="/bean/guides/autocomb-before.jpg" loading="lazy" alt="A portafilter seen from above, straight from the grinder: the ground coffee is piled in an uneven heap with ridges and clumps, leaving a gap at one side of the basket.">
+  <figcaption>Before: straight from the grinder, heaped to one side and clumpy.</figcaption>
+</figure>
+
+<figure class="shot">
+  <img src="/bean/guides/autocomb-after.jpg" loading="lazy" alt="The same portafilter after the AutoComb: the coffee is fluffy and fills the basket evenly to the rim, with faint circular tracks left by the needles.">
+  <figcaption>After the AutoComb: loose, even, and filling the basket edge to edge.</figcaption>
+</figure>
+
 What it adds over stirring by hand is that it does the same thing on
 every shot, which is one less thing that can change. If your shots
 spray, this step is the first thing to look at. The
