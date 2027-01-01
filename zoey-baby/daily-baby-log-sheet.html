@@ -92,6 +92,10 @@ robots: noindex
   /* One sheet a day: each on its own paper, and set apart on screen. */
   .page + .page { break-before: page; }
   @media screen { .page + .page { margin-top: 28px; padding-top: 28px; border-top: 2px dashed #ccc; } }
+  /* On a phone the sheet keeps its paper width and is shrunk to fit, so it looks as it prints. */
+  html { color-scheme: light; background: #fff; }
+  @media screen { #pages { width: 7.6in; zoom: var(--fit, 1); } }
+  html.app #pages { width: auto; zoom: 1; }
   html.app .page + .page { margin-top: 0; padding-top: 43px; border-top: 0; }
   html.app body { margin: 0; padding: 0; max-width: none; }
   html.app .noprint { display: none; }
@@ -133,6 +137,16 @@ robots: noindex
 </details>
 <noscript><p>This sheet needs JavaScript to draw its rows. The <a href="/zoey-baby/daily-baby-log.pdf">PDF</a> works without it.</p></noscript>
 <div id="pages"></div>
+<script>
+(function () {
+  function fit() {
+    var room = document.body.clientWidth - 24;
+    document.documentElement.style.setProperty("--fit", Math.min(1, room / 730));
+  }
+  fit();
+  addEventListener("resize", fit);
+})();
+</script>
 <template id="page">
 <section class="page">
 <div class="top"><h1>Daily baby log</h1></div>
