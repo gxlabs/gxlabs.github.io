@@ -38,6 +38,14 @@ If you allow it, the app or website sends your current location (to within about
 
 If you turn on notifications, we store a push token for your device so we can reach it, and send each notification through Apple's push notification service. A notification's text can include names, the bean, and the start of a comment. The token is deleted when you sign out or delete your account.
 
+**Coffee station display**
+
+If you pair a coffee station display with your account, we create a private link for it and store that link with your account. The link shows the bags you have open: for each one, the bean, roaster, brew method, gear, and the numbers from your recipe. It includes bags from reviews you share only with followers or keep to yourself, because the display is yours. It does not show your name, notes, photos, or anything else. Anyone who has the link can see those bags, so treat the display as you would a note on the counter. Unpairing your displays, in the app or on the website, ends the link.
+
+While a display is waiting to be paired, we store its six-digit code and the network (IP) address it connected from. If the app or website is open on the display page from the same network, we use that address to offer you the display. A code works for 15 minutes, and we delete it and the address the next time any display asks for a code. A paired display checks its link about once a minute, and those requests appear in our server's logs, described below.
+
+If you add a display to Home Assistant, its temperature, humidity, and other readings go directly to your Home Assistant over your own network. They are not sent to us.
+
 **Server logs and alerts**
 
 Like most servers, ours logs each request it receives, including the IP address it came from and the address requested. When someone signs up or posts a review, our server also sends gxlabs LLC an internal alert so we can keep an eye on what is posted: the person's name, the bean, and the rating, and the review's notes unless the review is visible only to you. These alerts go to a private notification system operated by gxlabs LLC and to the server's logs.
@@ -92,7 +100,7 @@ Bean is not directed at anyone under the age of 13. We do not knowingly collect 
 
 We may update this Privacy Policy from time to time. Changes will be posted on this page, so please review it periodically.
 
-This policy is effective as of 2026-12-27
+This policy is effective as of 2027-01-01
 
 **Contact Us**
 
