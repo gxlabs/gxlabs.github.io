@@ -39,7 +39,7 @@ week's worth and leave them on a clipboard by the changing table.
 The blank sheet is ready to print as it is. If you'd like the top
 filled in for you, [open the sheet](/zoey-baby/daily-baby-log-sheet)
 and choose Customize. You can type your baby's name, pick the date and
-add the caregiver's name, and it all prints in place. Tick Prefilled
+add the caregiver's name, and it all prints in place. Turn on Prefilled
 times and the Time column is printed for you, every half hour from 8 am.
 You can start earlier or later, or make it hourly.
 
@@ -55,7 +55,7 @@ an approximate version of your location, goes to
 [Open-Meteo](https://open-meteo.com), a free weather service. The name
 and the caregiver never leave your browser.
 
-Nothing is saved unless you tick Remember for next time, which keeps
+Nothing is saved unless you turn on Remember for next time, which keeps
 your choices in that browser so the sheet is ready the next morning.
 
 Copy link gives you a link that opens the sheet already filled in, which

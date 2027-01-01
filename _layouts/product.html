@@ -2,6 +2,14 @@
 layout: base
 ---
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<style>
+  :root { color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141816; color: #eaf0ec; }
+    .jumbotron { background: #1d2320; }
+    .container a, .jumbotron a { color: #5ccb9b; }
+  }
+</style>
 
 {{ content }}
 
