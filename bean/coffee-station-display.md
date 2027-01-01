@@ -7,6 +7,7 @@ parent_url: /bean
 image: "/bean/guides/coffee-station-display.jpg"
 description: "Build a small e-ink display for your coffee station that shows the bag you have open and the grind, dose, yield and ratio you dialed in for it. One ready-made board, no soldering, and settings you can share."
 app_id: 6821039584
+robots: "noindex"
 ---
 
 <style>
