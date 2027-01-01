@@ -489,6 +489,7 @@
     map = new maplibregl.Map({
       container: mapEl,
       style: 'https://tiles.openfreemap.org/styles/positron',
+      attributionControl: false,
       center: [-73.955, 40.735],
       zoom: 11.2,
       minZoom: 9,
@@ -499,6 +500,8 @@
       cooperativeGestures: true
     });
     map.touchZoomRotate.disableRotation();
+    // The credits open by themselves, and on a phone the legend fills the bottom.
+    map.addControl(new maplibregl.AttributionControl(), window.matchMedia('(max-width: 575.98px)').matches ? 'top-left' : 'bottom-right');
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.addControl(fullScreenButton(), 'top-right');
     map.addControl(new maplibregl.GeolocateControl({ fitBoundsOptions: { maxZoom: 15.5 } }), 'top-right');
