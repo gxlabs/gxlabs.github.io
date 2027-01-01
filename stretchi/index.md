@@ -33,6 +33,7 @@ app_id: 6743675758
             <li><strong>Share a routine:</strong> send any routine to a friend as a link. Nothing is uploaded; the routine travels in the link.</li>
         </ul>
         <p>Download on the <a href="https://apps.apple.com/us/app/id6743675758">iOS App Store</a>.</p>
+        <p>Guide: <a href="/stretchi/music-while-stretching">stretching to your own music with a timer</a></p>
     </div>
 </div>
 
