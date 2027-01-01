@@ -78,7 +78,7 @@ robots: noindex
   html.app body { margin: 0; padding: 0; max-width: none; }
   html.app .noprint { display: none; }
   html.app .page { width: var(--paper-w); height: var(--paper-h); padding: 43px; overflow: hidden; }
-  @media print { .noprint { display: none !important; } body { padding: 0; } }
+  @media print { #pages { margin-bottom: 0 !important; } .noprint { display: none !important; } body { padding: 0; } }
 
   /* Everything below is the web page around the sheet: none of it prints, and the app has none of it. */
   .ui { --bg: #f4f2f5; --card: #fff; --field: #f4f2f5; --line: #e6e2e8; --text: #1d1a20; --soft: #6d6673; --accent: #a83f63; --on-accent: #fff; --off: #d5d0d9; }
@@ -89,7 +89,7 @@ robots: noindex
     html.ui:not(.app) { color-scheme: light dark; background: var(--bg); }
     html:not(.app) body { max-width: calc(8.2in + 32px); padding: 16px 16px 40px; }
     /* The sheet keeps its paper width and is shrunk to fit a phone, and stays white paper in dark mode. */
-    html:not(.app) #pages { width: 8.2in; zoom: var(--fit, 1); }
+    html:not(.app) #pages { width: 8.2in; transform: scale(var(--fit, 1)); transform-origin: 0 0; }
     html:not(.app) .page { color-scheme: light; background: #fff; padding: 0.3in; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.10); }
     html:not(.app) .page + .page { margin-top: 24px; }
   }
@@ -185,12 +185,19 @@ robots: noindex
 <div id="pages"></div>
 <script>
 (function () {
+  // Scaled, not zoomed: Safari's zoom rounds the table's thin lines away.
+  // Scaling leaves the full height behind, so the spare is pulled back up.
+  var pages = document.getElementById("pages"), root = document.documentElement;
   function fit() {
-    var room = document.body.clientWidth - 32;
-    document.documentElement.style.setProperty("--fit", Math.min(1, room / 788));
+    if (root.classList.contains("app")) { pages.style.marginBottom = ""; return; }
+    var by = Math.min(1, (document.body.clientWidth - 32) / 788);
+    root.style.setProperty("--fit", by);
+    pages.style.marginBottom = -pages.offsetHeight * (1 - by) + "px";
   }
   fit();
   addEventListener("resize", fit);
+  // Each redraw can add or drop a day's sheet.
+  new ResizeObserver(fit).observe(pages);
 })();
 </script>
 <template id="page">
