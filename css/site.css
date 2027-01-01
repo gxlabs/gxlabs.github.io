@@ -2,6 +2,8 @@
    so the full-screen pages (games, device pages) keep their own styles. */
 
 :root {
+  /* Declared, so Safari's Adaptive Dark Mode (27.3) leaves the colours to the rules below. */
+  color-scheme: light dark;
   --green: #179763;
   --green-dark: #0f7a4f;
   --green-tint: rgba(23, 151, 99, .08);
@@ -10,6 +12,19 @@
   --line: rgba(23, 32, 28, .1);
   --paper: #f7f8f6;
   --card: #fff;
+  --soft-ink: #2f3a35;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green-dark: #5ccb9b;
+    --green-tint: rgba(92, 203, 155, .12);
+    --ink: #eaf0ec;
+    --muted: #a0aca6;
+    --line: rgba(234, 240, 236, .14);
+    --paper: #141816;
+    --card: #1d2320;
+    --soft-ink: #cdd6d1;
+  }
 }
 
 body {
@@ -104,7 +119,7 @@ body {
 .site-main .app-header h1 a, .site-main .app-header h3 a { color: var(--ink); }
 .site-main .app-header h1 a:hover, .site-main .app-header h3 a:hover { text-decoration: none; }
 .site-main .app-header img.app-icon { box-shadow: 0 8px 24px rgba(23, 32, 28, .14); }
-.site-main .app-header ul { padding-left: 1.2rem; color: #2f3a35; }
+.site-main .app-header ul { padding-left: 1.2rem; color: var(--soft-ink); }
 .site-main .app-header li { margin-bottom: .35rem; }
 .site-main .app-header li::marker { color: var(--green); }
 .site-main .shot-grid img { border-radius: 18px; }
@@ -149,4 +164,17 @@ body {
   .article-title { font-size: 1.8rem; }
   .article #content { font-size: 1.03rem; }
   .article #content table { display: block; overflow-x: auto; }
+}
+
+/* Dark mode, for the lines and fields that pages style themselves. */
+@media (prefers-color-scheme: dark) {
+  .site-main a:hover { color: #86e0b9; }
+  .site-main .text-muted { color: var(--muted) !important; }
+  .article #content table th, .article #content table td, .article #content figure.shot img, .site-main .shot-grid img,
+  .article #content #calc, .article #content #calc input, .article #content #calc select, .site-main .routine-card li { border-color: var(--line); }
+  .article #content table th { background: var(--green-tint); }
+  .article #content #calc input, .article #content #calc select { background: var(--card); color: var(--ink); }
+  .article #content .sheet-links a.alt { border-color: rgba(234, 240, 236, .35); }
+  /* The ticket map is drawn on a light map, so its controls stay light with it. */
+  .tm, .tm-full { color-scheme: light; color: #17201c; --ink: #17201c; --muted: #5c6862; --green-dark: #0f7a4f; --line: rgba(23, 32, 28, .1); --card: #fff; }
 }
