@@ -7,7 +7,6 @@ parent_url: /bean
 image: "/bean/guides/coffee-station-display.jpg"
 description: "Build a small e-ink display for your coffee station that shows the bag you have open and the grind, dose, yield and ratio you dialed in for it. One ready-made board, no soldering, and settings you can share."
 app_id: 6821039584
-robots: "noindex"
 ---
 
 <style>
@@ -61,31 +60,32 @@ Bean already keeps the bags you have open under Now brewing, each with
 the recipe from your last cup. The display shows the same thing as the
 Now brewing widget on your iPhone.
 
-The display cannot sign in to your account, so Bean gives it a private
-link instead. The link shows your open bags and their recipes and
+The display cannot sign in to your account, so you pair it once: it
+shows six digits, you type them in on the Bean website, and Bean gives
+the display a private link to your open bags and their recipes and
 nothing else. The display checks it once a minute and redraws only when
-something has changed. If the link ever gets out, make a new one in the
-app and the old one stops working.
+something has changed. Unpair your displays on the same page and the
+link stops working.
 
 ## Set it up
 
-1. **Make your link.** Sign in at
+1. **Install the software.** Open
    [bean.gxlabs.co/display](https://bean.gxlabs.co/display) on a
-   computer, in Chrome or Edge, and press Create link, then Copy link.
-   (The app has the same thing under Settings, Coffee station display.)
-2. **Install the software.** Plug the board into the computer with a
-   USB-C cable and press "Install on the display" on that page. At the
-   end it asks for your Wi-Fi.
-3. **Give the link to the display.** Open
-   [http://bean-display.local](http://bean-display.local) in a browser
-   on the same Wi-Fi and paste the link into "Display link".
+   computer, in Chrome or Edge. Plug the board in with a USB-C cable
+   and press "Install on the display".
+2. **Join it to your Wi-Fi.** The screen shows a code. Scan it with
+   your phone's camera and give it your Wi-Fi password on the page that
+   opens.
+3. **Pair it.** The screen now shows six digits. Go back to
+   [bean.gxlabs.co/display](https://bean.gxlabs.co/display), sign in
+   with the account you use in the app, type the digits and press Pair.
+   Your bag is on the screen a few seconds later.
 
 There is nothing to download or build. If you would rather build the
 software yourself, or change it, the files are at
 [github.com/gxlabs/bean-display](https://github.com/gxlabs/bean-display).
 
-A few seconds later the screen shows your bag. Move the board to a USB
-charger by the grinder and you are done.
+Move the board to a USB charger by the grinder and you are done.
 
 ## Using it
 
