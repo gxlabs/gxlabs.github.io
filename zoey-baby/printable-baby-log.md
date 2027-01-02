@@ -11,25 +11,23 @@ app_id: 6786016688
 
 <style>
   #content h2 { margin-top: 2rem; }
-  #content figure.shot { margin: 1.25rem 0; max-width: 520px; }
-  #content figure.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
-  #content figure.shot.narrow { max-width: 360px; }
-  #content figure.shot.watch { max-width: 210px; }
-  #content figure.shot.paper { max-width: 640px; }
-  #content figure.shot.paper img { border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
-  #content figure.shot figcaption { font-size: .9rem; opacity: .7; margin-top: .4rem; }
-  #content .sheet-links a { display: inline-block; margin: 0 .75rem .5rem 0; padding: .5rem 1rem; border-radius: 8px; background: #179763; color: #fff; text-decoration: none; }
-  #content .sheet-links a.alt { background: none; color: inherit; border: 1px solid rgba(0,0,0,.25); }
+  #content iframe.sheet { display: block; width: 100%; height: 1500px; border: 0; margin: 1.5rem 0; }
 </style>
 
 A one-page sheet for whoever is looking after your baby today. Each row
 has boxes to tick for a bottle or a diaper change, so at pickup you can
 read the whole day in a minute. It is free, and there is nothing to sign up for.
 
-<p class="sheet-links">
-  <a href="/zoey-baby/daily-baby-log.pdf">Download the PDF</a>
-  <a class="alt" href="/zoey-baby/daily-baby-log-sheet">Open the sheet to print</a>
-</p>
+<iframe class="sheet" id="sheet" src="/zoey-baby/daily-baby-log-sheet" title="The daily baby log, with a form to fill in the top and a Print button"></iframe>
+<script>
+  // The keyboard's Print means the sheet, not this article.
+  addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key === "p") {
+      e.preventDefault();
+      document.getElementById("sheet").contentWindow.print();
+    }
+  });
+</script>
 
 It prints on one side of US Letter paper, and fits A4 too. Print a
 week's worth and leave them on a clipboard by the changing table.
@@ -37,11 +35,10 @@ week's worth and leave them on a clipboard by the changing table.
 ## Fill in the top before you print
 
 The blank sheet is ready to print as it is. If you'd like the top
-filled in for you, [open the sheet](/zoey-baby/daily-baby-log-sheet)
-and choose Customize. You can type your baby's name, pick the date and
-add the caregiver's name, and it all prints in place. Turn on Prefilled
-times and the Time column is printed for you, every half hour from 8 am.
-You can start earlier or later, or make it hourly.
+filled in for you, use the form at the start of this page. You can type
+your baby's name, pick the date and add the caregiver's name, and it all
+prints in place. Turn on Prefilled times and the Time column is printed
+for you, every half hour from 8 am. You can start earlier or later, or make it hourly.
 
 Printing for the week? Choose up to 7 days and you get a sheet for each
 one, dated in order from the day you picked.
@@ -61,11 +58,6 @@ your choices in that browser so the sheet is ready the next morning.
 Copy link gives you a link that opens the sheet already filled in, which
 is handy to bookmark or send to a partner. If the date is today, the
 link says today, so it is right whichever morning you open it.
-
-<figure class="shot paper">
-  <a href="/zoey-baby/daily-baby-log.pdf"><img src="/zoey-baby/guides/daily-baby-log-preview.png" loading="lazy" alt="The daily baby log sheet: a table with columns for time, bottle, diaper, sleep and notes, 18 blank rows, and a QR code for the app in the bottom corner."></a>
-  <figcaption>The sheet. Click it for the PDF.</figcaption>
-</figure>
 
 ## What's on the sheet
 

@@ -80,6 +80,9 @@ robots: noindex
   html.app .page { width: var(--paper-w); height: var(--paper-h); padding: 43px; overflow: hidden; }
   @media print { #pages { margin-bottom: 0 !important; } .noprint { display: none !important; } body { padding: 0; } }
 
+  /* iPhones set their own wider margins, which pushed the last rows onto a second page. */
+  @supports (-webkit-touch-callout: none) { @media print { html:not(.app) .page { zoom: 0.74; } } }
+
   /* Everything below is the web page around the sheet: none of it prints, and the app has none of it. */
   .ui { --bg: #f4f2f5; --card: #fff; --field: #f4f2f5; --line: #e6e2e8; --text: #1d1a20; --soft: #6d6673; --accent: #a83f63; --on-accent: #fff; --off: #d5d0d9; }
   @media (prefers-color-scheme: dark) {
@@ -147,11 +150,19 @@ robots: noindex
   .acts { display: flex; gap: 8px; margin: 4px 0 12px; }
   .acts .go { flex: 1; }
   @media (max-width: 640px) { .groups { grid-template-columns: 1fr; } .group + .group { border-top: 1px solid var(--line); } }
+  /* Set into the guide, which brings its own background, margins and way back. */
+  @media screen {
+    html.ui.embed:not(.app) { background: transparent; }
+    html.embed:not(.app) body { display: flow-root; padding: 0; overflow: hidden; }
+    .embed .bar .back { display: none; }
+    .embed .bar { justify-content: flex-end; }
+    html.embed:not(.app) .page { box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  }
   @media (prefers-reduced-motion: reduce) { .switch, .switch::after, .custom summary svg { transition: none; } }
 </style>
 </head>
 <body>
-<nav class="bar noprint"><a class="back" href="/zoey-baby/printable-baby-log">&larr; About</a><a class="btn" href="/zoey-baby/daily-baby-log.pdf">PDF</a><button type="button" class="btn go" onclick="window.print()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7z"/></svg>Print</button></nav>
+<nav class="bar noprint"><a class="back" href="/zoey-baby/printable-baby-log">&larr; About</a><a class="btn" href="/zoey-baby/daily-baby-log.pdf" target="_top">PDF</a><button type="button" class="btn go" onclick="window.print()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7z"/></svg>Print</button></nav>
 
 <details class="custom noprint" id="custom">
 <summary><span>Customize<small>Name, date, times and weather. All optional.</small></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -181,16 +192,19 @@ robots: noindex
 <p class="note">Names and dates aren't sent anywhere, and nothing is saved unless you turn on Remember, which keeps it in this browser. For weather, the town you type or your approximate location goes to Open-Meteo, a free weather service.</p>
 </div>
 </details>
-<noscript><p>This sheet needs JavaScript to draw its rows. The <a href="/zoey-baby/daily-baby-log.pdf">PDF</a> works without it.</p></noscript>
+<noscript><p>This sheet needs JavaScript to draw its rows. The <a href="/zoey-baby/daily-baby-log.pdf" target="_top">PDF</a> works without it.</p></noscript>
 <div id="pages"></div>
 <script>
 (function () {
   // Scaled, not zoomed: Safari's zoom rounds the table's thin lines away.
   // Scaling leaves the full height behind, so the spare is pulled back up.
   var pages = document.getElementById("pages"), root = document.documentElement;
+  // The guide shows this page in a frame, as tall as what's in it and with the form open.
+  var frame = window.frameElement;
+  if (frame) { root.classList.add("embed"); document.getElementById("custom").open = true; }
   function fit() {
     if (root.classList.contains("app")) { pages.style.marginBottom = ""; return; }
-    var by = Math.min(1, (document.body.clientWidth - 32) / 788);
+    var by = Math.min(1, (document.body.clientWidth - (frame ? 0 : 32)) / 788);
     root.style.setProperty("--fit", by);
     pages.style.marginBottom = -pages.offsetHeight * (1 - by) + "px";
   }
@@ -198,6 +212,7 @@ robots: noindex
   addEventListener("resize", fit);
   // Each redraw can add or drop a day's sheet.
   new ResizeObserver(fit).observe(pages);
+  if (frame) { new ResizeObserver(function () { frame.style.height = document.body.offsetHeight + "px"; }).observe(document.body); }
 })();
 </script>
 <template id="page">
