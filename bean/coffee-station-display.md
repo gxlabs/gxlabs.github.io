@@ -43,7 +43,8 @@ nothing to solder and nothing to wire.
 - **A USB-C cable and a USB power supply.** Any phone charger works. The
   display stays plugged in.
 - **[Bean](/bean)**, our free coffee journal, with at least one cup
-  logged. That is where the numbers come from.
+  logged. That is where the numbers come from. On iPhone you need
+  version 2.4 or later to pair the display in the app.
 - **A computer** to load the software onto the board, once.
 
 ## Why e-ink
@@ -61,11 +62,11 @@ the recipe from your last cup. The display shows the same thing as the
 Now brewing widget on your iPhone.
 
 The display cannot sign in to your account, so you pair it once: it
-shows six digits, you type them in on the Bean website, and Bean gives
-the display a private link to your open bags and their recipes and
-nothing else. The display checks it once a minute and redraws only when
-something has changed. Unpair your displays on the same page and the
-link stops working.
+shows a code, you scan it with your phone, and Bean gives the display a
+private link to your open bags and their recipes and nothing else. The
+display checks it once a minute and redraws only when something has
+changed. Unpair your displays in the app or on the website and the link
+stops working.
 
 ## Set it up
 
@@ -76,10 +77,15 @@ link stops working.
 2. **Join it to your Wi-Fi.** The screen shows a code. Scan it with
    your phone's camera and give it your Wi-Fi password on the page that
    opens.
-3. **Pair it.** The screen now shows six digits. Go back to
-   [bean.gxlabs.co/display](https://bean.gxlabs.co/display), sign in
-   with the account you use in the app, type the digits and press Pair.
-   Your bag is on the screen a few seconds later.
+3. **Pair it.** The screen now shows a second code. Scan it with your
+   phone's camera and Bean opens and pairs the display. Your bag is on
+   the screen a few seconds later.
+
+If you would rather not scan, open Settings in the app and tap Coffee
+station display. A display waiting on the same Wi-Fi is offered there
+with one tap, or you can type the six digits under its code. No iPhone?
+[bean.gxlabs.co/display](https://bean.gxlabs.co/display) pairs it the
+same ways, once you sign in.
 
 There is nothing to download or build. If you would rather build the
 software yourself, or change it, the files are at
@@ -101,6 +107,19 @@ the screen.
 
 For pour-over, the display shows the water you poured in place of the
 yield, and the picture in the corner changes to your brewer.
+
+## Home Assistant
+
+This part is optional. If you use Home Assistant, it finds the display
+by itself once the display is on your Wi-Fi. Open Settings, then
+Devices & services, look for "Bean display" under Discovered and press
+Add. There is no key to type.
+
+You get the bag on the screen with its grind, dose, yield and ratio,
+how many bags are open, both of the board's buttons, and the room's
+temperature and humidity. The electronics warm the case, so the
+temperature reads a little higher than the room and the humidity a
+little lower.
 
 ## Settings you can share
 
